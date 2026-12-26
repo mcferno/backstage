@@ -65,7 +65,6 @@ class Contest extends AppModel
 				"{$this->alias}.id" => $id
 			)
 		));
-
 	}
 
 	/**
@@ -83,7 +82,6 @@ class Contest extends AppModel
 			),
 			'order' => "{$this->alias}.created DESC"
 		));
-
 	}
 
 	/**
@@ -95,7 +93,7 @@ class Contest extends AppModel
 	 */
 	public function isOwner($contest_id, $user_id)
 	{
-		if(empty($contest_id) || empty($user_id)) {
+		if (empty($contest_id) || empty($user_id)) {
 			return false;
 		}
 
@@ -117,7 +115,7 @@ class Contest extends AppModel
 		$this->id = $contest_id;
 		$created = $this->field('created');
 
-		if($created !== false) {
+		if ($created !== false) {
 			return time() - strtotime($created) <= $duration;
 		}
 
@@ -136,7 +134,7 @@ class Contest extends AppModel
 	{
 
 		// verify that this Contest has no existing winner
-		if(!$force && !$this->hasAny(array('id' => $contest_id, 'winning_asset_id IS NULL'))) {
+		if (!$force && !$this->hasAny(array('id' => $contest_id, 'winning_asset_id IS NULL'))) {
 			return false;
 		}
 
@@ -157,7 +155,7 @@ class Contest extends AppModel
 		$activity['Activity']['icon'] = 'trophy';
 		$activity['Activity']['link'] = array('controller' => 'contests', 'action' => 'view', $activity['Contest']['id']);
 
-		if(!empty($activity['Contest']['Asset']['id'])) {
+		if (!empty($activity['Contest']['Asset']['id'])) {
 			$activity['Activity']['preview'] = "{$this->Asset->folderPathRelative}{$activity['Contest']['Asset']['user_id']}/200/{$activity['Contest']['Asset']['filename']}";
 			$activity['Activity']['preview-small'] = "{$this->Asset->folderPathRelative}{$activity['Contest']['Asset']['user_id']}/75/{$activity['Contest']['Asset']['filename']}";
 		}

@@ -1,11 +1,11 @@
 <?php
 
 // unpublished front-end website
-if(Configure::read('Site.showPublicPages') === true) :
+if (Configure::read('Site.showPublicPages') === true) :
 
 	CakePlugin::routes('Front');
 
-else: // bring auth section to the front of the site
+else : // bring auth section to the front of the site
 
 	// catch references to the old sub sections
 	Router::redirect('/backstage/*', '/');
@@ -34,7 +34,7 @@ $app_prefix = (Configure::read('Site.showPublicPages') === true) ? '/backstage' 
  * Helper function to generate authenticated routes. Follows the function signature
  * of Router::connect().
  */
-$appRoute = function($uri, $route = array(), $params = array()) use ($app_prefix, $route_default) {
+$appRoute = function ($uri, $route = array(), $params = array()) use ($app_prefix, $route_default) {
 	Router::connect("{$app_prefix}{$uri}", array_merge($route_default, $route), $params);
 };
 

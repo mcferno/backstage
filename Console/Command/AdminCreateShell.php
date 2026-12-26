@@ -12,14 +12,14 @@ class AdminCreateShell extends AppShell
 	public function main()
 	{
 		// can't re-add an admin account
-		if(!$this->isAdminAccountRequired()) {
+		if (!$this->isAdminAccountRequired()) {
 			$this->out('Admin user already exists, skipping ... ');
 			return true;
 		}
 
 		$do = $this->in('No admin account exists, would you like to create one now?', array('y', 'n'), 'y');
 
-		if($do !== 'y') {
+		if ($do !== 'y') {
 			$this->out(array(
 				'To add an admin user later, run the following:',
 				'`./Console/cake admin_create`'
@@ -59,17 +59,17 @@ class AdminCreateShell extends AppShell
 	 */
 	public function execute($username, $password, $email)
 	{
-		if($this->User->countAdminUsers()) {
+		if ($this->User->countAdminUsers()) {
 			throw new Exception('Admin user already exists, another one can not be created');
 		}
 
 		$result = $this->User->createAdminAccount($username, $password, $email);
 
-		if($result === false) {
+		if ($result === false) {
 			$fields = $this->User->invalidFields();
 			$error_output = array();
-			foreach($fields as $field_name => $errors) {
-				if(is_array($errors)) {
+			foreach ($fields as $field_name => $errors) {
+				if (is_array($errors)) {
 					$error_output[] = current($errors);
 				}
 			}

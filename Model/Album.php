@@ -45,7 +45,7 @@ class Album extends AppModel
 	{
 		parent::beforeDelete($cascade);
 
-		if($this->id) {
+		if ($this->id) {
 			// null out the associated photos
 			$this->Asset->updateAll(
 				array('Asset.album_id' => null),
@@ -90,29 +90,29 @@ class Album extends AppModel
 		$activity['Activity']['phrase'] = ":user started a new album called “{$activity['Album']['title']}”";
 
 		// inject the image count if we have it
-		if(isset($activity['Album']['AssetCount'][0][0]['count']) && $activity['Album']['AssetCount'][0][0]['count']) {
+		if (isset($activity['Album']['AssetCount'][0][0]['count']) && $activity['Album']['AssetCount'][0][0]['count']) {
 			$activity['Activity']['phrase'] .= " with {$activity['Album']['AssetCount'][0][0]['count']} photos.";
 		}
 
 		$cover_asset = array();
 
 		// pull the default album cover first
-		if(!empty($activity['Album']['DefaultCover'][0]['id'])) {
+		if (!empty($activity['Album']['DefaultCover'][0]['id'])) {
 			$cover_asset = $activity['Album']['DefaultCover'][0];
 		}
 
 		// replace with the user-selected album cover
-		if(!empty($activity['Album']['Cover']['id'])) {
+		if (!empty($activity['Album']['Cover']['id'])) {
 			$cover_asset = $activity['Album']['Cover'];
 		}
 
 		// attach a cover image if we located one
-		if(!empty($cover_asset)) {
+		if (!empty($cover_asset)) {
 			$this->Asset->addMetaData($cover_asset);
-			if(!empty($cover_asset['image-thumb'])) {
+			if (!empty($cover_asset['image-thumb'])) {
 				$activity['Activity']['preview'] = $cover_asset['image-thumb'];
 			}
-			if(!empty($cover_asset['image-tiny'])) {
+			if (!empty($cover_asset['image-tiny'])) {
 				$activity['Activity']['preview-small'] = $cover_asset['image-tiny'];
 			}
 		}

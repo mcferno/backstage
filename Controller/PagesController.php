@@ -13,7 +13,7 @@ class PagesController extends AppController
 	// admin-only scaffolding
 	public function beforeScaffold($method)
 	{
-		if(!Access::hasRole('Admin')) {
+		if (!Access::hasRole('Admin')) {
 			$this->redirect(array('controller' => 'users', 'action' => 'dashboard'));
 		}
 		$this->set('schema', $this->Page->schema());
@@ -30,18 +30,18 @@ class PagesController extends AppController
 		$path = func_get_args();
 
 		$count = count($path);
-		if(!$count) {
+		if (!$count) {
 			$this->redirect('/');
 		}
 		$page = $subpage = $title_for_layout = null;
 
-		if(!empty($path[0])) {
+		if (!empty($path[0])) {
 			$page = $path[0];
 		}
-		if(!empty($path[1])) {
+		if (!empty($path[1])) {
 			$subpage = $path[1];
 		}
-		if(!empty($path[$count - 1])) {
+		if (!empty($path[$count - 1])) {
 			$title_for_layout = Inflector::humanize($path[$count - 1]);
 		}
 		$this->set(compact('page', 'subpage', 'title_for_layout'));
@@ -56,18 +56,18 @@ class PagesController extends AppController
 		$images = array();
 
 		// meme of a specific user-uploaded image
-		if(!empty($this->request->params['named']['asset'])) {
+		if (!empty($this->request->params['named']['asset'])) {
 			$path = $this->Asset->getPath($this->request->params['named']['asset']);
 
-			if(!empty($path)) {
+			if (!empty($path)) {
 				$images[] = $path;
 			}
 
 		// caption contest
-		} elseif(!empty($this->request->params['named']['contest'])) {
+		} elseif (!empty($this->request->params['named']['contest'])) {
 			$contest = $this->Contest->getActiveContest($this->request->params['named']['contest']);
 
-			if($contest === false) {
+			if ($contest === false) {
 				$this->Flash->error('Sorry, the contest is either done, or could not be found.');
 				$this->redirect(array('controller' => 'contests', 'action' => 'index'));
 			}
@@ -78,7 +78,7 @@ class PagesController extends AppController
 		}
 
 		// fallback allowing users to choose an image
-		if(empty($images)) {
+		if (empty($images)) {
 
 			$this->set('image_tags', $this->Asset->Tag->getListForModel('Asset'));
 			$contributingUsers = $this->Asset->find('all', array(
@@ -106,8 +106,8 @@ class PagesController extends AppController
 	 */
 	public function admin_clear_cache()
 	{
-		if(Access::hasRole('Admin')) {
-			if(clearCache() === true) {
+		if (Access::hasRole('Admin')) {
+			if (clearCache() === true) {
 				$this->Flash->success('View cache has been cleared successfully!');
 			} else {
 				$this->Flash->error('View cache could not be cleared!');
@@ -122,11 +122,11 @@ class PagesController extends AppController
 	public function admin_content()
 	{
 		$page = false;
-		if(!empty($this->request->params['uri'])) {
+		if (!empty($this->request->params['uri'])) {
 			$page = $this->Page->findByUri($this->request->params['uri']);
 		}
 
-		if(!$page) {
+		if (!$page) {
 			$this->Flash->error('Sorry, the requested page could not be located.');
 			$this->redirect(array('controller' => 'users', 'action' => 'dashboard'));
 		}

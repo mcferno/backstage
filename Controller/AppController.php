@@ -46,7 +46,7 @@ class AppController extends Controller
 		$this->addRequestDetector();
 		$this->setSecurity();
 
-		if($this->request->is('backend')) {
+		if ($this->request->is('backend')) {
 			$this->adminBeforeFilter();
 		}
 		parent::beforeFilter();
@@ -58,7 +58,7 @@ class AppController extends Controller
 		$this->userHome = array('controller' => 'users', 'action' => 'dashboard');
 
 		// restrict certain actions to higher-level roles
-		if(!empty($this->restrictedRoutes) && !Access::hasRole('Admin') && in_array($this->request->params['action'], $this->restrictedRoutes)) {
+		if (!empty($this->restrictedRoutes) && !Access::hasRole('Admin') && in_array($this->request->params['action'], $this->restrictedRoutes)) {
 			$this->redirect($this->userHome);
 		}
 
@@ -68,11 +68,11 @@ class AppController extends Controller
 
 	public function beforeRender()
 	{
-		if(!$this->request->is('ajax')) {
+		if (!$this->request->is('ajax')) {
 			$this->set('contentSpan', 8);
 		}
 
-		if($this->request->is('backend')) {
+		if ($this->request->is('backend')) {
 			$this->adminBeforeRender();
 		}
 	}
@@ -127,25 +127,25 @@ class AppController extends Controller
 	protected function handleAutoLogin()
 	{
 		// feature must be enabled
-		if(Configure::read('Site.Tracking.RememberMe.enabled') !== true) {
+		if (Configure::read('Site.Tracking.RememberMe.enabled') !== true) {
 			return;
 		}
 
 		// can't already be logged in, or executing a POST
-		if($this->Auth->loggedIn() || $this->request->isPost()) {
+		if ($this->Auth->loggedIn() || $this->request->isPost()) {
 			return;
 		}
 
 		// Cookie value must exist
 		$user_key = $this->Cookie->read('persist');
-		if(empty($user_key)) {
+		if (empty($user_key)) {
 			return;
 		}
 
 		$user = $this->User->getBySessionIdentifier($user_key);
 
 		// re-authentication failed
-		if(!$user || !$this->Auth->login($user['User'])) {
+		if (!$user || !$this->Auth->login($user['User'])) {
 			$this->Cookie->delete('persist');
 
 		// re-authentication succeeds
@@ -171,19 +171,19 @@ class AppController extends Controller
 		$data['ack'] = time();
 
 		// process the acknowledgement packet (TCP-like), updating stored user state
-		if(isset($this->request->query['ack'])) {
+		if (isset($this->request->query['ack'])) {
 			$clientAck = (int)$this->request->query['ack'];
 			$model = $this->request->query['scope'];
 			$foreign_key = (!empty($this->request->query['key'])) ? $this->request->query['key'] : false;
 
 			$options = array();
 
-			if($model == 'Chat') {
+			if ($model == 'Chat') {
 				$options['since'] = date(MYSQL_DATE_FORMAT, max($clientAck, $MessageModel->minimumSince));
 				$options['limit'] = Configure::read('Site.Chat.maxHistoryCount');
 
 				// store the acknowledgement timestamp, limiting wasteful re-sending of history
-				if($clientAck !== 0) {
+				if ($clientAck !== 0) {
 					$this->User->setLastAck($currentUser, $clientAck);
 				}
 			}
@@ -197,7 +197,7 @@ class AppController extends Controller
 
 		// cap the message count if it goes beyond the max buffer size
 		$maxHistoryCount = Configure::read('Site.Chat.maxHistoryCount');
-		if($data['new_messages'] > $maxHistoryCount) {
+		if ($data['new_messages'] > $maxHistoryCount) {
 			$data['new_messages'] = $maxHistoryCount;
 		}
 
@@ -212,12 +212,12 @@ class AppController extends Controller
 	 */
 	protected function persistSession()
 	{
-		if(Configure::read('Site.Tracking.RememberMe.enabled') !== true) {
+		if (Configure::read('Site.Tracking.RememberMe.enabled') !== true) {
 			return;
 		}
 
 		$identifier = $this->User->getSessionIdentifier($this->Auth->user('id'));
-		if($identifier !== false) {
+		if ($identifier !== false) {
 			// store user information in an encrypted cookie
 			$this->Cookie->write('persist', $identifier, true, Configure::read('Site.Tracking.RememberMe.expiry'));
 		}
@@ -239,7 +239,7 @@ class AppController extends Controller
 	 */
 	protected function detectAjax()
 	{
-		if($this->Auth->loggedIn() && $this->request->is('ajax')) {
+		if ($this->Auth->loggedIn() && $this->request->is('ajax')) {
 			$this->disableCache(); // expire cache immediately
 			$this->RequestHandler->renderAs($this, 'json');
 			$this->Security->validatePost = false;
@@ -254,7 +254,7 @@ class AppController extends Controller
 	 */
 	public function admin_refresh_model()
 	{
-		if(Access::hasRole('Admin') && $this->{$this->modelClass}->Behaviors->attached('Postable')) {
+		if (Access::hasRole('Admin') && $this->{$this->modelClass}->Behaviors->attached('Postable')) {
 			$this->{$this->modelClass}->refreshPostableIndex();
 		}
 		$this->redirect($this->referer());

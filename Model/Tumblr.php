@@ -26,7 +26,7 @@ class Tumblr extends AppModel
 		try {
 			Configure::load('tumblr');
 			$this->api_key = Configure::read('Tumblr_App.api_key');
-		} catch(ConfigureException $e) {
+		} catch (ConfigureException $e) {
 			$this->log('Could not load the Tumbler app settings');
 			return;
 		}
@@ -40,7 +40,7 @@ class Tumblr extends AppModel
 	 */
 	public function refresh()
 	{
-		if(is_null($this->api_key)) {
+		if (is_null($this->api_key)) {
 			$this->log('Cant refresh accounts without api keys');
 			return false;
 		}
@@ -53,7 +53,7 @@ class Tumblr extends AppModel
 			)
 		));
 
-		foreach($accounts as $account) {
+		foreach ($accounts as $account) {
 			$this->_pullRecentPosts($account['Account']['handle']);
 		}
 
@@ -75,11 +75,11 @@ class Tumblr extends AppModel
 
 		$records = $this->_readJson("{$base_url}/posts", $params);
 
-		if(empty($records['response']['posts'])) {
+		if (empty($records['response']['posts'])) {
 			return;
 		}
 
-		foreach($records['response']['posts'] as $post) {
+		foreach ($records['response']['posts'] as $post) {
 
 			// check for existing records to update.
 			$existing = $this->find('first', array(
@@ -100,11 +100,11 @@ class Tumblr extends AppModel
 			);
 
 			// set the primary key to trigger an update if this record exists
-			if(!empty($existing[$this->alias]['id'])) {
+			if (!empty($existing[$this->alias]['id'])) {
 				$post_data['id'] = $existing[$this->alias]['id'];
 			}
 
-			switch($post['type']) {
+			switch ($post['type']) {
 				case 'quote':
 					$post_data['text'] = $post['text'];
 					$post_data['source'] = $post['source'];

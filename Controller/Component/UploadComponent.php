@@ -32,7 +32,7 @@ class UploadComponent extends Component
 
 		$result = false;
 
-		if($fileHandle !== false) {
+		if ($fileHandle !== false) {
 			$ch = curl_init();
 			curl_setopt($ch, CURLOPT_URL, $url);
 			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
@@ -41,20 +41,20 @@ class UploadComponent extends Component
 			curl_setopt($ch, CURLOPT_FILE, $fileHandle);
 
 			// successful save from url
-			if(curl_exec($ch) !== false) {
+			if (curl_exec($ch) !== false) {
 
 				fflush($fileHandle);
 				fclose($fileHandle);
 
 				// restrict the file mime-types if provided
-				if($this->mimeTypes === false || in_array($this->getMimeType($filePath), $this->mimeTypes)) {
+				if ($this->mimeTypes === false || in_array($this->getMimeType($filePath), $this->mimeTypes)) {
 					$result = $filePath;
 				}
 
 			// failure to curl, scrap the temp file
 			} else {
 				fclose($fileHandle);
-				if(file_exists($filePath)) {
+				if (file_exists($filePath)) {
 					unlink($filePath);
 				}
 			}
@@ -73,12 +73,12 @@ class UploadComponent extends Component
 	public function isValidUpload($payload)
 	{
 		// file upload error
-		if($payload['error'] !== 0 || !file_exists($payload['tmp_name'])) {
+		if ($payload['error'] !== 0 || !file_exists($payload['tmp_name'])) {
 			return 'Upload has failed, please try again.';
 		}
 
 		// mime-type error
-		if(!in_array($payload['type'], $this->mimeTypes)) {
+		if (!in_array($payload['type'], $this->mimeTypes)) {
 			return 'Sorry, ' . implode(', ', $this->mimeTypes) . ' uploads only.';
 		}
 
@@ -94,7 +94,7 @@ class UploadComponent extends Component
 	 */
 	public function isValidURL($payload)
 	{
-		if(!Validation::url($payload)) {
+		if (!Validation::url($payload)) {
 			return 'Invalid URL provided.';
 		}
 
@@ -102,7 +102,7 @@ class UploadComponent extends Component
 		$extension_regex = implode('|', $this->fileExtensions);
 
 		// restrict URL capture to known extensions
-		if(!preg_match('/\.(' . $extension_regex . ')$/i', $url_parts['path'])) {
+		if (!preg_match('/\.(' . $extension_regex . ')$/i', $url_parts['path'])) {
 			return 'Only ' . implode(', ', $this->fileExtensions) . ' are accepted via URL, please try a different URL.';
 		}
 
@@ -117,7 +117,7 @@ class UploadComponent extends Component
 	 */
 	public function getMimeType($filePath)
 	{
-		if(!file_exists($filePath)) {
+		if (!file_exists($filePath)) {
 			return false;
 		}
 
@@ -135,7 +135,7 @@ class UploadComponent extends Component
 	{
 		$matches = array();
 
-		if(preg_match('/\.([a-z0-9]{2,4})$/i', $path, $matches)) {
+		if (preg_match('/\.([a-z0-9]{2,4})$/i', $path, $matches)) {
 			return strtolower($matches[1]);
 		}
 
@@ -150,7 +150,7 @@ class UploadComponent extends Component
 	{
 		$files = glob($path);
 
-		foreach($files as $file) {
+		foreach ($files as $file) {
 			@unlink($file);
 		}
 	}
@@ -165,11 +165,11 @@ class UploadComponent extends Component
 	public function makeDirectoryWritable($filepath, $mode = 0777)
 	{
 		// directory does not exist, make it
-		if(!file_exists($filepath)) {
+		if (!file_exists($filepath)) {
 			return mkdir($filepath, $mode, true);
 
 		// directory exists but is not writeable
-		} elseif(!is_writable($filepath)) {
+		} elseif (!is_writable($filepath)) {
 			return chmod($filepath, $mode);
 
 		// file exists and is writeable, no actions needed

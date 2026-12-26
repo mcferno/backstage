@@ -1,11 +1,14 @@
-<?php 
-class AppSchema extends CakeSchema {
+<?php
+class AppSchema extends CakeSchema
+{
 
-	public function before($event = array()) {
+	public function before($event = array())
+	{
 		return true;
 	}
 
-	public function after($event = array()) {
+	public function after($event = array())
+	{
 	}
 
 	public $accounts = array(
@@ -265,5 +268,4 @@ class AppSchema extends CakeSchema {
 		),
 		'tableParameters' => array('charset' => 'utf8', 'collate' => 'utf8_general_ci', 'engine' => 'InnoDB')
 	);
-
 }

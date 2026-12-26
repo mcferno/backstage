@@ -41,7 +41,7 @@ class Message extends AppModel
 	{
 
 		// sanitize for possible xss
-		if(empty($this->data[$this->alias]['id']) && !empty($this->data[$this->alias]['text'])) {
+		if (empty($this->data[$this->alias]['id']) && !empty($this->data[$this->alias]['text'])) {
 			$this->data[$this->alias]['text'] = Sanitize::html($this->data[$this->alias]['text']);
 		}
 
@@ -53,11 +53,11 @@ class Message extends AppModel
 	 */
 	public function countNewMessages($scope, $user_id, $since = false)
 	{
-		if($since === false) {
+		if ($since === false) {
 			$since = $this->User->field('last_ack', array('id' => $user_id));
 
 			// since values was not found, or exceeds the max elapsed time.
-			if($since === false || strtotime($since) < $this->minimumSince) {
+			if ($since === false || strtotime($since) < $this->minimumSince) {
 				$since = date(MYSQL_DATE_FORMAT, $this->minimumSince);
 			}
 		}
@@ -96,22 +96,22 @@ class Message extends AppModel
 			'order' => 'Message.created DESC'
 		);
 
-		if($scopeId !== false) {
+		if ($scopeId !== false) {
 			$query['conditions']['Message.foreign_id'] = $scopeId;
 		}
-		if(isset($options['since']) && $options['since'] !== false) {
+		if (isset($options['since']) && $options['since'] !== false) {
 			$query['conditions']['Message.created >='] = $options['since'];
 		}
-		if(isset($options['limit'])) {
+		if (isset($options['limit'])) {
 			$query['limit'] = $options['limit'];
 		}
-		if(isset($options['exclude_from'])) {
+		if (isset($options['exclude_from'])) {
 			$query['conditions']['NOT']['Message.user_id'] = $options['exclude_from'];
 		}
 
 		$results = $this->find('all', $query);
 
-		foreach($results as &$result) {
+		foreach ($results as &$result) {
 			$result['Message']['timestamp'] = strtotime($result['Message']['created']);
 		}
 		return array_reverse($results);
@@ -135,10 +135,10 @@ class Message extends AppModel
 	{
 
 		// remap the inner-model to leverage its humanization
-		if(!empty($activity['Message'][$activity['Message']['model']]['id'])) {
+		if (!empty($activity['Message'][$activity['Message']['model']]['id'])) {
 			$activity[$activity['Message']['model']] = $activity['Message'][$activity['Message']['model']];
 
-			if(isset($this->{$activity['Message']['model']})) {
+			if (isset($this->{$activity['Message']['model']})) {
 				$this->{$activity['Message']['model']}->humanizeActivity($activity);
 			}
 		}
@@ -147,7 +147,7 @@ class Message extends AppModel
 		$activity['Activity']['icon'] = 'balloon-ellipsis';
 
 		// specialize the information message based on the Model it applied to
-		switch($activity['Message']['model']) {
+		switch ($activity['Message']['model']) {
 			case 'Contest':
 				$activity['Activity']['phrase'] .= ' on a Caption Battle.';
 				break;
@@ -155,14 +155,14 @@ class Message extends AppModel
 				$activity['Activity']['phrase'] .= ' on an image.';
 				break;
 			case 'Link':
-				if(!empty($activity['Message']['Link']['title'])) {
+				if (!empty($activity['Message']['Link']['title'])) {
 					$activity['Activity']['phrase'] .= " on the {$activity['Message']['Link']['title']} link.";
 				} else {
 					$activity['Activity']['phrase'] .= ' on a link.';
 				}
 				break;
 			case 'Video':
-				if(!empty($activity['Message']['Video']['title'])) {
+				if (!empty($activity['Message']['Video']['title'])) {
 					$activity['Activity']['phrase'] .= " on the \"{$activity['Message']['Video']['title']}\" video.";
 				} else {
 					$activity['Activity']['phrase'] .= ' on a video.';

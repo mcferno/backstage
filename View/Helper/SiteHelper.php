@@ -18,7 +18,7 @@ class SiteHelper extends AppHelper
 
 	public function jsBasePath($str)
 	{
-		if(substr($str, -1) !== '/') {
+		if (substr($str, -1) !== '/') {
 			$str .= '/';
 		}
 

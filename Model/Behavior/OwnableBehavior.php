@@ -16,7 +16,7 @@ class OwnableBehavior extends ModelBehavior
 	 */
 	public function isOwner(&$Model, $user_id, $primary_key = false)
 	{
-		if(empty($Model->id) && $primary_key === false) {
+		if (empty($Model->id) && $primary_key === false) {
 			return false;
 		}
 
@@ -27,5 +27,4 @@ class OwnableBehavior extends ModelBehavior
 			"{$Model->alias}.user_id" => $user_id
 		));
 	}
-
 }

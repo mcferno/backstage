@@ -78,23 +78,23 @@ class Asset extends AppModel
 	public function afterFind($results, $primary = false)
 	{
 		// multi-array format
-		if(isset($results[0]['Asset'])) {
-			foreach($results as &$result) {
+		if (isset($results[0]['Asset'])) {
+			foreach ($results as &$result) {
 				$this->addMetaData($result['Asset']);
 			}
 
-		} else if(isset($results[0]['Cover'])) {
-			foreach($results as &$result) {
+		} elseif (isset($results[0]['Cover'])) {
+			foreach ($results as &$result) {
 				$this->addMetaData($result['Cover']);
 			}
 
 		// single direct result format
-		} else if(isset($results['id'])) {
+		} elseif (isset($results['id'])) {
 			$this->addMetaData($results);
 
 		// hasMany
-		} else if(isset($results[0]['id'])) {
-			foreach($results as &$result) {
+		} elseif (isset($results[0]['id'])) {
+			foreach ($results as &$result) {
 				$this->addMetaData($result);
 			}
 		}
@@ -110,7 +110,7 @@ class Asset extends AppModel
 	public function addMetaData(&$result)
 	{
 		// add image references
-		if(!empty($result['filename']) && !empty($result['user_id'])) {
+		if (!empty($result['filename']) && !empty($result['user_id'])) {
 			$base = "{$this->folderPathRelative}{$result['user_id']}";
 
 			$result['image-full'] = "{$base}/{$result['filename']}";
@@ -133,7 +133,7 @@ class Asset extends AppModel
 	public function getFolderPath($cluster = false)
 	{
 		$path = $this->folderPath;
-		if($cluster !== false) {
+		if ($cluster !== false) {
 			$path .= $cluster . DS;
 		}
 		return $path;
@@ -149,10 +149,10 @@ class Asset extends AppModel
 	{
 		$asset = $this->findById($asset_id);
 
-		if(!empty($asset['Asset']['filename'])) {
+		if (!empty($asset['Asset']['filename'])) {
 
 			$base = $this->folderPathRelative . $asset['Asset']['user_id'] . DS;
-			if($size) {
+			if ($size) {
 				$base .= $size . DS;
 			}
 			return $base . $asset['Asset']['filename'];
@@ -174,17 +174,17 @@ class Asset extends AppModel
 		// skim the header data to avoid searching over large data strings
 		$header = substr($data, 0, 30);
 
-		if(stripos($header, $this->headers['jpg']) !== false) {
+		if (stripos($header, $this->headers['jpg']) !== false) {
 
 			$image_name = CakeText::uuid() . '.jpg';
 			$folder = $this->folderPath . $user_id . DS;
-			if(!file_exists($folder)) {
+			if (!file_exists($folder)) {
 				$dir = new Folder($folder, true, 0755);
 			}
 			$new_path = $folder . $image_name;
 
 			$new_image = fopen($new_path, 'w');
-			if($new_image === false) {
+			if ($new_image === false) {
 				$this->log("Can't open {$new_path} for writing.");
 				return false;
 			}
@@ -192,7 +192,7 @@ class Asset extends AppModel
 			$image_data = base64_decode(substr($data, strlen($this->headers['jpg'])));
 			$write_status = fwrite($new_image, $image_data);
 			fclose($new_image);
-			if($write_status === false) {
+			if ($write_status === false) {
 				$this->log("Can't write image data into {$new_path}.");
 				return false;
 			}
@@ -206,7 +206,7 @@ class Asset extends AppModel
 			);
 
 			$save_status = $this->save($data);
-			if($write_status === false) {
+			if ($write_status === false) {
 				$this->log("Can't record image {$new_path} meta to db.");
 				return false;
 			}
@@ -232,19 +232,19 @@ class Asset extends AppModel
 	{
 		$image = WideImage::load($file_path);
 
-		if($image === false) {
+		if ($image === false) {
 			$this->log('Could not open file upload.');
 			return false;
 		}
 
 		$image_name = CakeText::uuid() . '.jpg';
 		$folder = $this->folderPath . $user_id . DS;
-		if(!file_exists($folder)) {
+		if (!file_exists($folder)) {
 			$dir = new Folder($folder, true, 0755);
 		}
 		$new_path = $folder . $image_name;
 
-		if(!empty($options['crop'])) {
+		if (!empty($options['crop'])) {
 			$cropped = $image->crop($options['crop']['x1'], $options['crop']['y1'], $options['crop']['w'], $options['crop']['h']);
 
 		// resize standard images
@@ -252,7 +252,7 @@ class Asset extends AppModel
 			$sizing = getimagesize($file_path);
 
 			// don't overstretch small images
-			if($sizing[0] < $this->minDimensions && $sizing[1] < $this->minDimensions) {
+			if ($sizing[0] < $this->minDimensions && $sizing[1] < $this->minDimensions) {
 				$cropped = $image->resize($this->minDimensions, $this->minDimensions);
 			} else {
 				$cropped = $image->resize($this->maxDimensions, $this->maxDimensions);
@@ -261,18 +261,18 @@ class Asset extends AppModel
 
 		// detect if the image needs rotation based on available EXIF data
 		$exif = @exif_read_data($file_path);
-		if(isset($exif['Orientation']) && is_numeric($exif['Orientation'])) {
+		if (isset($exif['Orientation']) && is_numeric($exif['Orientation'])) {
 
 			// 180 deg flip (upside-down)
-			if($exif['Orientation'] === 3) {
+			if ($exif['Orientation'] === 3) {
 				$cropped = $cropped->rotate(180);
 
 			// counter 90 deg
-			} elseif($exif['Orientation'] === 6) {
+			} elseif ($exif['Orientation'] === 6) {
 				$cropped = $cropped->rotate(90);
 
 			// 90 deg
-			} elseif($exif['Orientation'] === 8) {
+			} elseif ($exif['Orientation'] === 8) {
 				$cropped = $cropped->rotate(-90);
 			}
 		}
@@ -289,13 +289,13 @@ class Asset extends AppModel
 			'user_id' => $user_id
 		);
 
-		if(!empty($options['album_id'])) {
+		if (!empty($options['album_id'])) {
 			$data['album_id'] = $options['album_id'];
 		}
 
 		$this->create();
 		$save_status = $this->save($data);
-		if($save_status === false) {
+		if ($save_status === false) {
 			$this->log("Can't record image {$new_path} meta to db.");
 			return false;
 		}
@@ -315,7 +315,7 @@ class Asset extends AppModel
 	{
 		$image = WideImage::load($imagePath);
 
-		if($image === false) {
+		if ($image === false) {
 			$this->log('Could not open original image for thumb generation');
 			return false;
 		}
@@ -323,11 +323,11 @@ class Asset extends AppModel
 		$base_path = dirname($imagePath) . DS;
 		$filename = substr($imagePath, strlen($base_path));
 
-		foreach($this->imageThumbs as $width) {
+		foreach ($this->imageThumbs as $width) {
 			$cropped = $image->resize($width, $width);
 
 			$folder = $base_path . DS . $width . DS;
-			if(!file_exists($folder)) {
+			if (!file_exists($folder)) {
 				$dir = new Folder($folder, true, 0755);
 				unset($dir);
 			}
@@ -350,7 +350,7 @@ class Asset extends AppModel
 	public function castToFacebook($asset_id)
 	{
 		$asset = $this->findById($asset_id);
-		if(!empty($asset)) {
+		if (!empty($asset)) {
 			return array(
 				'source' => '@' . $this->folderPath . $asset['Asset']['user_id'] . DS . $asset['Asset']['filename']
 			);
@@ -367,14 +367,14 @@ class Asset extends AppModel
 	public function beforeDelete($cascade = true)
 	{
 		$res = parent::beforeDelete($cascade);
-		if($res) {
+		if ($res) {
 			$record = $this->findById($this->id);
 			$base_path = "{$this->folderPath}{$record['Asset']['user_id']}/";
 
-			if(!empty($record)) {
-				foreach($this->imageThumbs as $width) {
+			if (!empty($record)) {
+				foreach ($this->imageThumbs as $width) {
 					$path = "{$base_path}{$width}/{$record['Asset']['filename']}";
-					if(file_exists($path)) {
+					if (file_exists($path)) {
 						unlink($path);
 					}
 				}
@@ -413,18 +413,18 @@ class Asset extends AppModel
 	 */
 	public function humanizeActivity(&$activity)
 	{
-		switch($activity['Asset']['type']) {
+		switch ($activity['Asset']['type']) {
 			case 'Contest':
 				$activity['Activity']['phrase'] = ":user saved a Caption Battle entry.";
 				$activity['Activity']['icon'] = 'inbox-plus';
 				break;
-			case 'Meme' :
+			case 'Meme':
 				$activity['Activity']['phrase'] = ":user saved a Meme.";
 				$activity['Activity']['icon'] = 'slide-pencil';
 				$activity['Activity']['icon'] = 'image-pencil';
 				break;
 			case 'URLgrab':
-				if(!empty($activity['Asset']['album_id'])) {
+				if (!empty($activity['Asset']['album_id'])) {
 					$activity['Activity']['phrase'] = ":user saved a web image to an album.";
 					$activity['Activity']['icon'] = 'photo-album-plus';
 				} else {
@@ -433,7 +433,7 @@ class Asset extends AppModel
 				}
 				break;
 			case 'Upload':
-				if(!empty($activity['Asset']['album_id'])) {
+				if (!empty($activity['Asset']['album_id'])) {
 					$activity['Activity']['phrase'] = ":user uploaded a new album photo.";
 					$activity['Activity']['icon'] = 'photo-album-plus';
 				} else {
@@ -462,10 +462,10 @@ class Asset extends AppModel
 	 */
 	public function notificationInclusion($data)
 	{
-		if(!empty($data[$this->alias]['album_id'])) {
+		if (!empty($data[$this->alias]['album_id'])) {
 			$album = $this->Album->findById($data[$this->alias]['album_id']);
 
-			if($album) {
+			if ($album) {
 				$album_creation = strtotime($album['Album']['created']);
 
 				// exclude images uploaded within a small window following the album's creation

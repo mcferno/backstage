@@ -1,7 +1,7 @@
 <?php
 
 // allow the bootstrap.env.php to override this
-if(!class_exists('EmailConfig')) {
+if (!class_exists('EmailConfig')) {
 
 	class EmailConfig
 	{

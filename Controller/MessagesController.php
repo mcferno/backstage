@@ -26,7 +26,7 @@ class MessagesController extends AppController
 	{
 		$response = array();
 
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 			$data = $this->request->data;
 			$data['Message']['user_id'] = $this->Session->read('Auth.User.id');
 			$this->Message->save($data, false);
@@ -37,13 +37,13 @@ class MessagesController extends AppController
 					'Message.id' => $this->Message->id
 				)
 			));
-			if(!empty($newMessage)) {
+			if (!empty($newMessage)) {
 				$newMessage['Message']['timestamp'] = strtotime($newMessage['Message']['created']);
 				$response['messages'][] = $newMessage;
 			}
 		}
 
-		if($this->request->is('ajax')) {
+		if ($this->request->is('ajax')) {
 			$base_data = $this->_getHeartbeatData();
 			$response = array_merge_recursive($base_data, $response);
 		}
@@ -55,13 +55,13 @@ class MessagesController extends AppController
 
 	public function admin_index()
 	{
-		if(!empty($this->request->params['named']['model'])) {
+		if (!empty($this->request->params['named']['model'])) {
 			$this->paginate['conditions']['Message.model'] = $this->request->params['named']['model'];
 		}
-		if(!empty($this->request->params['named']['user'])) {
+		if (!empty($this->request->params['named']['user'])) {
 			$this->paginate['conditions']['Message.user_id'] = $this->request->params['named']['user'];
 		}
-		if(!empty($this->request->params['named']['text'])) {
+		if (!empty($this->request->params['named']['text'])) {
 			$this->paginate['conditions']['Message.text LIKE'] = "%{$this->request->params['named']['text']}%";
 		}
 		$this->set('messages', $this->paginate());
@@ -69,15 +69,15 @@ class MessagesController extends AppController
 
 	public function admin_delete($id = null)
 	{
-		if(!$this->request->is('post') || !Access::hasRole('Admin')) {
+		if (!$this->request->is('post') || !Access::hasRole('Admin')) {
 			throw new MethodNotAllowedException();
 		}
 		$this->Message->id = $id;
-		if(!$this->Message->exists()) {
+		if (!$this->Message->exists()) {
 			throw new NotFoundException(__('Invalid message'));
 		}
 
-		if($this->Message->delete()) {
+		if ($this->Message->delete()) {
 			$this->Flash->success('The message has been removed!');
 			$this->redirect($this->referer(array('action' => 'index')));
 		}

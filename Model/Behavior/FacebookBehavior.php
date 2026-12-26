@@ -26,13 +26,13 @@ class FacebookBehavior extends ModelBehavior
 	 */
 	public function getFacebookObject()
 	{
-		if($this->facebookObj !== false) {
+		if ($this->facebookObj !== false) {
 			return $this->facebookObj;
 		}
 
 		$settings = $this->_getFacebookSettings();
 
-		if(!class_exists('Facebook') || $settings === false) {
+		if (!class_exists('Facebook') || $settings === false) {
 			$this->log('Could not create a Facebook SDK object');
 			return false;
 		}
@@ -50,7 +50,7 @@ class FacebookBehavior extends ModelBehavior
 	{
 		try {
 			Configure::load('facebook');
-		} catch(ConfigureException $e) {
+		} catch (ConfigureException $e) {
 			$this->log('Could not load the Facebook app settings');
 			return false;
 		}
@@ -76,7 +76,7 @@ class FacebookBehavior extends ModelBehavior
 
 		try {
 			return $sdk->api($endpoint, $type, $params);
-		} catch(FacebookApiException $e) {
+		} catch (FacebookApiException $e) {
 			$this->log("FB API Exception for {$endpoint}");
 			$this->log($e->getType());
 			$this->log($e->getMessage());
@@ -126,13 +126,13 @@ class FacebookBehavior extends ModelBehavior
 		$user_id = $sdk->getUser();
 		$groups = array();
 
-		if($user_id) {
+		if ($user_id) {
 			try {
 				$result = $sdk->api("/{$user_id}/groups", 'GET');
-				if(!empty($result['data'])) {
+				if (!empty($result['data'])) {
 					$groups = $result['data'];
 				}
-			} catch(FacebookApiException $e) {
+			} catch (FacebookApiException $e) {
 				$this->log('Error fetching User Group associations for ' . $user_id);
 			}
 		}
@@ -147,10 +147,9 @@ class FacebookBehavior extends ModelBehavior
 	public function getWhitelistedGroups()
 	{
 		$groups = Configure::read('FB_App.group_whitelist');
-		if(is_string($groups)) {
+		if (is_string($groups)) {
 			return explode(',', $groups);
 		}
 		return null;
 	}
-
 }

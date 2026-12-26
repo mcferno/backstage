@@ -33,7 +33,7 @@ class Twitter extends AppModel
 		));
 		$cb = $this->getAPIObject();
 
-		foreach($accounts as $account) {
+		foreach ($accounts as $account) {
 
 			// Refresh the user's meta data (profile image)
 			ClassRegistry::init('Account')->follow($account['Account']['handle']);
@@ -46,14 +46,14 @@ class Twitter extends AppModel
 
 			// attempt to find the last available tweet.
 			$last_tweet = $this->getLatestTweet($account['Account']['user_id']);
-			if(!empty($last_tweet['Twitter']['id'])) {
+			if (!empty($last_tweet['Twitter']['id'])) {
 				$params['since_id'] = $last_tweet['Twitter']['id'];
 			}
 
 			$records = $cb->statuses_userTimeline($params, true);
 
-			foreach($records as $record) {
-				if(!empty($record['id_str'])) {
+			foreach ($records as $record) {
+				if (!empty($record['id_str'])) {
 					$this->create();
 
 					// base set of fields we are sure will be present
@@ -85,7 +85,7 @@ class Twitter extends AppModel
 	{
 		try {
 			Configure::load('twitter');
-		} catch(ConfigureException $e) {
+		} catch (ConfigureException $e) {
 			$this->log('Could not load the Twitter app settings');
 			return false;
 		}

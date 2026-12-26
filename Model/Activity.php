@@ -27,8 +27,8 @@ class Activity extends AppModel
 		$results = parent::afterFind($results, $primary);
 
 		// inject human friendly strings
-		foreach($results as &$result) {
-			if(isset($result['Activity']['model']) && isset($result[$result['Activity']['model']])) {
+		foreach ($results as &$result) {
+			if (isset($result['Activity']['model']) && isset($result[$result['Activity']['model']])) {
 				$this->{$result['Activity']['model']}->humanizeActivity($result);
 			}
 		}
@@ -38,11 +38,11 @@ class Activity extends AppModel
 
 	public function countNewActivity($user_id, $since = false)
 	{
-		if($since === false) {
+		if ($since === false) {
 			$since = $this->User->field('last_update', array('id' => $user_id));
 
 			// since values was not found, or exceeds the max elapsed time.
-			if($since === false) {
+			if ($since === false) {
 				$since = date(MYSQL_DATE_FORMAT, 0);
 			}
 		}

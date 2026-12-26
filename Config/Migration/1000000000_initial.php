@@ -1,5 +1,6 @@
 <?php
-class Initial extends CakeMigration {
+class Initial extends CakeMigration
+{
 
 /**
  * Migration description
@@ -273,7 +274,8 @@ class Initial extends CakeMigration {
  * @param string $direction Direction of migration process (up or down)
  * @return bool Should process continue
  */
-	public function before($direction) {
+	public function before($direction)
+	{
 		return true;
 	}
 
@@ -283,8 +285,9 @@ class Initial extends CakeMigration {
  * @param string $direction Direction of migration process (up or down)
  * @return bool Should process continue
  */
-	public function after($direction) {
-		if($direction === 'up') {
+	public function after($direction)
+	{
+		if ($direction === 'up') {
 			$dispatcher = new ShellDispatcher('admin_create', false);
 			$dispatcher->dispatch();
 		}

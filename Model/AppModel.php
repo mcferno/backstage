@@ -50,7 +50,7 @@ class AppModel extends Model
 		$source = $url . '?' . http_build_query($args);
 
 		$json = file_get_contents($source);
-		if($json === false) {
+		if ($json === false) {
 			return array();
 		}
 		return json_decode($json, true);

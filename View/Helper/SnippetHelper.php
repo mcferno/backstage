@@ -26,8 +26,12 @@ class SnippetHelper	extends AppHelper
 			: '';
 		$title .= date('M jS, Y', strtotime($asset['Asset']['created']));
 
-		return sprintf($this->snippets['asset'],
-			$url, $asset['Asset']['id'], $image, $title
+		return sprintf(
+			$this->snippets['asset'],
+			$url,
+			$asset['Asset']['id'],
+			$image,
+			$title
 		);
 	}
 }

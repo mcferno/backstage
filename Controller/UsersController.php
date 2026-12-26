@@ -33,12 +33,12 @@ class UsersController extends AppController
 
 	public function admin_login()
 	{
-		if($this->Auth->user('id')) {
+		if ($this->Auth->user('id')) {
 			$this->redirect($this->Auth->redirectUrl());
 		}
 
-		if($this->request->is('post')) {
-			if($this->Auth->login()) {
+		if ($this->request->is('post')) {
+			if ($this->Auth->login()) {
 				$this->User->setLastLogin($this->Auth->user('id'), Configure::read('App.start'));
 				$this->User->setLastSeen($this->Auth->user('id'), Configure::read('App.start'));
 				$this->User->resetUserCache();
@@ -82,7 +82,7 @@ class UsersController extends AppController
 	{
 		$this->User->setLastUpdate($this->Auth->user('id'), Configure::read('App.start'));
 		$view_all = (isset($this->request->params['named']['view']) && $this->request->params['named']['view'] === 'all');
-		if(!$view_all) {
+		if (!$view_all) {
 			$this->paginate['Activity']['conditions']['Activity.user_id <>'] = $this->Auth->user('id');
 		}
 		$this->set('updates', $this->paginate('Activity'));
@@ -94,7 +94,7 @@ class UsersController extends AppController
 	 */
 	public function admin_refresh_updates()
 	{
-		if(Access::hasRole('Admin')) {
+		if (Access::hasRole('Admin')) {
 			ClassRegistry::init('Asset')->refreshPostableIndex();
 			ClassRegistry::init('Contest')->refreshPostableIndex();
 			ClassRegistry::init('Message')->refreshPostableIndex();
@@ -148,7 +148,7 @@ class UsersController extends AppController
 	public function admin_view($id = null)
 	{
 		$this->User->id = $id;
-		if(!$this->User->exists()) {
+		if (!$this->User->exists()) {
 			throw new NotFoundException(__('Invalid user'));
 		}
 		$this->set('user', $this->User->read(null, $id));
@@ -159,9 +159,9 @@ class UsersController extends AppController
 	 */
 	public function admin_add()
 	{
-		if($this->request->is('post')) {
+		if ($this->request->is('post')) {
 			$this->User->create();
-			if($this->User->save($this->request->data)) {
+			if ($this->User->save($this->request->data)) {
 				$this->Flash->success('The user has been saved');
 				$this->redirect(array('action' => 'index'));
 			} else {
@@ -186,23 +186,23 @@ class UsersController extends AppController
 		$this->User->id = $id;
 
 		// non admins can't edit other Users
-		if(!Access::hasRole('Admin') && !Access::isOwner($id)) {
+		if (!Access::hasRole('Admin') && !Access::isOwner($id)) {
 			$this->redirect($this->userHome);
 		}
 
-		if(!$this->User->exists()) {
+		if (!$this->User->exists()) {
 			throw new NotFoundException(__('Invalid user'));
 		}
 
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 
 			// skip password manipulation if left blank
-			if(empty($this->request->data['User']['password'])) {
+			if (empty($this->request->data['User']['password'])) {
 				unset($this->request->data['User']['password']);
 				unset($this->User->validate['password']);
 			}
-			if($this->User->save($this->request->data)) {
-				if(Access::isOwner($id)) {
+			if ($this->User->save($this->request->data)) {
+				if (Access::isOwner($id)) {
 					$msg = 'Your account has been updated.';
 					$self = $this->User->findById($id);
 					$this->Auth->login($self['User']);
@@ -226,15 +226,15 @@ class UsersController extends AppController
 	 */
 	public function admin_fb_groups()
 	{
-		if($this->User->hasFacebookAccess()) {
+		if ($this->User->hasFacebookAccess()) {
 
 			$groups = $this->User->getFacebookUserGroups();
-			if(is_array($groups)) {
+			if (is_array($groups)) {
 				$group_lookup = Hash::combine($groups, '{n}.id', '{n}.name');
 
 				// restrict the allowable group associations based on app-level whitelists
 				$whitelist = $this->User->getWhitelistedGroups();
-				if(is_array($whitelist)) {
+				if (is_array($whitelist)) {
 					$group_lookup = array_intersect_key($group_lookup, array_flip($whitelist));
 				}
 				$this->set('groups', $group_lookup);
@@ -253,14 +253,14 @@ class UsersController extends AppController
 	 */
 	public function admin_delete($id = null)
 	{
-		if(!$this->request->is('post')) {
+		if (!$this->request->is('post')) {
 			throw new MethodNotAllowedException();
 		}
 		$this->User->id = $id;
-		if(!$this->User->exists()) {
+		if (!$this->User->exists()) {
 			throw new NotFoundException(__('Invalid user'));
 		}
-		if($this->User->delete()) {
+		if ($this->User->delete()) {
 			$this->Flash->success('User deleted');
 			$this->redirect(array('action' => 'index'));
 		}
@@ -273,14 +273,14 @@ class UsersController extends AppController
 	 */
 	public function admin_forgot()
 	{
-		if($this->request->is('post')) {
+		if ($this->request->is('post')) {
 			$this->User->set($this->request->data);
 			$this->User->setValidationForResetToken();
-			if($this->User->validates(array('fieldList' => array('email')))) {
+			if ($this->User->validates(array('fieldList' => array('email')))) {
 
 				$user = $this->User->getActiveByEmail($this->request->data('User.email'));
 
-				if(!empty($user)) {
+				if (!empty($user)) {
 					$token = $this->User->generatePasswordResetToken($user['User']['id']);
 					$this->sendResetEmail($user, $token['Token']['token']);
 					$this->Flash->success('A password reset email has been sent!');
@@ -322,20 +322,20 @@ class UsersController extends AppController
 	 */
 	public function admin_reset()
 	{
-		if(empty($this->request->params['token'])) {
+		if (empty($this->request->params['token'])) {
 			throw new NotFoundException('Malformed URL');
 		}
 
 		$user = $this->User->getUserByResetToken($this->request->params['token']);
-		if(empty($user['User']['id'])) {
+		if (empty($user['User']['id'])) {
 			$this->Flash->error('Reset process expired, please request a new one.');
 			$this->redirect(array('action' => 'forgot'));
 		}
 
 		$this->User->setValidationForPasswordReset();
 
-		if($this->request->is('post') || $this->request->is('put')) {
-			if($this->User->save($this->request->data)) {
+		if ($this->request->is('post') || $this->request->is('put')) {
+			if ($this->User->save($this->request->data)) {
 				$this->User->clearResetToken($this->User->id);
 				$this->Auth->login($user['User']);
 				$this->postLogin();

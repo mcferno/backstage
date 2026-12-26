@@ -91,7 +91,7 @@ Configure::write('Dispatcher.filters', array(
 	'CacheDispatcher'
 ));
 
-define('MYSQL_DATE_FORMAT','Y-m-d H:i:s');
+define('MYSQL_DATE_FORMAT', 'Y-m-d H:i:s');
 
 /**
  * Caching configurations
@@ -116,7 +116,7 @@ Configure::write('App.cache_prefix', 'backstage_');
  */
 
 $bootstrap_environment = APP . 'Config' . DS . 'bootstrap.env.php';
-if(file_exists($bootstrap_environment)) {
+if (file_exists($bootstrap_environment)) {
 	include($bootstrap_environment);
 }
 

@@ -29,7 +29,7 @@ class LinksController extends AppController
 	public function admin_index()
 	{
 		// show sticky posts at the top if the order is not manually set
-		if(!isset($this->request->params['named']['sort'])) {
+		if (!isset($this->request->params['named']['sort'])) {
 			$this->paginate['Link']['order'] = 'Link.sticky DESC, Link.created DESC';
 		}
 		$this->defaultPagination();
@@ -51,7 +51,7 @@ class LinksController extends AppController
 	protected function defaultPagination()
 	{
 		// restrict links to those by a specific tag
-		if(isset($this->request->params['named']['tag'])) {
+		if (isset($this->request->params['named']['tag'])) {
 			$tag = $this->Link->Tag->findById($this->request->params['named']['tag']);
 			$this->set('tag', $tag);
 
@@ -69,9 +69,9 @@ class LinksController extends AppController
 		}
 
 		// restrict links to those by a specific user
-		if(isset($this->request->params['named']['user'])) {
+		if (isset($this->request->params['named']['user'])) {
 			$this->Message->User->id = $this->request->params['named']['user'];
-			if($this->Message->User->exists()) {
+			if ($this->Message->User->exists()) {
 				$this->paginate['Link']['conditions']['Link.user_id'] = $this->request->params['named']['user'];
 				$this->set('user', $this->Message->User->findById($this->request->params['named']['user']));
 			}
@@ -94,7 +94,7 @@ class LinksController extends AppController
 	public function admin_view($id = null)
 	{
 		$this->Link->id = $id;
-		if(!$this->Link->exists()) {
+		if (!$this->Link->exists()) {
 			throw new NotFoundException(__('Invalid link'));
 		}
 		$link = $this->Link->find('first', array(
@@ -112,7 +112,7 @@ class LinksController extends AppController
 		$this->set('message_tally', $tally);
 
 		// owner
-		if(Access::isOwner($link['Link']['user_id'])) {
+		if (Access::isOwner($link['Link']['user_id'])) {
 			$this->set('tag_tally', $this->Link->getTagTally(array('Link.user_id' => $this->Auth->user('id'))));
 		} else {
 			$this->set('tag_tally', $this->Link->getTagTally());
@@ -122,11 +122,11 @@ class LinksController extends AppController
 
 	public function admin_add()
 	{
-		if($this->request->is('post')) {
+		if ($this->request->is('post')) {
 			$this->Link->create();
 			$this->Link->set('user_id', $this->Auth->user('id'));
 
-			if($this->Link->save($this->request->data)) {
+			if ($this->Link->save($this->request->data)) {
 				$this->Flash->success('Your new link has been added!');
 				$this->redirect(array('action' => 'index'));
 			} else {
@@ -140,11 +140,11 @@ class LinksController extends AppController
 	public function admin_edit($id = null)
 	{
 		$this->Link->id = $id;
-		if(!$this->Link->exists()) {
+		if (!$this->Link->exists()) {
 			throw new NotFoundException(__('Invalid link'));
 		}
-		if($this->request->is('post') || $this->request->is('put')) {
-			if($this->Link->save($this->request->data)) {
+		if ($this->request->is('post') || $this->request->is('put')) {
+			if ($this->Link->save($this->request->data)) {
 				$this->Flash->success('The link has been updated!');
 				$this->redirect(array('action' => 'index'));
 			} else {
@@ -160,7 +160,7 @@ class LinksController extends AppController
 			));
 
 			// compile existing tags
-			if(!empty($this->request->data['Tag'])) {
+			if (!empty($this->request->data['Tag'])) {
 				$this->request->data['Tagging']['tags'] = implode(',', Hash::extract($this->request->data['Tag'], '{n}.name'));
 			}
 		}
@@ -178,27 +178,27 @@ class LinksController extends AppController
 	public function admin_image($id = null)
 	{
 		$this->Link->id = $id;
-		if(!$this->Link->exists()) {
+		if (!$this->Link->exists()) {
 			throw new NotFoundException(__('Invalid link'));
 		}
 
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 
 			// base file path of the eventual new image (missing extension)
 			$new_file = "{$this->Link->thumbnailPath}/full/{$id}.";
 			$baseDir = IMAGES . dirname($new_file);
 
 			// ensure the base directory exists
-			if(!file_exists($baseDir)) {
+			if (!file_exists($baseDir)) {
 				$dir = new Folder($baseDir, true, 0755);
 			}
 
 			// file upload
-			if(!empty($this->request->data['Link']['image']['name'])) {
+			if (!empty($this->request->data['Link']['image']['name'])) {
 
 				$valid = $this->Upload->isValidUpload($this->request->data['Link']['image']);
 
-				if($valid === true) {
+				if ($valid === true) {
 					$this->Upload->cleanPath(IMAGES . $new_file . '*'); // remove existing images
 					$new_file .= $this->Upload->getExtension($this->request->data['Link']['image']['name']);
 					move_uploaded_file($this->request->data['Link']['image']['tmp_name'], IMAGES . $new_file);
@@ -213,12 +213,12 @@ class LinksController extends AppController
 			} else {
 				$valid = $this->Upload->isValidURL($this->request->data['Link']['url']);
 
-				if($valid === true) {
+				if ($valid === true) {
 					$this->Upload->cleanPath(IMAGES . $new_file . '*'); // remove existing images
 					$new_file .= $this->Upload->getExtension($this->request->data['Link']['url']);
 					$file = $this->Upload->saveURLtoFile($this->request->data['Link']['url'], IMAGES . $new_file);
 
-					if($file !== false) {
+					if ($file !== false) {
 						$this->Flash->success('Image saved! Please crop the image below to complete the process.');
 						$this->redirect(array('action' => 'image', $id, 'mode' => 'crop'));
 					} else {
@@ -247,16 +247,16 @@ class LinksController extends AppController
 			'status' => 'failed'
 		);
 
-		if(!empty($this->data['image_id'])) {
+		if (!empty($this->data['image_id'])) {
 
 			$this->Link->id = $this->data['image_id'];
-			if($this->Link->exists()) {
+			if ($this->Link->exists()) {
 
 				// remove existing thumbs before proceeding
 				$this->Upload->cleanPath(IMAGES . "{$this->Link->thumbnailPath}/{$this->data['image_id']}.*");
 
 				$status = $this->Link->saveThumbnail($this->data['image_id'], $this->data['coords']);
-				if($status) {
+				if ($status) {
 					$this->Flash->success('The image has been cropped and saved.');
 					$response['status'] = 'success';
 					$response['redirect'] = Router::url(array('controller' => 'links', 'action' => 'view', $this->data['image_id']));
@@ -270,20 +270,20 @@ class LinksController extends AppController
 
 	public function admin_delete($id = null)
 	{
-		if(!$this->request->is('post')) {
+		if (!$this->request->is('post')) {
 			throw new MethodNotAllowedException();
 		}
 		$this->Link->id = $id;
-		if(!$this->Link->exists()) {
+		if (!$this->Link->exists()) {
 			throw new NotFoundException(__('Invalid link'));
 		}
 
-		if(!Access::hasRole('Admin') && !$this->Link->isOwner($this->Auth->user('id'))) {
+		if (!Access::hasRole('Admin') && !$this->Link->isOwner($this->Auth->user('id'))) {
 			$this->Flash->error('Sorry, only the owner of this link can delete it!');
 			$this->redirect(array('action' => 'index'));
 		}
 
-		if($this->Link->delete()) {
+		if ($this->Link->delete()) {
 			$this->Flash->success('Your link has been removed!');
 			$this->redirect(array('action' => 'index'));
 		}

@@ -39,13 +39,13 @@ class ContestsController extends AppController
 	 */
 	public function admin_add()
 	{
-		if($this->request->is('post')) {
+		if ($this->request->is('post')) {
 			$this->Contest->create();
-			if($this->Contest->save($this->request->data)) {
+			if ($this->Contest->save($this->request->data)) {
 				$this->Flash->success('Your caption battle has started!');
 
 				// announce contest if FB integration exists
-				if($this->Session->check('Auth.User.fb_target')) {
+				if ($this->Session->check('Auth.User.fb_target')) {
 					$this->redirect(array('action' => 'announce', $this->Contest->id));
 
 				} else {
@@ -63,7 +63,7 @@ class ContestsController extends AppController
 	 */
 	public function admin_announce($id = null)
 	{
-		if(!$id || !$this->Session->check('Auth.User.fb_target')) {
+		if (!$id || !$this->Session->check('Auth.User.fb_target')) {
 			$this->redirect(array('action' => 'index'));
 		}
 
@@ -71,12 +71,12 @@ class ContestsController extends AppController
 		$contest_route = array('action' => 'view', $id);
 
 		// contest not found, or user is not the contest owner
-		if(!$contest || !Access::isOwner($contest['Contest']['user_id'])) {
+		if (!$contest || !Access::isOwner($contest['Contest']['user_id'])) {
 			$this->Flash->error('Caption battle could not be found. Please try again.');
 			$this->redirect($contest_route);
 		}
 
-		if($this->User->hasFacebookAccess()) {
+		if ($this->User->hasFacebookAccess()) {
 			$asset_path = $this->Asset->getPath($contest['Contest']['asset_id'], 200);
 
 			$fbPost = array(
@@ -88,14 +88,14 @@ class ContestsController extends AppController
 			);
 
 			// attach optional message
-			if(!empty($contest['Contest']['message']) && trim($contest['Contest']['message']) != '') {
+			if (!empty($contest['Contest']['message']) && trim($contest['Contest']['message']) != '') {
 				$fbPost['message'] = $contest['Contest']['message'];
 			}
 
 			$result = $this->User->facebookApiCall('/' . $this->Session->read('Auth.User.fb_target') . '/feed', 'POST', $fbPost);
 
 			// post was successful, record the id for reference
-			if(!empty($result['id'])) {
+			if (!empty($result['id'])) {
 				$this->Contest->id = $id;
 				$this->Contest->saveField('fb_id', $result['id']);
 
@@ -119,7 +119,7 @@ class ContestsController extends AppController
 	 */
 	public function admin_view($id = null)
 	{
-		if(empty($id) || !$this->Contest->exists($id)) {
+		if (empty($id) || !$this->Contest->exists($id)) {
 			$this->Flash->error('Sorry, that contest doesn’t appear to exist');
 			$this->redirect(array('action' => 'index'));
 		}
@@ -131,21 +131,21 @@ class ContestsController extends AppController
 			)
 		));
 
-		if(!empty($contest['Winner'])) {
+		if (!empty($contest['Winner'])) {
 			$this->Asset->addMetaData($contest['Winner']);
 		}
 
 		$this->set('contest', $contest);
 
 		// fetch all entries for the landing page
-		if(isset($this->request->params['named']['page'])) {
+		if (isset($this->request->params['named']['page'])) {
 			$this->paginate['Asset']['limit'] = 1;
 		} else {
 			$this->paginate['Asset']['limit'] = 100;
 		}
 
 		// set the winning entry to the first position
-		if(!empty($contest['Contest']['winning_asset_id'])) {
+		if (!empty($contest['Contest']['winning_asset_id'])) {
 			$this->paginate['Asset']['order'] = "Asset.id = \"{$contest['Contest']['winning_asset_id']}\" DESC, Asset.created DESC";
 		}
 
@@ -174,7 +174,7 @@ class ContestsController extends AppController
 	public function admin_set_winner($contest_id = null, $asset_id = null)
 	{
 		// sanity check
-		if(empty($contest_id) || empty($asset_id) || !$this->Contest->exists($contest_id) || !$this->Asset->exists($asset_id)) {
+		if (empty($contest_id) || empty($asset_id) || !$this->Contest->exists($contest_id) || !$this->Asset->exists($asset_id)) {
 			$this->Flash->error('Malformed URL.');
 			$this->redirect($this->referer(array('action' => 'index')));
 		}
@@ -187,23 +187,23 @@ class ContestsController extends AppController
 		));
 
 		// enforce ownership of the contest
-		if(!$this->Contest->isOwner($contest_id, $this->Auth->user('id'))) {
+		if (!$this->Contest->isOwner($contest_id, $this->Auth->user('id'))) {
 			$this->Flash->error('Sorry, only the Caption Battle creator can declare the winner.');
 			$this->redirect($this->referer(array('action' => 'view', $contest_id)));
 		}
 
 		// enforce that a Contest not be closed too quickly
-		if($this->Contest->isRecent($contest_id, 12 * HOUR)) {
+		if ($this->Contest->isRecent($contest_id, 12 * HOUR)) {
 			$this->Flash->error('Sorry, the Caption Battle is too new, please allow 12 hrs or more for everyone to have a chance to submit entries.');
 			$this->redirect($this->referer(array('action' => 'view', $contest_id)));
 		}
 
 		// set the winner
-		if($this->Contest->setWinningAsset($contest_id, $asset_id)) {
+		if ($this->Contest->setWinningAsset($contest_id, $asset_id)) {
 			$this->Flash->success('The Caption Battle has ended, the winner is now set.');
 
 			// announce winner if FB integration exists
-			if($this->Session->check('Auth.User.fb_target')) {
+			if ($this->Session->check('Auth.User.fb_target')) {
 				$this->redirect(array('action' => 'announce_winner', $contest_id));
 			} else {
 				$this->redirect(array('action' => 'view', $contest_id, 'page' => 1));
@@ -216,7 +216,7 @@ class ContestsController extends AppController
 	 */
 	public function admin_announce_winner($id = null)
 	{
-		if(!$id || !$this->Session->check('Auth.User.fb_target')) {
+		if (!$id || !$this->Session->check('Auth.User.fb_target')) {
 			$this->redirect(array('action' => 'index'));
 		}
 
@@ -231,7 +231,7 @@ class ContestsController extends AppController
 		$winner_route = array('action' => 'view', $id, 'page' => 1);
 
 		// contest not found, or user is not the contest owner
-		if(!$contest || !Access::isOwner($contest['Contest']['user_id'])) {
+		if (!$contest || !Access::isOwner($contest['Contest']['user_id'])) {
 			$this->Flash->error('Caption battle could not be found. Please try again.');
 			$this->redirect($contest_route);
 		}
@@ -239,12 +239,12 @@ class ContestsController extends AppController
 		$fbSDK = $this->User->getFacebookObject();
 
 		// verify active FB user session
-		if($fbSDK->getUser()) {
+		if ($fbSDK->getUser()) {
 
 			$asset_path = $this->Asset->getPath($contest['Contest']['winning_asset_id'], 200);
 
 			// creator chose himself as winner
-			if(Access::isOwner($contest['Winner']['User']['id'])) {
+			if (Access::isOwner($contest['Winner']['User']['id'])) {
 				$winner = $this->Auth->user('username') . ' has chosen himself as the winner.';
 			} else {
 				$winner = $this->Auth->user('username') . " has chosen {$contest['Winner']['User']['username']} as the winner.";
@@ -263,11 +263,11 @@ class ContestsController extends AppController
 				$res = $fbSDK->api($endpoint, 'POST', $fbPost);
 
 				// post was successful, record the id for reference
-				if(!empty($res['id'])) {
+				if (!empty($res['id'])) {
 					$this->Flash->success('The caption battle winner has been announced on Facebook!');
 					$this->redirect($winner_route);
 				}
-			} catch(FacebookApiException $e) {
+			} catch (FacebookApiException $e) {
 				$this->log("FB API contest winnner Exception for {$endpoint}");
 				$this->log($e->getType());
 				$this->log($e->getMessage());
@@ -285,5 +285,4 @@ class ContestsController extends AppController
 
 		$this->redirect($fbSDK->getLoginUrl($login_params));
 	}
-
 }

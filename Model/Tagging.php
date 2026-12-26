@@ -30,7 +30,7 @@ class Tagging extends AppModel
 		$remove_tags = array_diff($existing_taggings, $desired_taggings);
 
 		// no work to do, early exit
-		if(empty($new_tags) && empty($remove_tags)) {
+		if (empty($new_tags) && empty($remove_tags)) {
 			return;
 		}
 
@@ -45,9 +45,9 @@ class Tagging extends AppModel
 		$add_tag_ids = array();
 
 		// assign each existing tag for association, or disassociation
-		foreach($tags as $tag) {
+		foreach ($tags as $tag) {
 			// queue for disassociation
-			if(in_array($tag['Tag']['name'], $remove_tags)) {
+			if (in_array($tag['Tag']['name'], $remove_tags)) {
 				$remove_tag_ids[] = $tag['Tag']['id'];
 
 			// add existing tag association
@@ -63,7 +63,7 @@ class Tagging extends AppModel
 		}
 
 		// process remaining new tags
-		foreach($new_tags as $tag) {
+		foreach ($new_tags as $tag) {
 			$this->Tag->create();
 			$this->Tag->save(array(
 				'user_id' => $data['user_id'],
@@ -78,7 +78,7 @@ class Tagging extends AppModel
 		}
 
 		// disassociate tags
-		if(!empty($remove_tag_ids)) {
+		if (!empty($remove_tag_ids)) {
 			$this->deleteAll(array(
 				'foreign_id' => $data['foreign_id'],
 				'model' => $data['model'],
@@ -87,7 +87,7 @@ class Tagging extends AppModel
 		}
 
 		// associate tags
-		if(!empty($add_tag_ids)) {
+		if (!empty($add_tag_ids)) {
 			$this->saveMany($add_tag_ids);
 		}
 	}
@@ -109,12 +109,12 @@ class Tagging extends AppModel
 
 		$to_tag = array_diff($targets, $existing_targets);
 
-		if(empty($to_tag)) {
+		if (empty($to_tag)) {
 			return true;
 		}
 
 		$add_tags = array();
-		foreach($to_tag as $foreign_id) {
+		foreach ($to_tag as $foreign_id) {
 			$add_tags[] = array(
 				'tag_id' => $tag_id,
 				'model' => $model,

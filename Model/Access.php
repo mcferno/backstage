@@ -33,7 +33,7 @@ class Access
 	public static function getRole()
 	{
 
-		if(isset(self::$cache['role'])) {
+		if (isset(self::$cache['role'])) {
 			return self::$cache['role'];
 		}
 
@@ -41,10 +41,10 @@ class Access
 		$role = self::$roles['Public'];
 
 		// user is authenticated
-		if(CakeSession::check('Auth.User.id')) {
+		if (CakeSession::check('Auth.User.id')) {
 
 			// User is of the admin group
-			if(CakeSession::check('Auth.User.role') && intval(CakeSession::read('Auth.User.role')) === 1) {
+			if (CakeSession::check('Auth.User.role') && intval(CakeSession::read('Auth.User.role')) === 1) {
 				$role = self::$roles['Admin'];
 
 			// Standard user account
@@ -65,7 +65,7 @@ class Access
 	public static function isOwner($user_id)
 	{
 
-		if(!CakeSession::check('Auth.User.id')) {
+		if (!CakeSession::check('Auth.User.id')) {
 			return false;
 		}
 
@@ -85,13 +85,13 @@ class Access
 	public static function hasRole($roleName, $strict = false)
 	{
 		// misconfigured request, throw an error
-		if(!isset(self::$roles[$roleName])) {
+		if (!isset(self::$roles[$roleName])) {
 			throw new Exception("The requested User role {$roleName} does not exist.");
 		}
 
 		$userRole = self::getRole();
 
-		if($strict === true) {
+		if ($strict === true) {
 			return $userRole === self::$roles[$roleName];
 		}
 

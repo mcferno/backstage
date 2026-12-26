@@ -20,7 +20,7 @@ class Account extends AppModel
 
 		$record = ClassRegistry::init('Twitter')->getAPIObject()->users_show($params, true);
 
-		if(!empty($record['id'])) {
+		if (!empty($record['id'])) {
 
 			$existing = $this->find('first', array(
 				'conditions' => array(
@@ -31,7 +31,7 @@ class Account extends AppModel
 			$this->create();
 
 			// found an existing record, update it
-			if(!empty($existing[$this->alias]['user_id'])) {
+			if (!empty($existing[$this->alias]['user_id'])) {
 				$this->id = $existing[$this->alias][$this->primaryKey];
 			}
 

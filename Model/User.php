@@ -65,12 +65,12 @@ class User extends AppModel
 	public function beforeSave($options = array())
 	{
 		// hash password
-		if(!empty($this->data[$this->alias]['password'])) {
+		if (!empty($this->data[$this->alias]['password'])) {
 			Security::setHash('sha256');
 			$this->data[$this->alias]['password'] = AuthComponent::password($this->data[$this->alias]['password']);
 		}
 
-		if(isset($this->data[$this->alias]['fb_target']) && $this->data[$this->alias]['fb_target'] == '') {
+		if (isset($this->data[$this->alias]['fb_target']) && $this->data[$this->alias]['fb_target'] == '') {
 			$this->data[$this->alias]['fb_target'] = null;
 		}
 		return true;
@@ -78,10 +78,10 @@ class User extends AppModel
 
 	public function afterFind($results, $primary = false)
 	{
-		if($this->attachTimeDeltas) {
+		if ($this->attachTimeDeltas) {
 			$now = Configure::read('App.start');
-			foreach($results as &$result) {
-				if(isset($result['User']['last_ack'])) {
+			foreach ($results as &$result) {
+				if (isset($result['User']['last_ack'])) {
 					$result['User']['last_ack_delta'] = $now - strtotime($result['User']['last_ack']);
 				}
 			}
@@ -175,7 +175,7 @@ class User extends AppModel
 		$users = Cache::read('onlineUsers', 'online_status');
 
 		// cache-miss
-		if($users === false) {
+		if ($users === false) {
 			$this->attachTimeDeltas = true;
 			$users = $this->find('all', array(
 				'fields' => array('username', 'last_ack'),
@@ -209,7 +209,7 @@ class User extends AppModel
 	public function getSessionIdentifier($user_id)
 	{
 
-		if(!$this->exists($user_id)) {
+		if (!$this->exists($user_id)) {
 			return false;
 		}
 
@@ -217,7 +217,7 @@ class User extends AppModel
 		$key = $this->field('session_key');
 
 		// set a new key if one does not exist
-		if(empty($key)) {
+		if (empty($key)) {
 			$key = CakeText::uuid();
 			$this->saveField('session_key', $key);
 		}
@@ -287,7 +287,7 @@ class User extends AppModel
 	public function getUserByResetToken($token)
 	{
 		$token = ClassRegistry::init('Token')->getActiveToken($token);
-		if(empty($token)) {
+		if (empty($token)) {
 			return null;
 		}
 
@@ -304,7 +304,7 @@ class User extends AppModel
 	public function setValidationForPasswordReset()
 	{
 		$rules = $this->validator();
-		foreach($rules as $key => $ruleset) {
+		foreach ($rules as $key => $ruleset) {
 			unset($rules[$key]);
 		}
 

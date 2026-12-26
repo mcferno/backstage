@@ -1,6 +1,7 @@
 <?php
 App::uses('AppModel', 'Model');
 use WideImage\WideImage;
+
 /**
  * A user owned URL bookmarking and classification system
  */
@@ -31,12 +32,12 @@ class Link extends AppModel
 	{
 
 		// singular set
-		if(!empty($results['id'])) {
+		if (!empty($results['id'])) {
 			$this->attachImages($results);
 
 		// multiple set
-		} elseif(!empty($results[0]['Link'])) {
-			foreach($results as &$result) {
+		} elseif (!empty($results[0]['Link'])) {
+			foreach ($results as &$result) {
 				$this->attachImages($result['Link']);
 			}
 		}
@@ -51,11 +52,11 @@ class Link extends AppModel
 	 */
 	public function attachImages(&$link)
 	{
-		if(!empty($link['id'])) {
+		if (!empty($link['id'])) {
 			$image_path = "{$this->thumbnailPath}/{$link['id']}";
-			if(file_exists(IMAGES_URL . "{$image_path}.jpg")) {
+			if (file_exists(IMAGES_URL . "{$image_path}.jpg")) {
 				$link['thumbnail'] = "{$image_path}.jpg";
-			} elseif(file_exists(IMAGES_URL . "{$image_path}.png")) {
+			} elseif (file_exists(IMAGES_URL . "{$image_path}.png")) {
 				$link['thumbnail'] = "{$image_path}.png";
 			}
 		}
@@ -64,13 +65,13 @@ class Link extends AppModel
 	public function humanizeActivity(&$link)
 	{
 		$link['Activity']['phrase'] = ":user added a new link";
-		if(!empty($link['Link']['title'])) {
+		if (!empty($link['Link']['title'])) {
 			$link['Activity']['phrase'] .= " called \"{$link['Link']['title']}\".";
 		}
 		$link['Activity']['icon'] = 'application-browser';
 		$link['Activity']['link'] = array('controller' => 'links', 'action' => 'view', $link['Link']['id']);
 
-		if(isset($link['Link']['thumbnail'])) {
+		if (isset($link['Link']['thumbnail'])) {
 			$link['Activity']['preview'] = $link['Activity']['preview-small'] = $link['Link']['thumbnail'];
 		}
 	}
@@ -84,11 +85,11 @@ class Link extends AppModel
 		$screenshot = $this->thumbnailPath . DS . 'full' . DS . $link_id;
 		$thumbnail = $this->thumbnailPath . DS . $link_id;
 
-		if(file_exists(IMAGES_URL . "{$screenshot}.jpg")) {
+		if (file_exists(IMAGES_URL . "{$screenshot}.jpg")) {
 			$screenshot .= '.jpg';
 			$thumbnail .= '.jpg';
 			$is_jpeg = true;
-		} elseif(file_exists(IMAGES_URL . "{$screenshot}.png")) {
+		} elseif (file_exists(IMAGES_URL . "{$screenshot}.png")) {
 			$screenshot .= '.png';
 			$thumbnail .= '.png';
 			$is_jpeg = false;
@@ -98,13 +99,13 @@ class Link extends AppModel
 		}
 		$image = WideImage::load(IMAGES_URL . $screenshot);
 
-		if($image === false) {
+		if ($image === false) {
 			$this->log('Could not open file upload.');
 			return false;
 		}
 
 		$cropped = $image->crop($crop['x1'], $crop['y1'], $crop['w'], $crop['h'])->resize($this->thumbnailSize, $this->thumbnailSize);
-		if($is_jpeg) {
+		if ($is_jpeg) {
 			$cropped->saveToFile(IMAGES_URL . $thumbnail, 90);
 		} else {
 			$cropped->saveToFile(IMAGES_URL . $thumbnail);

@@ -14,10 +14,10 @@ class TaggableBehavior extends ModelBehavior
 	{
 
 		// detect string tags and convert to proper relationships
-		if(!empty($Model->data[$this->joinModelName]['tags'])) {
+		if (!empty($Model->data[$this->joinModelName]['tags'])) {
 			$data = $Model->data[$this->joinModelName];
 
-			if($created) {
+			if ($created) {
 				$data['foreign_id'] = $Model->id;
 			}
 
@@ -44,7 +44,7 @@ class TaggableBehavior extends ModelBehavior
 			'order' => 'count DESC'
 		);
 
-		if(!empty($model_conditions)) {
+		if (!empty($model_conditions)) {
 
 			$options['fields'] .= ", {$Model->alias}.*";
 			$options['conditions'] = array_merge_recursive($options['conditions'], $model_conditions);

@@ -1,10 +1,11 @@
 <?php
 // allow bootstrap.env.php to dictate the proper DB credentials
-if(!class_exists('DATABASE_CONFIG')) {
+if (!class_exists('DATABASE_CONFIG')) {
 
-class DATABASE_CONFIG {
+	class DATABASE_CONFIG
+	{
 
-	public $default = array(
+		public $default = array(
 		'datasource' => 'Database/Mysql',
 		'persistent' => false,
 		'host' => 'localhost',
@@ -12,9 +13,9 @@ class DATABASE_CONFIG {
 		'password' => 'password',
 		'database' => 'database',
 		'encoding' => 'utf8'
-	);
+		);
 
-	public $test = array(
+		public $test = array(
 		'datasource' => 'Database/Mysql',
 		'persistent' => false,
 		'host' => 'localhost',
@@ -22,7 +23,7 @@ class DATABASE_CONFIG {
 		'password' => 'mysql',
 		'database' => 'testbed_test',
 		'encoding' => 'utf8'
-	);
-}
+		);
+	}
 
 }

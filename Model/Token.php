@@ -14,7 +14,7 @@ class Token extends AppModel
 		$conditions = array(
 			'foreign_id' => $id
 		);
-		if(!empty($type)) {
+		if (!empty($type)) {
 			$conditions['type'] = $type;
 		}
 

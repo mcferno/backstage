@@ -12,7 +12,7 @@ class AppFormHelper extends FormHelper
 		$newClass = parent::addClass($options, $class, $key);
 
 		// inject bootstrap friendly class names
-		if(isset($newClass['class']) && strpos($newClass['class'], 'control-group') === false) {
+		if (isset($newClass['class']) && strpos($newClass['class'], 'control-group') === false) {
 			$newClass['class'] .= ' form-group';
 		}
 		return $newClass;
@@ -21,7 +21,7 @@ class AppFormHelper extends FormHelper
 	public function error($field, $text = null, $options = array())
 	{
 		// inject bootstrap friendly class names
-		if(isset($options['class'])) {
+		if (isset($options['class'])) {
 			$options['class'] .= ' help-inline';
 		} else {
 			$options['class'] = 'error-message help-inline';

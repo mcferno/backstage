@@ -49,7 +49,7 @@ class VideosController extends AppController
 	protected function defaultPagination()
 	{
 		// restrict videos to those by a specific tag
-		if(isset($this->request->params['named']['tag'])) {
+		if (isset($this->request->params['named']['tag'])) {
 			$tag = $this->Video->Tag->findById($this->request->params['named']['tag']);
 			$this->set('tag', $tag);
 
@@ -67,9 +67,9 @@ class VideosController extends AppController
 		}
 
 		// restrict videos to those by a specific user
-		if(isset($this->request->params['named']['user'])) {
+		if (isset($this->request->params['named']['user'])) {
 			$this->Message->User->id = $this->request->params['named']['user'];
-			if($this->Message->User->exists()) {
+			if ($this->Message->User->exists()) {
 				$this->paginate['Video']['conditions']['Video.user_id'] = $this->request->params['named']['user'];
 				$this->set('user', $this->Message->User->findById($this->request->params['named']['user']));
 			}
@@ -91,13 +91,13 @@ class VideosController extends AppController
 
 	public function admin_add()
 	{
-		if($this->request->is('post')) {
+		if ($this->request->is('post')) {
 			$this->Video->create();
 			$this->Video->set('user_id', $this->Auth->user('id'));
 
 			$data = $this->Video->convertDate($this->request->data);
-			if($this->Video->save($data)) {
-				if(empty($this->request->data['Video']['url'])) {
+			if ($this->Video->save($data)) {
+				if (empty($this->request->data['Video']['url'])) {
 					$this->Flash->success('Your video has been added! Please provide a screencap.');
 					$this->redirect(array('action' => 'image', $this->Video->id));
 				} else {
@@ -117,18 +117,18 @@ class VideosController extends AppController
 	 */
 	public function admin_upload($id = null)
 	{
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 
 			// base file path of the eventual new image (missing extension)
 			$new_file = "{$this->Video->thumbnailPath}/{$id}.";
 			$this->Upload->makeDirectoryWritable(dirname(IMAGES . $new_file));
 
 			// file upload
-			if(!empty($this->request->data['Video']['mp4_file']['name']) || !empty($this->request->data['Video']['webm_file']['name'])) {
+			if (!empty($this->request->data['Video']['mp4_file']['name']) || !empty($this->request->data['Video']['webm_file']['name'])) {
 
 				// mp4 upload
 				$valid_mp4 = $this->Upload->isValidUpload($this->request->data['Video']['mp4_file']);
-				if($valid_mp4 === true) {
+				if ($valid_mp4 === true) {
 					$mp4_file = $new_file . 'mp4';
 					$this->Upload->cleanPath(IMAGES . $mp4_file);
 					move_uploaded_file($this->request->data['Video']['mp4_file']['tmp_name'], IMAGES . $mp4_file);
@@ -139,7 +139,7 @@ class VideosController extends AppController
 
 				// webm upload
 				$valid_webm = $this->Upload->isValidUpload($this->request->data['Video']['webm_file']);
-				if($valid_webm === true) {
+				if ($valid_webm === true) {
 					$webm_file = $new_file . 'webm';
 					$this->Upload->cleanPath(IMAGES . $webm_file);
 					move_uploaded_file($this->request->data['Video']['webm_file']['tmp_name'], IMAGES . $webm_file);
@@ -148,7 +148,7 @@ class VideosController extends AppController
 					$this->Video->saveField('webm', true);
 				}
 
-				if($valid_mp4 === true || $valid_webm === true) {
+				if ($valid_mp4 === true || $valid_webm === true) {
 					$this->Flash->success('Video(s) saved!');
 					$this->redirect(array('action' => 'view', $id));
 				} else {
@@ -170,22 +170,22 @@ class VideosController extends AppController
 	public function admin_image($id = null)
 	{
 		$this->Video->id = $id;
-		if(!$this->Video->exists()) {
+		if (!$this->Video->exists()) {
 			throw new NotFoundException(__('Invalid video'));
 		}
 
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 
 			// base file path of the eventual new image (missing extension)
 			$new_file = "{$this->Video->thumbnailPath}/full/{$id}.";
 			$this->Upload->makeDirectoryWritable(dirname(IMAGES . $new_file));
 
 			// file upload
-			if(!empty($this->request->data['Video']['image']['name'])) {
+			if (!empty($this->request->data['Video']['image']['name'])) {
 
 				$valid = $this->Upload->isValidUpload($this->request->data['Video']['image']);
 
-				if($valid === true) {
+				if ($valid === true) {
 					$this->Upload->cleanPath(IMAGES . $new_file . '.png'); // remove existing images
 					$this->Upload->cleanPath(IMAGES . $new_file . '.jpg'); // remove existing images
 					$new_file .= $this->Upload->getExtension($this->request->data['Video']['image']['name']);
@@ -201,13 +201,13 @@ class VideosController extends AppController
 			} else {
 				$valid = $this->Upload->isValidURL($this->request->data['Video']['url']);
 
-				if($valid === true) {
+				if ($valid === true) {
 					$this->Upload->cleanPath(IMAGES . $new_file . '.png'); // remove existing images
 					$this->Upload->cleanPath(IMAGES . $new_file . '.jpg'); // remove existing images
 					$new_file .= $this->Upload->getExtension($this->request->data['Video']['url']);
 					$file = $this->Upload->saveURLtoFile($this->request->data['Video']['url'], IMAGES . $new_file);
 
-					if($file !== false) {
+					if ($file !== false) {
 						$this->Flash->success('Image saved! Please crop the image below to complete the process.');
 						$this->redirect(array('action' => 'image', $id, 'mode' => 'crop'));
 					} else {
@@ -236,17 +236,17 @@ class VideosController extends AppController
 			'status' => 'failed'
 		);
 
-		if(!empty($this->data['image_id'])) {
+		if (!empty($this->data['image_id'])) {
 
 			$this->Video->id = $this->data['image_id'];
-			if($this->Video->exists()) {
+			if ($this->Video->exists()) {
 
 				// remove existing thumbs before proceeding
 				$this->Upload->cleanPath(IMAGES . "{$this->Video->thumbnailPath}/{$this->data['image_id']}.png"); // remove existing images
 				$this->Upload->cleanPath(IMAGES . "{$this->Video->thumbnailPath}/{$this->data['image_id']}.jpg"); // remove existing images
 
 				$status = $this->Video->saveThumbnail($this->data['image_id'], $this->data['coords']);
-				if($status) {
+				if ($status) {
 					$this->Flash->success('The image has been cropped and saved.');
 					$response['status'] = 'success';
 					$response['redirect'] = Router::url(array('controller' => 'videos', 'action' => 'view', $this->data['image_id']));
@@ -261,12 +261,12 @@ class VideosController extends AppController
 	public function admin_edit($id = null)
 	{
 		$this->Video->id = $id;
-		if(!$this->Video->exists()) {
+		if (!$this->Video->exists()) {
 			throw new NotFoundException(__('Invalid video'));
 		}
-		if($this->request->is('post') || $this->request->is('put')) {
+		if ($this->request->is('post') || $this->request->is('put')) {
 			$data = $this->Video->convertDate($this->request->data);
-			if($this->Video->save($data)) {
+			if ($this->Video->save($data)) {
 				$this->Flash->success('The video has been updated!');
 				$this->redirect(array('action' => 'index'));
 			} else {
@@ -283,7 +283,7 @@ class VideosController extends AppController
 			$this->request->data['Video']['duration'] = $this->request->data['Video']['duration_nice'];
 
 			// compile existing tags
-			if(!empty($this->request->data['Tag'])) {
+			if (!empty($this->request->data['Tag'])) {
 				$this->request->data['Tagging']['tags'] = implode(',', Hash::extract($this->request->data['Tag'], '{n}.name'));
 			}
 		}
@@ -294,7 +294,7 @@ class VideosController extends AppController
 	public function admin_view($id = null)
 	{
 		$this->Video->id = $id;
-		if(!$this->Video->exists()) {
+		if (!$this->Video->exists()) {
 			throw new NotFoundException(__('Invalid video'));
 		}
 		$video = $this->Video->find('first', array(
@@ -312,7 +312,7 @@ class VideosController extends AppController
 		$this->set('message_tally', $tally);
 
 		// owner
-		if(Access::isOwner($video['Video']['user_id'])) {
+		if (Access::isOwner($video['Video']['user_id'])) {
 			$this->set('tag_tally', $this->Video->getTagTally(array('Video.user_id' => $this->Auth->user('id'))));
 		} else {
 			$this->set('tag_tally', $this->Video->getTagTally());
@@ -322,25 +322,24 @@ class VideosController extends AppController
 
 	public function admin_delete($id = null)
 	{
-		if(!$this->request->is('post')) {
+		if (!$this->request->is('post')) {
 			throw new MethodNotAllowedException();
 		}
 		$this->Video->id = $id;
-		if(!$this->Video->exists()) {
+		if (!$this->Video->exists()) {
 			throw new NotFoundException(__('Invalid video'));
 		}
 
-		if(!Access::hasRole('Admin') && !$this->Video->isOwner($this->Auth->user('id'))) {
+		if (!Access::hasRole('Admin') && !$this->Video->isOwner($this->Auth->user('id'))) {
 			$this->Flash->error('Sorry, only the owner of this video can delete it!');
 			$this->redirect(array('action' => 'index'));
 		}
 
-		if($this->Video->delete()) {
+		if ($this->Video->delete()) {
 			$this->Flash->success('Your video has been removed!');
 			$this->redirect(array('action' => 'index'));
 		}
 		$this->Flash->error('Your video could not be deleted. Please, try again.');
 		$this->redirect(array('action' => 'index'));
 	}
-
 }
