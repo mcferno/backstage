@@ -36,7 +36,7 @@ Modern mobile web browsers are also supported.
 You should already know how to configure and maintain a basic PHP-based website
 
 * Apache webserver v2.0+ (2.2+ is recommended) with mod_rewrite enabled
-* PHP v5.6+ (latest 7.x is supported & recommended)
+* PHP v8.0+ with the `intl`, `gd`, `curl` and `openssl` extensions, and the PDO driver of your database
 * SQL database with read & write-access
 * GD image module
 * Shell access
@@ -85,11 +85,10 @@ Configure::write("Cache.check", true); // enable view caching
 
 // app security salts, keys
 Configure::write("Security.salt", "REPLACE-WITH-LONG-UNIQUE-RANDOM-STRING");
-Configure::write("Security.cipherSeed", "REPLACE-WITH-RANDOM-DIGIT-SERIES"); // digits only
-Configure::write("Cookie.key", "REPLACE-WITH-LONG-UNIQUE-RANDOM-STRING");
+Configure::write("Cookie.key", "REPLACE-WITH-LONG-UNIQUE-RANDOM-STRING"); // at least 32 characters
 ```
 
-5. Replace the strings above marked as "REPLACE" with unique [string][RandomStrings] and [digit][RandomDigits] sequences to secure your installation. If your server PHP timezone is not already set, choose the most appropriate [timezone][PHPTimezones] value.
+5. Replace the strings above marked as "REPLACE" with unique [string][RandomStrings] sequences to secure your installation. If your server PHP timezone is not already set, choose the most appropriate [timezone][PHPTimezones] value.
 6. Append your database credentials to the `bootstrap.env.php` file, example:
 ```php
 class DATABASE_CONFIG
@@ -106,7 +105,7 @@ class DATABASE_CONFIG
 }
 ```
 7. Run `composer install --no-dev` from the root directory of the Backstage project to install application dependencies.
-8. Run `./Vendor/bin/cake Migrations.migration run up` to install the database and create your first administrator account.
+8. Run `./Console/cake Migrations.migration run up` to install the database and create your first administrator account.
 
 If everything is set up correctly, _you're done_!
 
@@ -182,6 +181,5 @@ The current set of features are generally stable so you shouldn't have troubles 
 [CakePHPBookInstallation]: http://book.cakephp.org/2.0/en/installation.html
 [CakePHPDataSources]: http://book.cakephp.org/2.0/en/models/datasources.html
 [RandomStrings]: https://api.wordpress.org/secret-key/1.1/salt/
-[RandomDigits]: https://www.random.org/strings/?num=20&len=20&digits=on&unique=on&format=plain
 [ComposerInstallation]: https://getcomposer.org/doc/00-intro.md
 [PHPTimezones]: https://www.php.net/manual/en/timezones.php

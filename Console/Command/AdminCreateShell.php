@@ -22,7 +22,7 @@ class AdminCreateShell extends AppShell
 		if($do !== 'y') {
 			$this->out(array(
 				'To add an admin user later, run the following:',
-				'`./Vendor/bin/cake admin_create`'
+				'`./Console/cake admin_create`'
 			));
 
 			return true;

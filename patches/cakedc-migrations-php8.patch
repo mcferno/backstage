@@ -1,0 +1,58 @@
+--- a/Lib/CakeMigration.php
++++ b/Lib/CakeMigration.php
+@@ -245,11 +245,31 @@
+ 				return false;
+ 			}
+ 		} catch (Exception $e) {
+-			$this->db->rollback($null);
++			$this->_endTransaction('rollback');
+ 			throw $e;
+ 		}
+ 
+-		return $this->db->commit($null);
++		return $this->_endTransaction('commit');
++	}
++
++/**
++ * End the transaction. MySQL commits implicitly when a table is created or altered,
++ * after which PDO throws an exception as of PHP 8, as no transaction is active.
++ *
++ * @param string $method Either commit or rollback
++ * @return bool
++ * @throws PDOException
++ */
++	protected function _endTransaction($method) {
++		$active = $this->db->getConnection()->inTransaction();
++		try {
++			return $this->db->{$method}();
++		} catch (PDOException $e) {
++			if ($active) {
++				throw $e;
++			}
++			return true;
++		}
+ 	}
+ 
+ /**
+--- a/Lib/MigrationVersion.php
++++ b/Lib/MigrationVersion.php
+@@ -252,7 +252,8 @@
+ 
+ 		ksort($mapping);
+ 		foreach ($mapping as $version => $migration) {
+-			list($name, $class) = each($migration);
++			$name = key($migration);
++			$class = current($migration);
+ 
+ 			$mapping[$version] = array(
+ 				'version' => $version, 'name' => $name, 'class' => $class,
+@@ -439,7 +440,8 @@
+ 		if (!in_array($db->fullTableName('schema_migrations', false, false), $db->listSources())) {
+ 			$map = $this->_enumerateMigrations('migrations');
+ 
+-			list($name, $class) = each($map[1]);
++			$name = key($map[1]);
++			$class = current($map[1]);
+ 			$migration = $this->getMigration($name, $class, 'Migrations');
+ 			$migration->run('up');
+ 			$this->setVersion(1, 'Migrations');

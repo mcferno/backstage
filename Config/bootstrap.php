@@ -71,8 +71,6 @@ Configure::write('Site', array(
  * General configurations
  */
 
-App::uses('CakeLog', 'Log');
-
 CakeLog::config('debug', array(
 	'engine' => 'FileLog',
 	'types' => array('notice', 'info', 'debug'),
@@ -167,11 +165,3 @@ Cache::config('online_status', array(
 	'serialize' => ($engine === 'File'),
 	'duration' => '10 seconds'
 ));
-
-// Load Composer autoload.
-require APP . 'Vendor/autoload.php';
-
-// Remove and re-prepend CakePHP's autoloader as Composer thinks it is the
-// most important. See: http://goo.gl/kKVJO7
-spl_autoload_unregister(array('App', 'load'));
-spl_autoload_register(array('App', 'load'), true, true);
