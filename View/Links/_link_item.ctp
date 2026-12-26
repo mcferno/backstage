@@ -1,7 +1,7 @@
 <?php
 	$screenshot = (isset($link['Link']['thumbnail'])) ? $link['Link']['thumbnail'] : false;
 	$url_parts = parse_url($link['Link']['url']);
-	$target = (stripos($url_parts['host'], $_SERVER['HTTP_HOST']) === false) ? '_blank' : '_top';
+	$target = (stripos($url_parts['host'] ?? '', $_SERVER['HTTP_HOST']) === false) ? '_blank' : '_top';
 ?>
 <div class="link-item <?php if (!$screenshot) { echo 'no-screenshot'; } ?> clearfix">
 

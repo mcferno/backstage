@@ -21,7 +21,7 @@
 					<?= $this->Html->link($this->Html->image($contest['Asset']['image-thumb']), ['action' => 'view', $contest['Contest']['id']], ['escape' => false, 'class' => '']); ?>
 					<div class="caption">
 						<dl>
-							<dt>Started by</dt><dd><span class="glyphicon-user glyphicon"></span> <?= $contest['User']['username']; ?> on <?= date('l, F jS', strtotime($contest['Contest']['created'])); ?></dd>
+							<dt>Started by</dt><dd><span class="glyphicon-user glyphicon"></span> <?= $contest['User']['username']; ?> on <?= date('l, F jS', strtotime((string)$contest['Contest']['created'])); ?></dd>
 						<?php if (!empty($contest['Contest']['message'])) : ?>
 							<dt>Description</dt><dd><?= $contest['Contest']['message']; ?></dd>
 						<?php endif; ?>

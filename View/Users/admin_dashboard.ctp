@@ -110,7 +110,7 @@ foreach ($columnSizes as $type => $width) {
 	<table class="table table-striped activity boxed-table">
 		<?php foreach ($recent_users as $user) : ?>
 		<tr>
-			<td class="time extra"><?= date('M d h:i A', strtotime($user['User']['last_seen'])); ?></td>
+			<td class="time extra"><?= date('M d h:i A', strtotime((string)$user['User']['last_seen'])); ?></td>
 			<td>
 				<?= $user['User']['username']; ?> was last seen online.
 				<div class="time"><?= $this->Time->timeAgoInWords($user['User']['last_seen'], ['end' => '+1 year', 'accuracy' => ['month' => 'month']]); ?></div>

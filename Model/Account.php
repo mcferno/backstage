@@ -70,7 +70,6 @@ class Account extends AppModel
 
 		// $output contains the output string
 		curl_exec($ch);
-		curl_close($ch);
 		fclose($file);
 
 		return $relative_path;

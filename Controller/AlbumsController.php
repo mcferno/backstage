@@ -46,7 +46,7 @@ class AlbumsController extends AppController
 	 * @param string $album_id Album to affect
 	 * @param string $asset_id Asset to associate as the Album's cover
 	 */
-	public function admin_set_cover($album_id = null, $asset_id)
+	public function admin_set_cover($album_id, $asset_id)
 	{
 		$this->Album->id = $album_id;
 		$this->Album->Asset->id = $asset_id;

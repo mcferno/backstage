@@ -3,11 +3,11 @@
 	$screenshot = (file_exists(IMAGES_URL . "{$video_path}.png")) ? "{$video_path}.png" : false;
 
 	$video_sizes = [];
-	if ($videos[0]['Video']['mp4'] && file_exists(IMAGES_URL . "${video_path}.mp4")) {
-		$video_sizes['mp4'] = filesize(IMAGES_URL . "${video_path}.mp4");
+	if ($videos[0]['Video']['mp4'] && file_exists(IMAGES_URL . "{$video_path}.mp4")) {
+		$video_sizes['mp4'] = filesize(IMAGES_URL . "{$video_path}.mp4");
 	}
-	if ($videos[0]['Video']['webm'] && file_exists(IMAGES_URL . "${video_path}.webm")) {
-		$video_sizes['webm'] = filesize(IMAGES_URL . "${video_path}.webm");
+	if ($videos[0]['Video']['webm'] && file_exists(IMAGES_URL . "{$video_path}.webm")) {
+		$video_sizes['webm'] = filesize(IMAGES_URL . "{$video_path}.webm");
 	}
 ?>
 <h1>Upload Video Files</h1>

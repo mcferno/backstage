@@ -58,7 +58,6 @@ class UploadComponent extends Component
 					unlink($filePath);
 				}
 			}
-			curl_close($ch);
 		}
 
 		return $result;
@@ -102,7 +101,7 @@ class UploadComponent extends Component
 		$extension_regex = implode('|', $this->fileExtensions);
 
 		// restrict URL capture to known extensions
-		if (!preg_match('/\.(' . $extension_regex . ')$/i', $url_parts['path'])) {
+		if (!preg_match('/\.(' . $extension_regex . ')$/i', $url_parts['path'] ?? '')) {
 			return 'Only ' . implode(', ', $this->fileExtensions) . ' are accepted via URL, please try a different URL.';
 		}
 

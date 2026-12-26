@@ -3,11 +3,11 @@
 
 	$video_path = "user/videos/{$video['Video']['id']}";
 	$video_sizes = [];
-	if ($video['Video']['mp4'] && file_exists(IMAGES . "${video_path}.mp4")) {
-		$video_sizes['mp4'] = filesize(IMAGES . "${video_path}.mp4");
+	if ($video['Video']['mp4'] && file_exists(IMAGES . "{$video_path}.mp4")) {
+		$video_sizes['mp4'] = filesize(IMAGES . "{$video_path}.mp4");
 	}
-	if ($video['Video']['webm'] && file_exists(IMAGES . "${video_path}.webm")) {
-		$video_sizes['webm'] = filesize(IMAGES . "${video_path}.webm");
+	if ($video['Video']['webm'] && file_exists(IMAGES . "{$video_path}.webm")) {
+		$video_sizes['webm'] = filesize(IMAGES . "{$video_path}.webm");
 	}
 ?>
 <div class="row">
@@ -85,7 +85,7 @@
 			<?php endif; ?>
 			&middot; <span class="glyphicon glyphicon-film"></span> <?= ($video['Video']['hd'])? 'HD' : 'SD'; ?>
 			<?php if (!empty($video['Video']['url'])) : $video_url = parse_url($video['Video']['url']); ?>
-			&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host']); ?>
+			&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host'] ?? ''); ?>
 			<?php endif; ?>
 		</p>
 		<p class="text-center muted">Uploaded by <strong><?= $this->Html->link($video['User']['username'], ['controller' => 'videos', 'action' => 'index', 'user' => $video['User']['id']]); ?></strong> <?= $this->Time->timeAgoInWords($video['Video']['created']); ?>

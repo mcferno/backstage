@@ -3,11 +3,11 @@
 	$screenshot = (file_exists(IMAGES_URL . "{$video_path}.jpg")) ? "{$video_path}.jpg" : false;
 
 	$video_sizes = [];
-	if ($video['Video']['mp4'] && file_exists(IMAGES_URL . "${video_path}.mp4")) {
-		$video_sizes['mp4'] = filesize(IMAGES_URL . "${video_path}.mp4");
+	if ($video['Video']['mp4'] && file_exists(IMAGES_URL . "{$video_path}.mp4")) {
+		$video_sizes['mp4'] = filesize(IMAGES_URL . "{$video_path}.mp4");
 	}
-	if ($video['Video']['webm'] && file_exists(IMAGES_URL . "${video_path}.webm")) {
-		$video_sizes['webm'] = filesize(IMAGES_URL . "${video_path}.webm");
+	if ($video['Video']['webm'] && file_exists(IMAGES_URL . "{$video_path}.webm")) {
+		$video_sizes['webm'] = filesize(IMAGES_URL . "{$video_path}.webm");
 	}
 ?>
 <div class="link-item video-item <?php if (!$screenshot) { echo 'no-screenshot'; } ?> clearfix">
@@ -45,7 +45,7 @@
 	<?php endif; ?>
 	&middot; <span class="glyphicon glyphicon-film"></span> <?= ($video['Video']['hd'])? 'HD' : 'SD'; ?>
 	<?php if (!empty($video['Video']['url'])) : $video_url = parse_url($video['Video']['url']); ?>
-	&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host']); ?>
+	&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host'] ?? ''); ?>
 	<?php endif; ?>
 </div>
 

@@ -3,7 +3,7 @@
 $this->set([
 	'contentSpan' => $page['Page']['content_width'],
 	'suppressSubnav' => true,
-	'title' => htmlentities($page['Page']['title'])
+	'title' => htmlentities((string)$page['Page']['title'])
 ]);
 
 echo $page['Page']['content'];

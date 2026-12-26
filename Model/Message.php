@@ -57,7 +57,7 @@ class Message extends AppModel
 			$since = $this->User->field('last_ack', ['id' => $user_id]);
 
 			// since values was not found, or exceeds the max elapsed time.
-			if ($since === false || strtotime($since) < $this->minimumSince) {
+			if ($since === false || strtotime((string)$since) < $this->minimumSince) {
 				$since = date(MYSQL_DATE_FORMAT, $this->minimumSince);
 			}
 		}
