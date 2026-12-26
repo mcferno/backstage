@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<ruleset name="Backstage">
+	<description>PSR-2, adjusted for tabs, long array syntax and CakePHP 2 conventions.</description>
+
+	<file>Config</file>
+	<file>Console</file>
+	<file>Controller</file>
+	<file>Model</file>
+	<file>View/Helper</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="tab-width" value="4"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- third-party code, views, and files supplied by CakePHP -->
+	<exclude-pattern>*/Vendor/*</exclude-pattern>
+	<exclude-pattern>*\.ctp$</exclude-pattern>
+	<exclude-pattern>*/Console/cake\.php$</exclude-pattern>
+
+	<rule ref="PSR2">
+		<!-- indentation uses tabs -->
+		<exclude name="Generic.WhiteSpace.DisallowTabIndent"/>
+
+		<!-- CakePHP 2 has no namespaces, and loads classes via App::uses() -->
+		<exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+		<exclude name="PSR1.Files.SideEffects"/>
+
+		<!-- prefix routing requires action names such as admin_index() -->
+		<exclude name="PSR1.Methods.CamelCapsMethodName"/>
+
+		<!-- no line length limit is in use -->
+		<exclude name="Generic.Files.LineLength"/>
+
+		<!-- blocks may be padded with blank lines -->
+		<exclude name="Squiz.WhiteSpace.ControlStructureSpacing.SpacingAfterOpen"/>
+		<exclude name="Squiz.WhiteSpace.ControlStructureSpacing.SpacingBeforeClose"/>
+	</rule>
+
+	<!-- tabs for indentation -->
+	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent"/>
+	<rule ref="Generic.WhiteSpace.ScopeIndent">
+		<properties>
+			<property name="indent" value="4"/>
+			<property name="tabIndent" value="true"/>
+		</properties>
+	</rule>
+
+	<!-- array() instead of [] -->
+	<rule ref="Generic.Arrays.DisallowShortArraySyntax"/>
+</ruleset>
