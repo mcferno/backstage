@@ -70,7 +70,6 @@ $otherSectionIsActive = in_array($this->request->controller, array('links', 'pos
 				<a href="#" class="dropdown-toggle" data-toggle="dropdown" title="View other site features">Other <b class="caret"></b></a>
 				<ul class="dropdown-menu">
 					<li><?= $this->Html->link('<span class="glyphicon-star glyphicon"></span> <span>Links</span>', array('controller' => 'links', 'action' => 'index'), array('escape' => false)); ?></li>
-					<li><?= $this->Html->link('<span class="glyphicon-comment glyphicon"></span> <span>Quotes</span>', array('controller' => 'posts', 'action' => 'index'), array('escape' => false)); ?></li>
 					<li><?= $this->Html->link('<span class="glyphicon-facetime-video glyphicon"></span> <span>Videos</span>', array('controller' => 'videos', 'action' => 'index'), array('escape' => false)); ?></li>
 				</ul>
 			</li>

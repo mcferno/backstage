@@ -94,7 +94,6 @@ $appRoute("/videos/:action/*", array('controller' => 'videos'));
  */
 $appRoute("/chat", array('controller' => 'users', 'action' => 'group_chat'));
 $appRoute("/messages/add/*", array('controller' => 'messages', 'action' => 'add'));
-$appRoute("/quotes/*", array('controller' => 'posts', 'action'=> 'index'));
 $appRoute("/tags/:action/*", array('controller' => 'tags'));
 $appRoute("/users/reset/:token", array('controller' => 'users', 'action' => 'reset'));
 $appRoute("/users/:action/*", array('controller' => 'users'));

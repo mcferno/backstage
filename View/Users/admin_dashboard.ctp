@@ -88,14 +88,6 @@ foreach ($columnSizes as $type => $width) {
 			</a>
 			<div class="caption"><h4 class="text-right">Links <span class="badge badge-custom"><?= $links_count; ?></span></h4></div>
 		</div>
-		<?php if ($showIncompleteSections) : ?>
-		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'posts', 'action' => 'index')); ?>">
-				<?= $this->Html->image('ui/quotes-callout.jpg', array('alt' => 'Quotes')); ?>
-			</a>
-			<div class="caption"><h4 class="text-right">Quotes <span class="badge badge-custom"><?= $quotes_count; ?></span></h4></div>
-		</div>
-		<?php endif; ?>
 	</div>
 </div>
 
