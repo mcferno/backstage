@@ -116,7 +116,7 @@ class UsersController extends AppController
 	public function admin_heartbeat()
 	{
 		$this->cacheAction = false;
-		$this->disableCache(); // expire cache immediately
+		$this->response->disableCache(); // expire cache immediately
 		$this->RequestHandler->renderAs($this, 'json');
 
 		$data = $this->_getHeartbeatData();

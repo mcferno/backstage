@@ -65,7 +65,7 @@ class User extends AppModel
 		// hash password
 		if (!empty($this->data[$this->alias]['password'])) {
 			Security::setHash('sha256');
-			$this->data[$this->alias]['password'] = AuthComponent::password($this->data[$this->alias]['password']);
+			$this->data[$this->alias]['password'] = Security::hash($this->data[$this->alias]['password'], null, true);
 		}
 
 		if (isset($this->data[$this->alias]['fb_target']) && $this->data[$this->alias]['fb_target'] == '') {

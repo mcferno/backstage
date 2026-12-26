@@ -85,7 +85,7 @@ class AppController extends Controller
 
 		$this->helpers[] = 'Snippet';
 
-		if ($this->Auth->loggedIn()) {
+		if ($this->Auth->user()) {
 			$this->User->setLastSeen($this->Auth->user('id'), Configure::read('App.start'));
 			$this->set('state', $this->_getHeartbeatData());
 		}
@@ -129,7 +129,7 @@ class AppController extends Controller
 		}
 
 		// can't already be logged in, or executing a POST
-		if ($this->Auth->loggedIn() || $this->request->isPost()) {
+		if ($this->Auth->user() || $this->request->isPost()) {
 			return;
 		}
 
@@ -236,8 +236,8 @@ class AppController extends Controller
 	 */
 	protected function detectAjax()
 	{
-		if ($this->Auth->loggedIn() && $this->request->is('ajax')) {
-			$this->disableCache(); // expire cache immediately
+		if ($this->Auth->user() && $this->request->is('ajax')) {
+			$this->response->disableCache(); // expire cache immediately
 			$this->RequestHandler->renderAs($this, 'json');
 			$this->Security->validatePost = false;
 			$this->Security->csrfCheck = false;
@@ -251,7 +251,7 @@ class AppController extends Controller
 	 */
 	public function admin_refresh_model()
 	{
-		if (Access::hasRole('Admin') && $this->{$this->modelClass}->Behaviors->attached('Postable')) {
+		if (Access::hasRole('Admin') && $this->{$this->modelClass}->Behaviors->loaded('Postable')) {
 			$this->{$this->modelClass}->refreshPostableIndex();
 		}
 		$this->redirect($this->referer());

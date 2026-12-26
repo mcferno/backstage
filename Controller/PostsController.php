@@ -14,6 +14,6 @@ class PostsController extends AppController
 		$this->set('posts', $this->paginate());
 
 		$types = $this->Post->find('all', ['fields' => 'model', 'group' => 'model']);
-		$this->set('types', Set::extract('/Post/model', $types));
+		$this->set('types', Hash::extract($types, '{n}.Post.model'));
 	}
 }

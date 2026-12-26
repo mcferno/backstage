@@ -40,7 +40,7 @@ class Message extends AppModel
 
 		// sanitize for possible xss
 		if (empty($this->data[$this->alias]['id']) && !empty($this->data[$this->alias]['text'])) {
-			$this->data[$this->alias]['text'] = Sanitize::html($this->data[$this->alias]['text']);
+			$this->data[$this->alias]['text'] = htmlentities($this->data[$this->alias]['text'], ENT_QUOTES, Configure::read('App.encoding'));
 		}
 
 		return true;
