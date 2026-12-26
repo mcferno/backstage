@@ -1,6 +1,4 @@
 <?php
-App::uses('Helper', 'View');
-App::uses('FormHelper', 'View/Helper');
 
 /**
  * Extending the default FormHelper to make minor interface tweaks

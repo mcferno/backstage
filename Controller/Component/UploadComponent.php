@@ -1,6 +1,4 @@
 <?php
-App::uses('Component', 'Controller');
-App::uses('Validation', 'Utility');
 
 /**
  * Handles the validation and manipulation of uploaded content originating from

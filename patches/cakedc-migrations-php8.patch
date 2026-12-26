@@ -1,6 +1,60 @@
+--- a/Console/Command/MigrationShell.php
++++ b/Console/Command/MigrationShell.php
+@@ -9,17 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('Shell', 'Console');
+-App::uses('AppShell', 'Console/Command');
+-App::uses('CakeSchema', 'Model');
+-App::uses('MigrationVersion', 'Migrations.Lib');
+-App::uses('CakeText', 'Utility');
+-App::uses('ClassRegistry', 'Utility');
+-App::uses('ConnectionManager', 'Model');
+-App::uses('Folder', 'Utility');
+-App::uses('File', 'Utility');
+-App::uses('CakeTime', 'Utility');
+-
+ /**
+  * Migration shell.
+  */
+--- a/Console/Command/MigrationsShell.php
++++ b/Console/Command/MigrationsShell.php
+@@ -9,8 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('MigrationShell', 'Migrations.Console/Command');
+-
+ /**
+  * Migrations shell
+  *
 --- a/Lib/CakeMigration.php
 +++ b/Lib/CakeMigration.php
-@@ -245,11 +245,31 @@
+@@ -9,8 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('CakeSchema', 'Model');
+-
+ /**
+  * Base Class for Migration management
+  */
+@@ -192,12 +190,11 @@
+ 		}
+ 
+ 		if (empty($options['precheck'])) {
+-			App::uses('PrecheckException', 'Migrations.Lib/Migration');
+ 			$this->Precheck = new PrecheckException();
+ 		} else {
+ 			list($plugin, $class) = pluginSplit($options['precheck'], true);
+ 			$class = Inflector::camelize($class);
+-			App::uses($class, $plugin . 'Lib/Migration');
++			App::className($plugin . $class, 'Lib/Migration');
+ 			if (!class_exists($class)) {
+ 				throw new MigrationException($this, sprintf(
+ 					__d('migrations', 'Migration precheck class (%s) could not be loaded.'), $options['precheck']
+@@ -245,11 +242,31 @@
  				return false;
  			}
  		} catch (Exception $e) {
@@ -34,9 +88,45 @@
  	}
  
  /**
+--- a/Lib/Migration/PrecheckCondition.php
++++ b/Lib/Migration/PrecheckCondition.php
+@@ -9,8 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('PrecheckBase', 'Migrations.Lib/Migration');
+-
+ class PrecheckCondition extends PrecheckBase {
+ 
+ /**
+--- a/Lib/Migration/PrecheckException.php
++++ b/Lib/Migration/PrecheckException.php
+@@ -9,8 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('PrecheckBase', 'Migrations.Lib/Migration');
+-
+ class PrecheckException extends PrecheckBase {
+ 
+ /**
 --- a/Lib/MigrationVersion.php
 +++ b/Lib/MigrationVersion.php
-@@ -252,7 +252,8 @@
+@@ -9,13 +9,6 @@
+  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+  */
+ 
+-App::uses('CakeMigration', 'Migrations.Lib');
+-App::uses('ConnectionManager', 'Model');
+-App::uses('Inflector', 'Utility');
+-App::uses('Folder', 'Utility');
+-App::uses('ClassRegistry', 'Utility');
+-App::uses('MigrationVersionException', 'Migrations.Lib');
+-
+ /**
+  * Migration version management.
+  */
+@@ -252,7 +245,8 @@
  
  		ksort($mapping);
  		foreach ($mapping as $version => $migration) {
@@ -46,7 +136,7 @@
  
  			$mapping[$version] = array(
  				'version' => $version, 'name' => $name, 'class' => $class,
-@@ -439,7 +440,8 @@
+@@ -439,7 +433,8 @@
  		if (!in_array($db->fullTableName('schema_migrations', false, false), $db->listSources())) {
  			$map = $this->_enumerateMigrations('migrations');
  

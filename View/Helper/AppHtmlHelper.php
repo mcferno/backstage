@@ -1,6 +1,4 @@
 <?php
-App::uses('Helper', 'View');
-App::uses('HtmlHelper', 'View/Helper');
 
 class AppHtmlHelper extends HtmlHelper
 {

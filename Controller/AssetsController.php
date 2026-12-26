@@ -1,5 +1,4 @@
 <?php
-App::uses('Folder', 'Utility');
 
 /**
  * Handles all tasks related to manipulation and management a user's site assets

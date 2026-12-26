@@ -1,5 +1,4 @@
 <?php
-App::uses('AppController', 'Controller');
 
 /**
  * Manages a site's user accounts and authentication
@@ -299,7 +298,6 @@ class UsersController extends AppController
 	 */
 	protected function sendResetEmail($user, $token)
 	{
-		App::uses('CakeEmail', 'Network/Email');
 		$email = new CakeEmail('default');
 
 		$site_name = Configure::read('Site.name');

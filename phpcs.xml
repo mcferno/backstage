@@ -24,7 +24,7 @@
 		<!-- indentation uses tabs -->
 		<exclude name="Generic.WhiteSpace.DisallowTabIndent"/>
 
-		<!-- CakePHP 2 has no namespaces, and loads classes via App::uses() -->
+		<!-- the app's classes are global, loaded by the Composer classmap -->
 		<exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
 		<exclude name="PSR1.Files.SideEffects"/>
 

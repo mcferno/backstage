@@ -1,5 +1,4 @@
 <?php
-App::uses('Folder', 'Utility');
 
 class LinksController extends AppController
 {

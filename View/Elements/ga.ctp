@@ -11,7 +11,6 @@
 ?>
 <!--nocache-->
 <?php
-App::uses('Access', 'Model');
 
 // determine if we are on the live domain
 $isTrackingEnabled = Configure::read('Site.Tracking.GoogleAnalytics.enabled') === true;

@@ -1,7 +1,5 @@
 <?php
 
-App::uses('Helper', 'AppHelper');
-
 class SiteHelper extends AppHelper
 {
 	public $helpers = ['Html', 'Text'];

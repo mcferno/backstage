@@ -1,5 +1,5 @@
 <?php
-App::uses('Folder', 'Utility');
+
 use WideImage\WideImage;
 
 /**

@@ -1,7 +1,4 @@
 <?php
-App::uses('Controller', 'Controller');
-App::uses('CakeNumber', 'Utility');
-App::uses('Access', 'Model');
 
 class AppController extends Controller
 {

@@ -1,5 +1,4 @@
 <?php
-App::uses('CakeSession', 'Model/Datasource');
 
 /**
  * Static User Session detection class

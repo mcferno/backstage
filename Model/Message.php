@@ -1,6 +1,4 @@
 <?php
-App::uses('AppModel', 'Model');
-App::uses('Sanitize', 'Utility');
 
 /**
  * Message Model

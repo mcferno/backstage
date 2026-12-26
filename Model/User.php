@@ -1,6 +1,4 @@
 <?php
-App::uses('AppModel', 'Model');
-App::uses('AuthComponent', 'Controller/Component');
 
 /**
  * Manages interactions with site user accounts
