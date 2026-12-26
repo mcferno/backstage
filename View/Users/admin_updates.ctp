@@ -6,7 +6,7 @@ $this->set('contentSpan', 6);
 <h2><?= $this->Html->image('ui/icons/system-monitor.png'); ?> Network Updates</h2>
 <p class="pull-right">
 <?php
-if (!isset($this->params['named']['view'])) {
+if (!isset($this->request->params['named']['view'])) {
 	echo $this->Paginator->link('<i class="glyphicon glyphicon-search"></i> Include My Updates', ['view' => 'all', 'page' => 1], ['class' => 'small', 'escape' => false]);
 }
 ?>

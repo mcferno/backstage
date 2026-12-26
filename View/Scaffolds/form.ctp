@@ -32,8 +32,7 @@
 		<?php echo $this->Form->postLink(
 			__d('cake', 'Delete'),
 			['action' => 'delete', $this->Form->value($modelClass . '.' . $primaryKey)],
-			['class' => 'btn btn-danger'],
-			__d('cake', 'Are you sure you want to delete # %s?', $this->Form->value($modelClass . '.' . $primaryKey)));
+			['class' => 'btn btn-danger', 'confirm' => __d('cake', 'Are you sure you want to delete # %s?', $this->Form->value($modelClass . '.' . $primaryKey))]);
 		?>
 <?php endif; ?>
 		<?php echo $this->Html->link(__d('cake', 'List') . ' ' . $pluralHumanName, ['action' => 'index'], ['class' => 'btn btn-default']); ?>

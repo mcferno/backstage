@@ -30,7 +30,7 @@ $filters = array_intersect_key($this->request->params['named'], array_flip($filt
 			<td><?= $this->Paginator->link($message['Message']['model'], ['model' => $message['Message']['model']]); ?>&nbsp;</td>
 			<td><?= $this->Paginator->link($message['User']['username'], ['user' => $message['Message']['user_id']]); ?>&nbsp;</td>
 			<td>
-				<?php echo $this->Form->postLink('×', ['action' => 'delete', $message['Message']['id']], ['class' => 'close'], "Are you sure you want to delete the Message by {$message['User']['username']}?"); ?>
+				<?php echo $this->Form->postLink('×', ['action' => 'delete', $message['Message']['id']], ['class' => 'close', 'confirm' => "Are you sure you want to delete the Message by {$message['User']['username']}?"]); ?>
 				<?php echo $this->Text->autoLinkUrls($message['Message']['text']); ?>
 			</td>
 		</tr>

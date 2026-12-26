@@ -49,8 +49,7 @@ foreach (${$pluralVar} as ${$singularVar}) :
 		echo $this->Form->postLink(
 			__d('cake', 'Delete'),
 			['action' => 'delete', ${$singularVar}[$modelClass][$primaryKey]],
-			null,
-			__d('cake', 'Are you sure you want to delete').' #' . ${$singularVar}[$modelClass][$primaryKey]
+			['confirm' => __d('cake', 'Are you sure you want to delete').' #' . ${$singularVar}[$modelClass][$primaryKey]]
 		);
 		echo '</td>';
 	echo '</tr>';

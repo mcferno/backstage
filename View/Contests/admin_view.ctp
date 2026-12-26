@@ -33,7 +33,7 @@
 			$winner_confirm = "Do you wish to choose the current caption by {$assets[0]['User']['username']} as the Caption Battle Champion? This will end the contest and halt any further submissions.";
 		?>
 		<ul class="list-unstyled actions">
-			<li><?= $this->Html->link('<span class="glyphicon glyphicon-star"></span> Declare as Winner', ['controller' => 'contests', 'action' => 'set_winner', $contest['Contest']['id'], $assets[0]['Asset']['id']], ['class' => 'btn btn-primary', 'escape' => false], $winner_confirm); ?></li>
+			<li><?= $this->Html->link('<span class="glyphicon glyphicon-star"></span> Declare as Winner', ['controller' => 'contests', 'action' => 'set_winner', $contest['Contest']['id'], $assets[0]['Asset']['id']], ['class' => 'btn btn-primary', 'escape' => false, 'confirm' => $winner_confirm]); ?></li>
 		</ul>
 
 		<?php endif; // admin tools for open contest ?>

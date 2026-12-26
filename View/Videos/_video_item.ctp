@@ -69,7 +69,7 @@
 	<div class="controls" style="display:none;">
 		<?= $this->Html->link($this->Html->image('ui/icons/image-pencil.png') . ' Thumbnail', ['action' => 'image', $video['Video']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Change this video’s thumnail', 'escape' => false]); ?>
 		<?= $this->Html->link($this->Html->image('ui/icons/pencil.png') . ' Edit', ['action' => 'edit', $video['Video']['id']], ['class' => 'btn btn-xs btn-inverse edit-btn', 'title' => 'Edit this video', 'escape' => false]); ?>
-		<?= $this->Form->postLink($this->Html->image('ui/icons/prohibition.png') . ' Delete', ['action' => 'delete', $video['Video']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Delete this video', 'escape' => false], "Are you sure you want to delete the {$video['Video']['title']} video?"); ?>
+		<?= $this->Form->postLink($this->Html->image('ui/icons/prohibition.png') . ' Delete', ['action' => 'delete', $video['Video']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Delete this video', 'escape' => false, 'confirm' => "Are you sure you want to delete the {$video['Video']['title']} video?"]); ?>
 	</div>
 	<?php endif; ?>
 </div>

@@ -52,7 +52,7 @@
 	<div class="controls" style="display:none;">
 		<?= $this->Html->link($this->Html->image('ui/icons/image-pencil.png') . ' Thumbnail', ['action' => 'image', $link['Link']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Change this link’s thumnail', 'escape' => false]); ?>
 		<?= $this->Html->link($this->Html->image('ui/icons/pencil.png') . ' Edit', ['action' => 'edit', $link['Link']['id']], ['class' => 'btn btn-xs btn-inverse edit-btn', 'title' => 'Edit this link', 'escape' => false]); ?>
-		<?= $this->Form->postLink($this->Html->image('ui/icons/prohibition.png') . ' Delete', ['action' => 'delete', $link['Link']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Delete this link', 'escape' => false], "Are you sure you want to delete the {$link['Link']['title']} link?"); ?>
+		<?= $this->Form->postLink($this->Html->image('ui/icons/prohibition.png') . ' Delete', ['action' => 'delete', $link['Link']['id']], ['class' => 'btn btn-xs btn-inverse', 'title' => 'Delete this link', 'escape' => false, 'confirm' => "Are you sure you want to delete the {$link['Link']['title']} link?"]); ?>
 	</div>
 	<?php endif; ?>
 </div>

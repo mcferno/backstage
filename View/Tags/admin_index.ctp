@@ -35,7 +35,7 @@ $filters = array_intersect_key($this->request->params['named'], array_flip($filt
 			<td>
 				<?= $tag['Tag']['count']; ?>
 
-				<?php echo $this->Form->postLink('×', ['action' => 'delete', $tag['Tag']['id']], ['class' => 'close'], "Are you sure you want to delete the Message by {$tag['User']['username']}?"); ?>
+				<?php echo $this->Form->postLink('×', ['action' => 'delete', $tag['Tag']['id']], ['class' => 'close', 'confirm' => "Are you sure you want to delete the Message by {$tag['User']['username']}?"]); ?>
 				<?= $this->Html->link('<span class="glyphicon glyphicon-pencil"></span>', ['action' => 'edit', $tag['Tag']['id']], ['escape' => false, 'class' => 'pull-right']); ?>
 			</td>
 		</tr>

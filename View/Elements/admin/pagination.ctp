@@ -12,7 +12,7 @@ $page_limits = (isset($page_limits)) ? $page_limits : [16, 48, 96];
 		<?php if ($page_limits !== false) : ?>
 
 		<li class="dropdown page-limit">
-			<a href="#"  role="button" data-target="#" class="dropdown-toggle"  data-toggle="dropdown"><?= $this->params['paging'][$this->Paginator->defaultModel()]['limit']; ?> per page</a>
+			<a href="#"  role="button" data-target="#" class="dropdown-toggle"  data-toggle="dropdown"><?= $this->request->params['paging'][$this->Paginator->defaultModel()]['limit']; ?> per page</a>
 			<ul class="dropdown-menu">
 			<?php
 				foreach ($page_limits as $limit) {

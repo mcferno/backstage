@@ -49,7 +49,7 @@
 
 					<li><?= $this->Html->link('<span class="glyphicon glyphicon-camera"></span> View Album', ['action' => $album_action, 'album' => $asset['Asset']['album_id']], ['class' => 'btn btn-block btn-info', 'escape' => false, 'title' => 'View all images that belong to the same album.']); ?></li>
 
-					<li><?= $this->Form->postLink('<span class="glyphicon glyphicon-check"></span> Set As Cover', ['controller' => 'albums' ,'action' => 'set_cover', $asset['Asset']['album_id'], $asset['Asset']['id']], ['class' => 'btn btn-block btn-default', 'escape' => false, 'title' => 'Use this image as the cover for the album it belongs to.'], "Do you wish to use this image as the cover to the album \"{$album_title}\"?"); ?></li>
+					<li><?= $this->Form->postLink('<span class="glyphicon glyphicon-check"></span> Set As Cover', ['controller' => 'albums' ,'action' => 'set_cover', $asset['Asset']['album_id'], $asset['Asset']['id']], ['class' => 'btn btn-block btn-default', 'escape' => false, 'title' => 'Use this image as the cover for the album it belongs to.', 'confirm' => "Do you wish to use this image as the cover to the album \"{$album_title}\"?"]); ?></li>
 
 					<?php endif; // belongs to an album ?>
 
@@ -65,7 +65,7 @@
 
 					<?php if (Access::isOwner($asset['Asset']['user_id'])) : ?>
 
-					<li><?= $this->Html->link('<span class="glyphicon glyphicon-remove"></span> Delete Image', ['action' => 'delete', $asset['Asset']['id']], ['class' => 'btn btn-block btn-xs btn-danger delete', 'escape' => false, 'title' => 'Delete this image'], 'Are you sure you wish to permanently delete this image?'); ?></li>
+					<li><?= $this->Html->link('<span class="glyphicon glyphicon-remove"></span> Delete Image', ['action' => 'delete', $asset['Asset']['id']], ['class' => 'btn btn-block btn-xs btn-danger delete', 'escape' => false, 'title' => 'Delete this image', 'confirm' => 'Are you sure you wish to permanently delete this image?']); ?></li>
 
 					<?php else : // someone else's image ?>
 
