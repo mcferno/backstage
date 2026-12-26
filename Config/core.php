@@ -189,11 +189,12 @@
  */	Configure::write('Security.salt', '8b53e41fedbad934a775b807a7f3deba3872e622');
 
 /**
- * A random numeric string (digits only) used to encrypt/decrypt strings.
- */	Configure::write('Security.cipherSeed', '386236323765333362626237656162');
+ * Use OpenSSL for AES encryption
+ */
+	Configure::write('Security.useOpenSsl', true);
 
 /**
- * Cookie encryption key, used by rijndael
+ * Cookie encryption key, used by AES (must be at least 32 bytes long)
  */
 	Configure::write('Cookie.key', 'c665EchA*w6MeswabAMuW_e7axET5$?Ha2ra!esW5p*JaT*&');
 
