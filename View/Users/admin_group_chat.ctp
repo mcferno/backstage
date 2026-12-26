@@ -17,7 +17,7 @@ $this->set('title', 'Chat');
 	<p><span class="glyphicon glyphicon-info-sign"></span> Use <strong>@all</strong> to highlight a message to all users.</p>
 </div>
 
-<?php if(!$this->request->is('mobile')) : ?>
+<?php if (!$this->request->is('mobile')) : ?>
 
 <h4>Sound Settings</h4>
 <ul class="list-unstyled">

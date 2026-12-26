@@ -8,19 +8,19 @@ class Activity extends AppModel
 {
 	public $order = 'Activity.created DESC';
 
-	public $belongsTo = array(
+	public $belongsTo = [
 
 		// the user who triggered the action (optional)
 		'User',
 
 		// the data the 'activity' corresponds to
-		'Album' => array('foreignKey' => 'foreign_key'),
-		'Asset' => array('foreignKey' => 'foreign_key'),
-		'Contest' => array('foreignKey' => 'foreign_key'),
-		'Message' => array('foreignKey' => 'foreign_key'),
-		'Link' => array('foreignKey' => 'foreign_key'),
-		'Video' => array('foreignKey' => 'foreign_key')
-	);
+		'Album' => ['foreignKey' => 'foreign_key'],
+		'Asset' => ['foreignKey' => 'foreign_key'],
+		'Contest' => ['foreignKey' => 'foreign_key'],
+		'Message' => ['foreignKey' => 'foreign_key'],
+		'Link' => ['foreignKey' => 'foreign_key'],
+		'Video' => ['foreignKey' => 'foreign_key']
+	];
 
 	public function afterFind($results, $primary = false)
 	{
@@ -39,18 +39,18 @@ class Activity extends AppModel
 	public function countNewActivity($user_id, $since = false)
 	{
 		if ($since === false) {
-			$since = $this->User->field('last_update', array('id' => $user_id));
+			$since = $this->User->field('last_update', ['id' => $user_id]);
 
 			// since values was not found, or exceeds the max elapsed time.
 			if ($since === false) {
 				$since = date(MYSQL_DATE_FORMAT, 0);
 			}
 		}
-		return $this->find('count', array(
-			'conditions' => array(
+		return $this->find('count', [
+			'conditions' => [
 				'user_id <>' => $user_id,
 				'created >=' => $since
-			)
-		));
+			]
+		]);
 	}
 }

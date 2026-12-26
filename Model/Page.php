@@ -5,13 +5,13 @@
  */
 class Page extends AppModel
 {
-	public $validate = array(
-		'uri' => array(
-			'isUnique' => array(
+	public $validate = [
+		'uri' => [
+			'isUnique' => [
 				'rule' => 'isUnique',
 				'message' => 'Page URI is already in use.',
 				'allowEmpty' => false
-			)
-		)
-	);
+			]
+		]
+	];
 }

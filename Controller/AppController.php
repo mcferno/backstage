@@ -5,41 +5,41 @@ App::uses('Access', 'Model');
 
 class AppController extends Controller
 {
-	public $uses = array('User');
+	public $uses = ['User'];
 
-	public $helpers = array(
+	public $helpers = [
 		'Site',
 		'Cache',
-		'Form' => array('className' => 'AppForm'),
-		'Html' => array('className' => 'AppHtml'),
+		'Form' => ['className' => 'AppForm'],
+		'Html' => ['className' => 'AppHtml'],
 		'Flash',
-	);
+	];
 
-	public $components = array(
+	public $components = [
 		'RequestHandler',
 		'Session',
 		'Cookie',
-		'Auth' => array(
-			'loginRedirect' => array('controller' => 'users', 'action' => 'dashboard'),
+		'Auth' => [
+			'loginRedirect' => ['controller' => 'users', 'action' => 'dashboard'],
 			'authError' => 'You must be logged in to continue',
-			'flash' => array(
+			'flash' => [
 				'element' => 'alert',
 				'key' => 'auth',
-				'params' => array()
-			)
-		),
-		'Security' => array(
+				'params' => []
+			]
+		],
+		'Security' => [
 			'csrfCheck' => false
-		),
-		'Flash' => array(
+		],
+		'Flash' => [
 			'element' => 'alert',
-		),
-	);
+		],
+	];
 
 	public $userHome = '/';
 
 	// routes reserved for high-level roles only
-	public $restrictedRoutes = array();
+	public $restrictedRoutes = [];
 
 	public function beforeFilter()
 	{
@@ -55,7 +55,7 @@ class AppController extends Controller
 	public function adminBeforeFilter()
 	{
 		$this->layout = 'admin';
-		$this->userHome = array('controller' => 'users', 'action' => 'dashboard');
+		$this->userHome = ['controller' => 'users', 'action' => 'dashboard'];
 
 		// restrict certain actions to higher-level roles
 		if (!empty($this->restrictedRoutes) && !Access::hasRole('Admin') && in_array($this->request->params['action'], $this->restrictedRoutes)) {
@@ -112,13 +112,13 @@ class AppController extends Controller
 	protected function addRequestDetector()
 	{
 		// allow easy detection of the user portal pages
-		$this->request->addDetector('backend', array(
+		$this->request->addDetector('backend', [
 			'callback' => function ($request) {
 				return !empty($request->params['prefix'])
 					&& $this->request->params['prefix'] == 'admin'
 					&& $this->request->params['admin'] == '1';
 			}
-		));
+		]);
 	}
 
 	/**
@@ -166,7 +166,7 @@ class AppController extends Controller
 		$MessageModel = ClassRegistry::init('Message');
 		$currentUser = $this->Auth->user('id');
 
-		$data = array();
+		$data = [];
 		$data['online'] = $this->User->getOnlineUsers();
 		$data['ack'] = time();
 
@@ -176,7 +176,7 @@ class AppController extends Controller
 			$model = $this->request->query['scope'];
 			$foreign_key = (!empty($this->request->query['key'])) ? $this->request->query['key'] : false;
 
-			$options = array();
+			$options = [];
 
 			if ($model == 'Chat') {
 				$options['since'] = date(MYSQL_DATE_FORMAT, max($clientAck, $MessageModel->minimumSince));

@@ -13,56 +13,56 @@ class User extends AppModel
 	const TOKEN_PASSWORD_RESET = 'password_reset';
 	const TOKEN_EXPIRY = '+1 day';
 
-	public $hasMany = array('Asset', 'Contest');
+	public $hasMany = ['Asset', 'Contest'];
 	public $attachTimeDeltas = false;
-	public $actsAs = array('Facebook');
+	public $actsAs = ['Facebook'];
 
-	public $validate = array(
-		'username' => array(
-			'notempty' => array(
-				'rule' => array('notBlank'),
+	public $validate = [
+		'username' => [
+			'notempty' => [
+				'rule' => ['notBlank'],
 				'message' => 'Username is required',
 				'required' => true
-			),
-			'formatting' => array(
+			],
+			'formatting' => [
 				'rule' => '/^[a-zA-Z0-9-_]{1,20}$/',
 				'message' => 'Uppercase, lowercase, numbers, underscores, and dashes only.',
-			),
-			'isUnique' => array(
+			],
+			'isUnique' => [
 				'rule' => 'isUnique',
 				'message' => 'Sorry, that username is already taken.',
-			),
-		),
-		'email' => array(
-			'notempty' => array(
-				'rule' => array('notBlank'),
+			],
+		],
+		'email' => [
+			'notempty' => [
+				'rule' => ['notBlank'],
 				'message' => 'Email is required',
 				'required' => true
-			),
-			'formatting' => array(
+			],
+			'formatting' => [
 				'rule' => '/^\S+@\S+$/',
 				'message' => 'Invalid email provided.',
-			),
-			'isUnique' => array(
+			],
+			'isUnique' => [
 				'rule' => 'isUnique',
 				'message' => 'Sorry, that username is already taken.',
-			),
-		),
-		'password' => array(
-			'notempty' => array(
-				'rule' => array('notBlank'),
+			],
+		],
+		'password' => [
+			'notempty' => [
+				'rule' => ['notBlank'],
 				'message' => 'Password is required'
-			),
-		),
-		'role' => array(
-			'numeric' => array(
-				'rule' => array('numeric'),
+			],
+		],
+		'role' => [
+			'numeric' => [
+				'rule' => ['numeric'],
 				'message' => 'User role must be specified'
-			),
-		),
-	);
+			],
+		],
+	];
 
-	public function beforeSave($options = array())
+	public function beforeSave($options = [])
 	{
 		// hash password
 		if (!empty($this->data[$this->alias]['password'])) {
@@ -100,8 +100,8 @@ class User extends AppModel
 	public function setLastLogin($user_id, $timestamp)
 	{
 		return $this->updateAll(
-			array("{$this->alias}.last_login" => '\'' . date(MYSQL_DATE_FORMAT, $timestamp) . '\''),
-			array("{$this->alias}.{$this->primaryKey}" => $user_id)
+			["{$this->alias}.last_login" => '\'' . date(MYSQL_DATE_FORMAT, $timestamp) . '\''],
+			["{$this->alias}.{$this->primaryKey}" => $user_id]
 		);
 	}
 
@@ -115,8 +115,8 @@ class User extends AppModel
 	public function setLastSeen($user_id, $timestamp)
 	{
 		return $this->updateAll(
-			array("{$this->alias}.last_seen" => '\'' . date(MYSQL_DATE_FORMAT, $timestamp) . '\''),
-			array("{$this->alias}.{$this->primaryKey}" => $user_id)
+			["{$this->alias}.last_seen" => '\'' . date(MYSQL_DATE_FORMAT, $timestamp) . '\''],
+			["{$this->alias}.{$this->primaryKey}" => $user_id]
 		);
 	}
 
@@ -131,14 +131,14 @@ class User extends AppModel
 	{
 		$datetime = date(MYSQL_DATE_FORMAT, $timestamp);
 		return $this->updateAll(
-			array("{$this->alias}.last_ack" => '\'' . $datetime . '\''),
-			array(
+			["{$this->alias}.last_ack" => '\'' . $datetime . '\''],
+			[
 				"{$this->alias}.{$this->primaryKey}" => $user_id,
-				'OR' => array(
+				'OR' => [
 					"{$this->alias}.last_ack" => null,
 					"{$this->alias}.last_ack <" => $datetime
-				)
-			)
+				]
+			]
 		);
 	}
 
@@ -153,14 +153,14 @@ class User extends AppModel
 	{
 		$datetime = date(MYSQL_DATE_FORMAT, $timestamp);
 		return $this->updateAll(
-			array("{$this->alias}.last_update" => '\'' . $datetime . '\''),
-			array(
+			["{$this->alias}.last_update" => '\'' . $datetime . '\''],
+			[
 				"{$this->alias}.{$this->primaryKey}" => $user_id,
-				'OR' => array(
+				'OR' => [
 					"{$this->alias}.last_update" => null,
 					"{$this->alias}.last_update <" => $datetime
-				),
-			)
+				],
+			]
 		);
 	}
 
@@ -177,12 +177,12 @@ class User extends AppModel
 		// cache-miss
 		if ($users === false) {
 			$this->attachTimeDeltas = true;
-			$users = $this->find('all', array(
-				'fields' => array('username', 'last_ack'),
-				'conditions' => array(
+			$users = $this->find('all', [
+				'fields' => ['username', 'last_ack'],
+				'conditions' => [
 					'last_seen >=' => date(MYSQL_DATE_FORMAT, strtotime('now - 2 minutes'))
-				)
-			));
+				]
+			]);
 			$users = Hash::remove($users, '{n}.User.last_ack');
 			Cache::write('onlineUsers', $users, 'online_status');
 		}
@@ -244,11 +244,11 @@ class User extends AppModel
 	 */
 	public function getActiveByEmail($email)
 	{
-		return $this->find('first', array(
-			'conditions' => array(
+		return $this->find('first', [
+			'conditions' => [
 				'email' => $email,
-			)
-		));
+			]
+		]);
 	}
 
 	/**
@@ -291,11 +291,11 @@ class User extends AppModel
 			return null;
 		}
 
-		return $this->find('first', array(
-			'conditions' => array(
+		return $this->find('first', [
+			'conditions' => [
 				'id' => $token['Token']['foreign_id']
-			)
-		));
+			]
+		]);
 	}
 
 	/**
@@ -308,10 +308,10 @@ class User extends AppModel
 			unset($rules[$key]);
 		}
 
-		$rules->add('password', 'required', array(
+		$rules->add('password', 'required', [
 			'rule' => 'notBlank',
 			'required' => true
-		));
+		]);
 	}
 
 	/**
@@ -329,11 +329,11 @@ class User extends AppModel
 	 */
 	public function countAdminUsers()
 	{
-		return $this->find('count', array(
-			'conditions' => array(
+		return $this->find('count', [
+			'conditions' => [
 				'role' => 1
-			)
-		));
+			]
+		]);
 	}
 
 	/**
@@ -348,12 +348,12 @@ class User extends AppModel
 	public function createAdminAccount($username, $password, $email)
 	{
 		$this->create();
-		return $this->save(array(
+		return $this->save([
 			'username' => $username,
 			'password' => $password,
 			'email' => $email,
 			'role' => 1
-		), true);
+		], true);
 	}
 
 	/**
@@ -364,15 +364,15 @@ class User extends AppModel
 	 */
 	public function getLastSeen($since = null)
 	{
-		$conditions = array();
+		$conditions = [];
 		if (!empty($since)) {
 			$conditions['last_seen >'] = date(MYSQL_DATE_FORMAT, strtotime('now - ' . $since));
 		}
 
-		return $this->find('all', array(
+		return $this->find('all', [
 			'order' => 'last_seen DESC',
 			'limit' => 5,
 			'conditions' => $conditions
-		));
+		]);
 	}
 }

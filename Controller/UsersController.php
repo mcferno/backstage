@@ -7,28 +7,28 @@ App::uses('AppController', 'Controller');
  */
 class UsersController extends AppController
 {
-	public $paginate = array(
-		'Activity' => array(
-			'contain' => array(
+	public $paginate = [
+		'Activity' => [
+			'contain' => [
 				'User', 'Asset', 'Link', 'Video',
-				'Album' => array(
+				'Album' => [
 					'AssetCount', 'DefaultCover', 'Cover'
-				),
+				],
 				'Contest' => 'Asset',
-				'Message' => array('Asset', 'Contest' => 'Asset', 'Link', 'Video')
-			),
+				'Message' => ['Asset', 'Contest' => 'Asset', 'Link', 'Video']
+			],
 			'limit' => 15
-		)
-	);
+		]
+	];
 
-	public $uses = array('User', 'Message', 'Activity', 'Link', 'Album');
+	public $uses = ['User', 'Message', 'Activity', 'Link', 'Album'];
 
-	public $restrictedRoutes = array('admin_index', 'admin_add', 'admin_view', 'admin_delete', 'admin_refresh_updates');
+	public $restrictedRoutes = ['admin_index', 'admin_add', 'admin_view', 'admin_delete', 'admin_refresh_updates'];
 
 	public function adminBeforeFilter()
 	{
 		parent::adminBeforeFilter();
-		$this->Auth->allow(array('admin_login', 'admin_forgot', 'admin_reset'));
+		$this->Auth->allow(['admin_login', 'admin_forgot', 'admin_reset']);
 	}
 
 	public function admin_login()
@@ -55,16 +55,16 @@ class UsersController extends AppController
 	 */
 	public function admin_dashboard()
 	{
-		$asset_count = $this->User->Asset->find('count', array(
-			'conditions' => array(
+		$asset_count = $this->User->Asset->find('count', [
+			'conditions' => [
 				'user_id' => $this->Auth->user('id')
-			)
-		));
+			]
+		]);
 		$this->set('recent_users', $this->User->getLastSeen(Configure::read('Site.Tracking.User.recentUserLimit')));
 		$this->set('meme_count', $this->User->Asset->getCleanImageCount());
 		$this->set('contest_count', ClassRegistry::init('Contest')->find('count'));
 		$this->set('links_count', ClassRegistry::init('Link')->find('count'));
-		$this->set('videos_count', ClassRegistry::init('Video')->find('count', array('conditions' => array('mp4' => 1))));
+		$this->set('videos_count', ClassRegistry::init('Video')->find('count', ['conditions' => ['mp4' => 1]]));
 		$this->set('album_count', ClassRegistry::init('Album')->getAlbumCount($this->Auth->user('id')));
 		$this->set('asset_count', $asset_count);
 		$this->set('asset_count_all', $this->User->Asset->find('count'));
@@ -86,7 +86,7 @@ class UsersController extends AppController
 			$this->paginate['Activity']['conditions']['Activity.user_id <>'] = $this->Auth->user('id');
 		}
 		$this->set('updates', $this->paginate('Activity'));
-		$this->set('page_limits', array(15, 30, 60));
+		$this->set('page_limits', [15, 30, 60]);
 	}
 
 	/**
@@ -99,7 +99,7 @@ class UsersController extends AppController
 			ClassRegistry::init('Contest')->refreshPostableIndex();
 			ClassRegistry::init('Message')->refreshPostableIndex();
 		}
-		$this->redirect($this->referer(array('action' => 'admin_updates')));
+		$this->redirect($this->referer(['action' => 'admin_updates']));
 	}
 
 	/**
@@ -163,7 +163,7 @@ class UsersController extends AppController
 			$this->User->create();
 			if ($this->User->save($this->request->data)) {
 				$this->Flash->success('The user has been saved');
-				$this->redirect(array('action' => 'index'));
+				$this->redirect(['action' => 'index']);
 			} else {
 				$this->Flash->error('The user could not be saved. Please, try again.');
 			}
@@ -243,7 +243,7 @@ class UsersController extends AppController
 			$this->setAction('admin_edit', $this->Auth->user('id'));
 
 		} else {
-			$redirect_url = $this->User->getFacebookLoginUrl(Router::url(array('controller' => 'users', 'action' => 'fb_groups'), true));
+			$redirect_url = $this->User->getFacebookLoginUrl(Router::url(['controller' => 'users', 'action' => 'fb_groups'], true));
 			$this->redirect($redirect_url);
 		}
 	}
@@ -262,10 +262,10 @@ class UsersController extends AppController
 		}
 		if ($this->User->delete()) {
 			$this->Flash->success('User deleted');
-			$this->redirect(array('action' => 'index'));
+			$this->redirect(['action' => 'index']);
 		}
 		$this->Flash->error('User was not deleted');
-		$this->redirect(array('action' => 'index'));
+		$this->redirect(['action' => 'index']);
 	}
 
 	/**
@@ -276,7 +276,7 @@ class UsersController extends AppController
 		if ($this->request->is('post')) {
 			$this->User->set($this->request->data);
 			$this->User->setValidationForResetToken();
-			if ($this->User->validates(array('fieldList' => array('email')))) {
+			if ($this->User->validates(['fieldList' => ['email']])) {
 
 				$user = $this->User->getActiveByEmail($this->request->data('User.email'));
 
@@ -308,11 +308,11 @@ class UsersController extends AppController
 		$email->emailFormat('html');
 		$email->to($user['User']['email']);
 		$email->subject('Password reset for ' . $site_name);
-		$email->viewVars(array(
+		$email->viewVars([
 			'title_for_layout' => $email->subject(),
 			'site_name' => $site_name,
-			'reset_url' => Router::url(array('controller' => 'users', 'action' => 'reset', 'token' => $token), true)
-		));
+			'reset_url' => Router::url(['controller' => 'users', 'action' => 'reset', 'token' => $token], true)
+		]);
 
 		$email->send();
 	}
@@ -329,7 +329,7 @@ class UsersController extends AppController
 		$user = $this->User->getUserByResetToken($this->request->params['token']);
 		if (empty($user['User']['id'])) {
 			$this->Flash->error('Reset process expired, please request a new one.');
-			$this->redirect(array('action' => 'forgot'));
+			$this->redirect(['action' => 'forgot']);
 		}
 
 		$this->User->setValidationForPasswordReset();

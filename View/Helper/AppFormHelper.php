@@ -7,7 +7,7 @@ App::uses('FormHelper', 'View/Helper');
  */
 class AppFormHelper extends FormHelper
 {
-	public function addClass($options = array(), $class = null, $key = 'class')
+	public function addClass($options = [], $class = null, $key = 'class')
 	{
 		$newClass = parent::addClass($options, $class, $key);
 
@@ -18,7 +18,7 @@ class AppFormHelper extends FormHelper
 		return $newClass;
 	}
 
-	public function error($field, $text = null, $options = array())
+	public function error($field, $text = null, $options = [])
 	{
 		// inject bootstrap friendly class names
 		if (isset($options['class'])) {

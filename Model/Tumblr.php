@@ -7,16 +7,16 @@ class Tumblr extends AppModel
 {
 	public $useTable = 'tumblr';
 
-	public $actsAs = array('Postable.Postable' => array(
-		'mapping' => array(
+	public $actsAs = ['Postable.Postable' => [
+		'mapping' => [
 			'body' => 'text',
 			'date' => 'timestamp',
 			'permalink' => 'post_url'
-		),
+		],
 		'inclusionCallback' => 'postableInclusion'
-	));
+	]];
 
-	public $uses = array('Account');
+	public $uses = ['Account'];
 
 	protected $api_key = null;
 
@@ -45,13 +45,13 @@ class Tumblr extends AppModel
 			return false;
 		}
 
-		$accounts = ClassRegistry::init('Account')->find('all', array(
-			'fields' => array('id', 'handle'),
-			'conditions' => array(
+		$accounts = ClassRegistry::init('Account')->find('all', [
+			'fields' => ['id', 'handle'],
+			'conditions' => [
 				'type' => 'Tumblr',
 				'active' => true
-			)
-		));
+			]
+		]);
 
 		foreach ($accounts as $account) {
 			$this->_pullRecentPosts($account['Account']['handle']);
@@ -68,10 +68,10 @@ class Tumblr extends AppModel
 		 * http://www.tumblr.com/docs/en/api/v2#posts
 		 */
 		$base_url = "http://api.tumblr.com/v2/blog/{$base}";
-		$params = array(
+		$params = [
 			'api_key' => $this->api_key,
 			'format' => 'text'
-		);
+		];
 
 		$records = $this->_readJson("{$base_url}/posts", $params);
 
@@ -82,22 +82,22 @@ class Tumblr extends AppModel
 		foreach ($records['response']['posts'] as $post) {
 
 			// check for existing records to update.
-			$existing = $this->find('first', array(
-				'conditions' => array(
+			$existing = $this->find('first', [
+				'conditions' => [
 					'tumblr_id' => $post['id']
-				)
-			));
+				]
+			]);
 
 			$this->create();
 
 			// base set of fields we are sure will be present
-			$post_data = array(
+			$post_data = [
 				'blog_name' => $post['blog_name'],
 				'tumblr_id' => $post['id'],
 				'post_url' => $post['post_url'],
 				'type' => $post['type'],
 				'timestamp' => $post['timestamp'],
-			);
+			];
 
 			// set the primary key to trigger an update if this record exists
 			if (!empty($existing[$this->alias]['id'])) {

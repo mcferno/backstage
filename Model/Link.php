@@ -8,22 +8,22 @@ use WideImage\WideImage;
 class Link extends AppModel
 {
 	public $displayField = 'title';
-	public $order = array('Link.created' => 'DESC');
+	public $order = ['Link.created' => 'DESC'];
 
-	public $belongsTo = array('User');
-	public $actsAs = array(
+	public $belongsTo = ['User'];
+	public $actsAs = [
 		'Taggable',
 		'Ownable',
-		'Postable.Postable' => array(
+		'Postable.Postable' => [
 			'storageModel' => 'Activity'
-		)
-	);
-	public $hasAndBelongsToMany = array(
-		'Tag' => array(
+		]
+	];
+	public $hasAndBelongsToMany = [
+		'Tag' => [
 			'joinTable' => 'taggings',
 			'foreignKey' => 'foreign_id'
-		)
-	);
+		]
+	];
 
 	public $thumbnailSize = 150;
 	public $thumbnailPath = 'user/links';
@@ -69,7 +69,7 @@ class Link extends AppModel
 			$link['Activity']['phrase'] .= " called \"{$link['Link']['title']}\".";
 		}
 		$link['Activity']['icon'] = 'application-browser';
-		$link['Activity']['link'] = array('controller' => 'links', 'action' => 'view', $link['Link']['id']);
+		$link['Activity']['link'] = ['controller' => 'links', 'action' => 'view', $link['Link']['id']];
 
 		if (isset($link['Link']['thumbnail'])) {
 			$link['Activity']['preview'] = $link['Activity']['preview-small'] = $link['Link']['thumbnail'];

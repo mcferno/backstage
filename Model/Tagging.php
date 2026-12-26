@@ -5,7 +5,7 @@
  */
 class Tagging extends AppModel
 {
-	public $belongsTo = array('Tag');
+	public $belongsTo = ['Tag'];
 
 	/**
 	 * Accepts a delimited string of tags for a specific model/id and handles
@@ -15,13 +15,13 @@ class Tagging extends AppModel
 	public function saveTags($data)
 	{
 		// get existing tag associations
-		$taggings = $this->find('all', array(
-			'contain' => array('Tag'),
-			'conditions' => array(
+		$taggings = $this->find('all', [
+			'contain' => ['Tag'],
+			'conditions' => [
 				'model' => $data['model'],
 				'foreign_id' => $data['foreign_id']
-			)
-		));
+			]
+		]);
 
 		$desired_taggings = explode(',', $data['tags']);
 		$existing_taggings = Hash::extract($taggings, '{n}.Tag.name');
@@ -35,14 +35,14 @@ class Tagging extends AppModel
 		}
 
 		// get any existing system tags
-		$tags = $this->Tag->find('all', array(
-			'conditions' => array(
+		$tags = $this->Tag->find('all', [
+			'conditions' => [
 				'name' => array_merge($new_tags, $remove_tags)
-			)
-		));
+			]
+		]);
 
-		$remove_tag_ids = array();
-		$add_tag_ids = array();
+		$remove_tag_ids = [];
+		$add_tag_ids = [];
 
 		// assign each existing tag for association, or disassociation
 		foreach ($tags as $tag) {
@@ -52,38 +52,38 @@ class Tagging extends AppModel
 
 			// add existing tag association
 			} else {
-				$add_tag_ids[] = array(
+				$add_tag_ids[] = [
 					'tag_id' => $tag['Tag']['id'],
 					'model' => $data['model'],
 					'foreign_id' => $data['foreign_id'],
 					'user_id' => $data['user_id']
-				);
-				$new_tags = array_diff($new_tags, array($tag['Tag']['name']));
+				];
+				$new_tags = array_diff($new_tags, [$tag['Tag']['name']]);
 			}
 		}
 
 		// process remaining new tags
 		foreach ($new_tags as $tag) {
 			$this->Tag->create();
-			$this->Tag->save(array(
+			$this->Tag->save([
 				'user_id' => $data['user_id'],
 				'name' => $tag
-			));
-			$add_tag_ids[] = array(
+			]);
+			$add_tag_ids[] = [
 				'tag_id' => $this->Tag->id,
 				'model' => $data['model'],
 				'foreign_id' => $data['foreign_id'],
 				'user_id' => $data['user_id']
-			);
+			];
 		}
 
 		// disassociate tags
 		if (!empty($remove_tag_ids)) {
-			$this->deleteAll(array(
+			$this->deleteAll([
 				'foreign_id' => $data['foreign_id'],
 				'model' => $data['model'],
 				'tag_id' => $remove_tag_ids
-			));
+			]);
 		}
 
 		// associate tags
@@ -97,13 +97,13 @@ class Tagging extends AppModel
 	 */
 	public function addTagToMany($tag_id, $user_id, $model, $targets)
 	{
-		$existing_tags = $this->find('all', array(
-			'conditions' => array(
+		$existing_tags = $this->find('all', [
+			'conditions' => [
 				'tag_id' => $tag_id,
 				'model' => $model,
 				'foreign_id' => $targets
-			)
-		));
+			]
+		]);
 
 		$existing_targets = Hash::extract($existing_tags, '{n}.Tagging.foreign_id');
 
@@ -113,14 +113,14 @@ class Tagging extends AppModel
 			return true;
 		}
 
-		$add_tags = array();
+		$add_tags = [];
 		foreach ($to_tag as $foreign_id) {
-			$add_tags[] = array(
+			$add_tags[] = [
 				'tag_id' => $tag_id,
 				'model' => $model,
 				'foreign_id' => $foreign_id,
 				'user_id' => $user_id
-			);
+			];
 		}
 
 		return $this->saveMany($add_tags);

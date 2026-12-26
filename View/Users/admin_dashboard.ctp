@@ -4,11 +4,11 @@ $this->set('suppressSubnav', true);
 $this->set('contentSpan', 10);
 
 $showIncompleteSections = Configure::read('Site.showIncompleteSections') === true;
-$columnSizes = array(
+$columnSizes = [
 	'xs' => 6,
 	'sm' => 4,
 	'md' => $showIncompleteSections ? 3 : 4,
-);
+];
 
 foreach ($columnSizes as $type => $width) {
 	$columnClasses[] = "col-{$type}-{$width}";
@@ -22,69 +22,69 @@ foreach ($columnSizes as $type => $width) {
 			<h4>Welcome <span class="attn"><?= $this->Session->read('Auth.User.username'); ?></span>.</h4>
 		</div>
 		<div class="col-sm-4">
-			<?= $this->element('Flash/success', array(
+			<?= $this->element('Flash/success', [
 					'message' => $this->Html->link('<span class="glyphicon glyphicon-flag"></span> <strong class="updates-count">'
 							. $state['new_updates'] . '</strong> new user updates!',
-						array('controller' => 'users', 'action' => 'updates'),
-						array('escape' => false)
+						['controller' => 'users', 'action' => 'updates'],
+						['escape' => false]
 					),
 					'class' => 'new-update-bubble ' . (empty($state['new_updates']) ? 'hide' : '')
-				));
+				]);
 			?>
-			<?= $this->element('Flash/info', array(
+			<?= $this->element('Flash/info', [
 					'message' => $this->Html->link('<span class="glyphicon glyphicon-envelope"></span> <strong class="message-count">'
 						. $state['new_messages'] . '</strong> unread messages!',
-						array('controller' => 'users', 'action' => 'group_chat'),
-						array('escape' => false)
+						['controller' => 'users', 'action' => 'group_chat'],
+						['escape' => false]
 					),
 					'class' => 'new-message-bubble ' . (empty($state['new_messages']) ? 'hide' : '')
-				));
+				]);
 			?>
 		</div>
 	</div>
 
 	<div class="row thumbnails features">
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'pages', 'action' => 'meme_generator')); ?>">
-				<?= $this->Html->image('ui/meme-generator-callout.png', array('alt' => 'Meme Generator')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'pages', 'action' => 'meme_generator']); ?>">
+				<?= $this->Html->image('ui/meme-generator-callout.png', ['alt' => 'Meme Generator']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right"><span class="extra">Meme</span> Templates <span class="badge badge-custom"><?= $meme_count; ?></span></h4></div>
 		</div>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'users', 'action' => 'group_chat')); ?>">
-				<?= $this->Html->image('ui/group-chat-callout.jpg', array('alt' => 'Group Chat')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'users', 'action' => 'group_chat']); ?>">
+				<?= $this->Html->image('ui/group-chat-callout.jpg', ['alt' => 'Group Chat']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Users online <span class="badge badge-custom online-count" title="Online Users"><?= count($state['online']); ?></span></h4></div>
 		</div>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'assets', 'action' => 'index')); ?>">
-				<?= $this->Html->image('ui/my-images-callout.jpg', array('alt' => 'My Images')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'assets', 'action' => 'index']); ?>">
+				<?= $this->Html->image('ui/my-images-callout.jpg', ['alt' => 'My Images']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Saved <span class="extra">Images</span> <span class="badge badge-custom"><?= $asset_count; ?></span></h4></div>
 		</div>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'assets', 'action' => 'albums', 'user' => $this->Session->read('Auth.User.id'))); ?>">
-				<?= $this->Html->image('ui/my-albums-callout.jpg', array('alt' => 'My Albums')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'assets', 'action' => 'albums', 'user' => $this->Session->read('Auth.User.id')]); ?>">
+				<?= $this->Html->image('ui/my-albums-callout.jpg', ['alt' => 'My Albums']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Collections <span class="badge badge-custom"><?= $album_count; ?></span></h4></div>
 		</div>
 		<?php if ($showIncompleteSections) : ?>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'videos', 'action' => 'index')); ?>">
-				<?= $this->Html->image('ui/videos-callout.jpg', array('alt' => 'Videos')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'videos', 'action' => 'index']); ?>">
+				<?= $this->Html->image('ui/videos-callout.jpg', ['alt' => 'Videos']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Videos <span class="badge badge-custom"><?= $videos_count; ?></span></h4></div>
 		</div>
 		<?php endif; ?>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'contests', 'action' => 'index')); ?>">
-				<?= $this->Html->image('ui/contest-callout.jpg', array('alt' => 'Caption Battles')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'contests', 'action' => 'index']); ?>">
+				<?= $this->Html->image('ui/contest-callout.jpg', ['alt' => 'Caption Battles']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Battles <span class="badge badge-custom"><?= $contest_count; ?></span></h4></div>
 		</div>
 		<div class="<?= implode(' ', $columnClasses); ?>">
-			<a class="thumbnail" href="<?= $this->Html->url(array('controller' => 'links', 'action' => 'index')); ?>">
-				<?= $this->Html->image('ui/link-exchange-callout.jpg', array('alt' => 'All Images')); ?>
+			<a class="thumbnail" href="<?= $this->Html->url(['controller' => 'links', 'action' => 'index']); ?>">
+				<?= $this->Html->image('ui/link-exchange-callout.jpg', ['alt' => 'All Images']); ?>
 			</a>
 			<div class="caption"><h4 class="text-right">Links <span class="badge badge-custom"><?= $links_count; ?></span></h4></div>
 		</div>
@@ -96,24 +96,24 @@ foreach ($columnSizes as $type => $width) {
 
 
 	<h3 class="cozy-lead">
-		<a href="<?= $this->Html->url(array('controller' => 'users', 'action' => 'updates')); ?>">
+		<a href="<?= $this->Html->url(['controller' => 'users', 'action' => 'updates']); ?>">
 			<?= $this->Html->image('ui/icons/system-monitor.png'); ?> Network Updates
 		</a>
-		<?= $this->Html->link('<span class="glyphicon glyphicon-search"></span> View All <span class="extra">Updates</span>', array('controller' => 'users', 'action' => 'updates'), array('class' => 'btn btn-inverse btn-sm pull-right', 'escape' => false)); ?>
+		<?= $this->Html->link('<span class="glyphicon glyphicon-search"></span> View All <span class="extra">Updates</span>', ['controller' => 'users', 'action' => 'updates'], ['class' => 'btn btn-inverse btn-sm pull-right', 'escape' => false]); ?>
 	</h3>
-	<?= $this->element('common/updates-list', array('hideSmallPreview' => true)); ?>
+	<?= $this->element('common/updates-list', ['hideSmallPreview' => true]); ?>
 
 </div>
 
 <div class="col-md-6">
 	<h3 class="cozy-lead"><?= $this->Html->image('ui/icons/clock.png'); ?> Recent Users</h3>
 	<table class="table table-striped activity boxed-table">
-		<?php foreach($recent_users as $user) : ?>
+		<?php foreach ($recent_users as $user) : ?>
 		<tr>
 			<td class="time extra"><?= date('M d h:i A', strtotime($user['User']['last_seen'])); ?></td>
 			<td>
 				<?= $user['User']['username']; ?> was last seen online.
-				<div class="time"><?= $this->Time->timeAgoInWords($user['User']['last_seen'], array('end' => '+1 year', 'accuracy' => array('month' => 'month'))); ?></div>
+				<div class="time"><?= $this->Time->timeAgoInWords($user['User']['last_seen'], ['end' => '+1 year', 'accuracy' => ['month' => 'month']]); ?></div>
 			</td>
 		</tr>
 		<?php endforeach; ?>

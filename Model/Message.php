@@ -12,22 +12,22 @@ class Message extends AppModel
 	// rollover time, based on the current timestamp (computed at runtime)
 	public $minimumSince = -1;
 
-	public $belongsTo = array(
+	public $belongsTo = [
 
 		// creator of the message
 		'User',
 
 		// object being written about (when applicable)
-		'Asset' => array('foreignKey' => 'foreign_id'),
-		'Contest' => array('foreignKey' => 'foreign_id'),
-		'Link' => array('foreignKey' => 'foreign_id'),
-		'Video' => array('foreignKey' => 'foreign_id')
-	);
+		'Asset' => ['foreignKey' => 'foreign_id'],
+		'Contest' => ['foreignKey' => 'foreign_id'],
+		'Link' => ['foreignKey' => 'foreign_id'],
+		'Video' => ['foreignKey' => 'foreign_id']
+	];
 
-	public $actsAs = array('Postable.Postable' => array(
+	public $actsAs = ['Postable.Postable' => [
 		'storageModel' => 'Activity',
 		'inclusionCallback' => 'activityFeedInclusion'
-	));
+	]];
 
 	public function __construct($id = false, $table = null, $ds = null)
 	{
@@ -37,7 +37,7 @@ class Message extends AppModel
 		$this->minimumSince = time() - Configure::read('Site.Chat.messageExpiry');
 	}
 
-	public function beforeSave($options = array())
+	public function beforeSave($options = [])
 	{
 
 		// sanitize for possible xss
@@ -54,20 +54,20 @@ class Message extends AppModel
 	public function countNewMessages($scope, $user_id, $since = false)
 	{
 		if ($since === false) {
-			$since = $this->User->field('last_ack', array('id' => $user_id));
+			$since = $this->User->field('last_ack', ['id' => $user_id]);
 
 			// since values was not found, or exceeds the max elapsed time.
 			if ($since === false || strtotime($since) < $this->minimumSince) {
 				$since = date(MYSQL_DATE_FORMAT, $this->minimumSince);
 			}
 		}
-		return $this->find('count', array(
-			'conditions' => array(
+		return $this->find('count', [
+			'conditions' => [
 				'user_id <>' => $user_id,
 				'created >=' => $since,
 				'model' => $scope
-			)
-		));
+			]
+		]);
 	}
 
 	/**
@@ -79,22 +79,22 @@ class Message extends AppModel
 	 *    - limit {Integer} Maximum number of Messages to return
 	 * @return array
 	 */
-	public function getNewMessages($scope, $scopeId = false, $options = array())
+	public function getNewMessages($scope, $scopeId = false, $options = [])
 	{
-		$query = array(
-			'contain' => array(
-				'User' => array(
-					'fields' => array('username')
-				)
-			),
-			'fields' => array(
+		$query = [
+			'contain' => [
+				'User' => [
+					'fields' => ['username']
+				]
+			],
+			'fields' => [
 				'id', 'created', 'text'
-			),
-			'conditions' => array(
+			],
+			'conditions' => [
 				'Message.model' => $scope
-			),
+			],
 			'order' => 'Message.created DESC'
-		);
+		];
 
 		if ($scopeId !== false) {
 			$query['conditions']['Message.foreign_id'] = $scopeId;
@@ -177,14 +177,14 @@ class Message extends AppModel
 	 *
 	 * @return array Array indexed by the foreign_id, with its message count as the value
 	 */
-	public function getTally($conditions = array())
+	public function getTally($conditions = [])
 	{
 
-		$tally = $this->find('all', array(
-			'fields' => array('COUNT(*) as count', 'foreign_id'),
+		$tally = $this->find('all', [
+			'fields' => ['COUNT(*) as count', 'foreign_id'],
 			'group' => 'foreign_id',
 			'conditions' => $conditions
-		));
+		]);
 
 		return Hash::combine($tally, '{n}.Message.foreign_id', '{n}.0.count');
 	}

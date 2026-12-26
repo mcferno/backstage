@@ -13,10 +13,10 @@
 		<th><?php echo $this->Paginator->sort('body', 'Text');?></th>
 	</tr>
 	<?php
-	foreach ($posts as $post):
-		$matches = array();
+	foreach ($posts as $post) :
+		$matches = [];
 		$handle = false;
-		if(preg_match("/https:\/\/twitter.com\/#!\/([^\/]+?)\//", $post['Post']['permalink'], $matches) > 0) {
+		if (preg_match("/https:\/\/twitter.com\/#!\/([^\/]+?)\//", $post['Post']['permalink'], $matches) > 0) {
 			$handle = $matches[1];
 		}
 	?>
@@ -25,15 +25,15 @@
 		<td class="hidden-xs"><?php echo h($post['Post']['model']); ?>&nbsp;</td>
 		<td class="post-body">
 			<?php echo $post['Post']['body']; ?>&nbsp;
-			<?php if(!empty($handle)) : ?>
+			<?php if (!empty($handle)) : ?>
 			<div class="source">&mdash; @<?php echo $handle; ?></div>
 			<?php endif; ?>
-			<?php if(!empty($post['Post']['source'])) : ?>
+			<?php if (!empty($post['Post']['source'])) : ?>
 			<div class="source">&mdash; <?php echo $post['Post']['source']; ?></div>
 			<?php endif; ?>
 		</td>
 	</tr>
 <?php endforeach; ?>
 	</table>
-	<?= $this->element('admin/pagination', array('show_summary' => true)); ?>
+	<?= $this->element('admin/pagination', ['show_summary' => true]); ?>
 </div>

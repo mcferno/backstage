@@ -1,45 +1,45 @@
 <?php
-$this->Html->script(array('https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js'),false);
+$this->Html->script(['https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js'], false);
 
 // settings to pass to javascript module
-$chatSettings = array(
+$chatSettings = [
 	// username reference to highlight mentions
 	'self' => $this->Session->read('Auth.User.username')
-);
+];
 $chatSettings['scope'] = (!empty($model)) ? $model : 'Chat';
 $chatSettings['scopeId'] = (!empty($foreign_key)) ? $foreign_key : null;
 $chatSettings['mobile'] = $this->request->is('mobile');
 
 // chat settings
-if($chatSettings['scope'] === 'Chat') {
+if ($chatSettings['scope'] === 'Chat') {
 	$reverseChat = true;
 	$submitLabel = 'Post';
 	$submitClass = 'primary';
 
-	$chatSettings['tones'] = array(
-		'notify' => array(
-			'mp3' => array(
+	$chatSettings['tones'] = [
+		'notify' => [
+			'mp3' => [
 				'format' => 'audio/mpeg',
 				'file' => $this->Html->webroot('/audio/standard.mp3')
-			),
-			'ogg' => array(
+			],
+			'ogg' => [
 				'format' => 'audio/ogg',
 				'file' => $this->Html->webroot('/audio/standard.ogg')
-			)
-		),
-		'alert' => array(
-			'mp3' => array(
+			]
+		],
+		'alert' => [
+			'mp3' => [
 				'format' => 'audio/mpeg',
 				'file' => $this->Html->webroot('/audio/attention.mp3')
-			),
-			'ogg' => array(
+			],
+			'ogg' => [
 				'format' => 'audio/ogg',
 				'file' => $this->Html->webroot('/audio/attention.ogg')
-			)
-		)
-	);
+			]
+		]
+	];
 
-	$chatSettings['url'] = $this->Html->url(array('controller' => 'users', 'action' => 'group_chat'));
+	$chatSettings['url'] = $this->Html->url(['controller' => 'users', 'action' => 'group_chat']);
 
 // non-chat integration
 } else {
@@ -66,7 +66,7 @@ if($chatSettings['scope'] === 'Chat') {
 </div>
 <?php $this->end(); ?>
 
-<?php if($reverseChat) { echo $this->fetch('chat-bar'); } ?>
+<?php if ($reverseChat) { echo $this->fetch('chat-bar'); } ?>
 
 <div class="row">
 	<div class="col-md-12">
@@ -77,7 +77,7 @@ if($chatSettings['scope'] === 'Chat') {
 	<div class="col-md-12 chat <?= ($reverseChat) ? 'striped-inverse' : 'striped'; ?>"></div>
 </div>
 
-<?php if(!$reverseChat) { echo $this->fetch('chat-bar'); } ?>
+<?php if (!$reverseChat) { echo $this->fetch('chat-bar'); } ?>
 
 <script type="text/template" id="chatRowTemplate">
 <div class="chat-row">

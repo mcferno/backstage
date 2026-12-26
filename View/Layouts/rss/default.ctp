@@ -2,7 +2,7 @@
 echo $rss->header();
 
 if (!isset($channel)) {
-	$channel = array();
+	$channel = [];
 }
 if (!isset($channel['title'])) {
 	$channel['title'] = $title_for_layout;
@@ -10,8 +10,6 @@ if (!isset($channel['title'])) {
 
 echo $rss->document(
 	$rss->channel(
-		array(), $channel, $content_for_layout
+		[], $channel, $content_for_layout
 	)
 );
-
-?>

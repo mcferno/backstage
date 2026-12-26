@@ -55,11 +55,11 @@ class FacebookBehavior extends ModelBehavior
 			return false;
 		}
 
-		return array(
+		return [
 			'appId' => Configure::read('FB_App.id'),
 			'secret' => Configure::read('FB_App.secret'),
 			'fileUpload' => true
-		);
+		];
 	}
 
 	/**
@@ -70,7 +70,7 @@ class FacebookBehavior extends ModelBehavior
 	 * @param array $params Optional parameters
 	 * @return array|false
 	 */
-	public function facebookApiCall(Model $model, $endpoint, $type = 'GET', $params = array())
+	public function facebookApiCall(Model $model, $endpoint, $type = 'GET', $params = [])
 	{
 		$sdk = $this->getFacebookObject();
 
@@ -94,9 +94,9 @@ class FacebookBehavior extends ModelBehavior
 	 */
 	public function getFacebookPermissions()
 	{
-		return array(
+		return [
 			'user_groups', 'publish_actions'
-		);
+		];
 	}
 
 	/**
@@ -109,10 +109,10 @@ class FacebookBehavior extends ModelBehavior
 	{
 		$sdk = $this->getFacebookObject();
 
-		$login_params = array(
+		$login_params = [
 			'scope' => $this->getFacebookPermissions(),
 			'redirect_uri' => $redirect_url
-		);
+		];
 
 		return $sdk->getLoginUrl($login_params);
 	}
@@ -124,7 +124,7 @@ class FacebookBehavior extends ModelBehavior
 	{
 		$sdk = $this->getFacebookObject();
 		$user_id = $sdk->getUser();
-		$groups = array();
+		$groups = [];
 
 		if ($user_id) {
 			try {

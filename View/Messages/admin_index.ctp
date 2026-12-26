@@ -1,15 +1,15 @@
 <?php
 $this->set('suppressSubnav', true);
-$filter_names = array('model', 'user', 'text');
+$filter_names = ['model', 'user', 'text'];
 $filters = array_intersect_key($this->request->params['named'], array_flip($filter_names));
 ?>
 <div class="posts index">
 	<h2>Message Log</h2>
-	<?php if(!empty($filters)) : ?>
+	<?php if (!empty($filters)) : ?>
 	<h5>
 		Filtered by
 	<?php foreach ($filters as $key => $value) : ?>
-		<?= $this->Paginator->link("{$key} ×", array($key => false), array('class' => 'badge')); ?>
+		<?= $this->Paginator->link("{$key} ×", [$key => false], ['class' => 'badge']); ?>
 	<?php endforeach; ?>
 	</h5>
 	<?php endif; ?>
@@ -23,14 +23,14 @@ $filters = array_intersect_key($this->request->params['named'], array_flip($filt
 			<th><?php echo $this->Paginator->sort('text', 'Text');?></th>
 		</tr>
 
-	<?php foreach ($messages as $message): ?>
+	<?php foreach ($messages as $message) : ?>
 
 		<tr>
 			<td class="time"><?php echo h(date('Y.m.d H:i:s', strtotime($message['Message']['created']))); ?>&nbsp;</td>
-			<td><?= $this->Paginator->link($message['Message']['model'], array('model' => $message['Message']['model'])); ?>&nbsp;</td>
-			<td><?= $this->Paginator->link($message['User']['username'], array('user' => $message['Message']['user_id'])); ?>&nbsp;</td>
+			<td><?= $this->Paginator->link($message['Message']['model'], ['model' => $message['Message']['model']]); ?>&nbsp;</td>
+			<td><?= $this->Paginator->link($message['User']['username'], ['user' => $message['Message']['user_id']]); ?>&nbsp;</td>
 			<td>
-				<?php echo $this->Form->postLink('×', array('action' => 'delete', $message['Message']['id']), array('class' => 'close'), "Are you sure you want to delete the Message by {$message['User']['username']}?"); ?>
+				<?php echo $this->Form->postLink('×', ['action' => 'delete', $message['Message']['id']], ['class' => 'close'], "Are you sure you want to delete the Message by {$message['User']['username']}?"); ?>
 				<?php echo $this->Text->autoLinkUrls($message['Message']['text']); ?>
 			</td>
 		</tr>
@@ -38,5 +38,5 @@ $filters = array_intersect_key($this->request->params['named'], array_flip($filt
 	<?php endforeach; ?>
 
 	</table>
-	<?= $this->element('admin/pagination', array('show_summary' => true)); ?>
+	<?= $this->element('admin/pagination', ['show_summary' => true]); ?>
 </div>

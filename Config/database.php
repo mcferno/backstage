@@ -5,7 +5,7 @@ if (!class_exists('DATABASE_CONFIG')) {
 	class DATABASE_CONFIG
 	{
 
-		public $default = array(
+		public $default = [
 		'datasource' => 'Database/Mysql',
 		'persistent' => false,
 		'host' => 'localhost',
@@ -13,9 +13,9 @@ if (!class_exists('DATABASE_CONFIG')) {
 		'password' => 'password',
 		'database' => 'database',
 		'encoding' => 'utf8'
-		);
+		];
 
-		public $test = array(
+		public $test = [
 		'datasource' => 'Database/Mysql',
 		'persistent' => false,
 		'host' => 'localhost',
@@ -23,7 +23,7 @@ if (!class_exists('DATABASE_CONFIG')) {
 		'password' => 'mysql',
 		'database' => 'testbed_test',
 		'encoding' => 'utf8'
-		);
+		];
 	}
 
 }

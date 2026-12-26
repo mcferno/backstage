@@ -12,7 +12,7 @@ class Contest extends AppModel
 {
 	public $displayField = 'message';
 
-	public $belongsTo = array(
+	public $belongsTo = [
 
 		// the creator of the contest
 		'User',
@@ -21,33 +21,33 @@ class Contest extends AppModel
 		'Asset',
 
 		// the winning asset
-		'Winner' => array(
+		'Winner' => [
 			'className' => 'Asset',
 			'foreignKey' => 'winning_asset_id'
-		)
-	);
+		]
+	];
 
-	public $hasAndBelongsToMany = array(
+	public $hasAndBelongsToMany = [
 
 		// image entries into the contest
-		'Entry' => array(
+		'Entry' => [
 			'className' => 'Asset'
-		)
-	);
+		]
+	];
 
-	public $actsAs = array('Postable.Postable' => array(
+	public $actsAs = ['Postable.Postable' => [
 		'storageModel' => 'Activity'
-	));
+	]];
 
 	// strings used in Facebook integration following specific actions
-	public $fbStrings = array(
+	public $fbStrings = [
 		'new_title' => 'New Caption Battle Started!',
 		'new_caption' => ':user has declared a new battle.',
 		'new_desc' => 'Submit your entries via :site_name, and a winner will be chosen at the end.',
 		'user_submit' => ':user has saved a new caption.',
 		'winner_title' => 'Caption Battle Winner!',
 		'winner_desc' => 'The caption battle has ended, and this entry was chosen as the winner.',
-	);
+	];
 
 	/**
 	 * Obtains a single active contest
@@ -58,13 +58,13 @@ class Contest extends AppModel
 	public function getActiveContest($id)
 	{
 
-		return $this->find('first', array(
-			'contain' => array('User', 'Asset'),
-			'conditions' => array(
+		return $this->find('first', [
+			'contain' => ['User', 'Asset'],
+			'conditions' => [
 				"{$this->alias}.winning_asset_id IS NULL",
 				"{$this->alias}.id" => $id
-			)
-		));
+			]
+		]);
 	}
 
 	/**
@@ -75,13 +75,13 @@ class Contest extends AppModel
 	public function getActiveContests()
 	{
 
-		return $this->find('all', array(
-			'contain' => array('User', 'Asset'),
-			'conditions' => array(
+		return $this->find('all', [
+			'contain' => ['User', 'Asset'],
+			'conditions' => [
 				"{$this->alias}.winning_asset_id IS NULL"
-			),
+			],
 			'order' => "{$this->alias}.created DESC"
-		));
+		]);
 	}
 
 	/**
@@ -97,10 +97,10 @@ class Contest extends AppModel
 			return false;
 		}
 
-		return $this->hasAny(array(
+		return $this->hasAny([
 			'id' => $contest_id,
 			'user_id' => $user_id
-		));
+		]);
 	}
 
 	/**
@@ -134,7 +134,7 @@ class Contest extends AppModel
 	{
 
 		// verify that this Contest has no existing winner
-		if (!$force && !$this->hasAny(array('id' => $contest_id, 'winning_asset_id IS NULL'))) {
+		if (!$force && !$this->hasAny(['id' => $contest_id, 'winning_asset_id IS NULL'])) {
 			return false;
 		}
 
@@ -153,7 +153,7 @@ class Contest extends AppModel
 	{
 		$activity['Activity']['phrase'] = ":user started a new Caption Battle.";
 		$activity['Activity']['icon'] = 'trophy';
-		$activity['Activity']['link'] = array('controller' => 'contests', 'action' => 'view', $activity['Contest']['id']);
+		$activity['Activity']['link'] = ['controller' => 'contests', 'action' => 'view', $activity['Contest']['id']];
 
 		if (!empty($activity['Contest']['Asset']['id'])) {
 			$activity['Activity']['preview'] = "{$this->Asset->folderPathRelative}{$activity['Contest']['Asset']['user_id']}/200/{$activity['Contest']['Asset']['filename']}";

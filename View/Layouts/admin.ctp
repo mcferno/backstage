@@ -15,33 +15,33 @@
 	<link rel="apple-touch-icon-precomposed" href="<?= FULL_BASE_URL . $this->Html->webroot('img/emblem/emblem-large-x72.jpg'); ?>" sizes="72x72">
 	<link rel="apple-touch-icon-precomposed" href="<?= FULL_BASE_URL . $this->Html->webroot('img/emblem/emblem-large-x57.jpg'); ?>">
 	<meta property="og:image" content="<?= FULL_BASE_URL . $this->Html->webroot('img/emblem-large.jpg'); ?>">
-	<script>var Backstage = {}, AppEnv = <?= json_encode(array(
+	<script>var Backstage = {}, AppEnv = <?= json_encode([
 		'appBaseURL' => $this->Site->jsBasePath($this->Html->url('/', true)),
 		'backendURL' => $this->Site->jsBasePath($this->Html->url($backend, true)),
 		'User' => $this->Site->userDetails(),
 		'Config' => new stdClass()
-	)); ?>;</script>
+	]); ?>;</script>
 	<?php
 		echo $this->Html->meta('icon', 'img/emblem.png');
 
-		echo $this->Html->css(array(
+		echo $this->Html->css([
 			'https://netdna.bootstrapcdn.com/bootstrap/3.0.2/css/bootstrap.min.css'
-		));
+		]);
 		echo $this->fetch('css');
 		echo $this->Html->css('backstage.css?t=' . filemtime(CSS . 'backstage.css'));
 
 		echo $this->element('ga');
 	?>
 </head>
-<body class="index no-js route-<?= $this->request->controller ?> route-action-<?= strtr($this->request->action, array('_' => '-')); ?>">
+<body class="index no-js route-<?= $this->request->controller ?> route-action-<?= strtr($this->request->action, ['_' => '-']); ?>">
 		<?= $this->element('admin/nav-bar'); ?>
 		<div class="container-fluid">
 			<div class="content">
 				<div class="row">
 					<?php
-						$contentClasses = array('main', "col-md-{$contentSpan}");
+						$contentClasses = ['main', "col-md-{$contentSpan}"];
 						$hideSidebar = isset($suppressSubnav) && $suppressSubnav;
-						if($contentSpan <= 8 || ($contentSpan <= 10 && $hideSidebar)) {
+						if ($contentSpan <= 8 || ($contentSpan <= 10 && $hideSidebar)) {
 							$contentClasses[] = 'col-md-offset-' . intval((12 - $contentSpan) / 2);
 						}
 						$contentClasses[] = 'clearfix';
@@ -51,7 +51,7 @@
 						<?php echo $this->fetch('content'); ?>
 					</div>
 
-					<?php if($contentSpan <= 10) : ?>
+					<?php if ($contentSpan <= 10) : ?>
 					<div class="col-md-2 subnav">
 						<?= $this->element('admin/subnav'); ?>
 						&nbsp;
@@ -66,15 +66,15 @@
 
 <?php
 	// base js libraries
-	$scripts = array(
+	$scripts = [
 		'https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js',
 		'https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.5.2/underscore-min.js',
 		'https://cdnjs.cloudflare.com/ajax/libs/backbone.js/0.9.10/backbone-min.js',
 		'https://netdna.bootstrapcdn.com/bootstrap/3.0.2/js/bootstrap.min.js',
 		'https://cdnjs.cloudflare.com/ajax/libs/keymaster/1.6.1/keymaster.min.js'
-	);
+	];
 
-	if($this->Session->check('Auth.User.id')) {
+	if ($this->Session->check('Auth.User.id')) {
 		$scripts[] = 'group-chat.js?t=' . filemtime(JS . 'group-chat.js');
 	}
 

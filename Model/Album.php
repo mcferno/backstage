@@ -2,19 +2,19 @@
 
 class Album extends AppModel
 {
-	public $belongsTo = array(
-		'Cover' => array(
+	public $belongsTo = [
+		'Cover' => [
 			'className' => 'Asset',
 			'foreignKey' => 'cover_id'
-		),
+		],
 		'User'
-	);
+	];
 
-	public $hasMany = array(
+	public $hasMany = [
 		'Asset',
 
 		// asset counts per album
-		'AssetCount' => array(
+		'AssetCount' => [
 			'className' => 'Asset',
 			'foreignKey' => false,
 			'finderQuery' => '
@@ -23,23 +23,23 @@ class Album extends AppModel
 				WHERE `AssetCount`.album_id IN ({$__cakeID__$})
 				GROUP BY `album_id`
 			'
-		),
+		],
 
 		// placeholder cover images
-		'DefaultCover' => array(
+		'DefaultCover' => [
 			'className' => 'Asset',
 			'foreignKey' => 'album_id',
 			'order' => 'created DESC',
 			'limit' => 1
-		)
-	);
+		]
+	];
 
-	public $actsAs = array(
+	public $actsAs = [
 		'Ownable',
-		'Postable.Postable' => array(
+		'Postable.Postable' => [
 			'storageModel' => 'Activity'
-		)
-	);
+		]
+	];
 
 	public function beforeDelete($cascade = true)
 	{
@@ -48,8 +48,8 @@ class Album extends AppModel
 		if ($this->id) {
 			// null out the associated photos
 			$this->Asset->updateAll(
-				array('Asset.album_id' => null),
-				array('Asset.album_id' => $this->id)
+				['Asset.album_id' => null],
+				['Asset.album_id' => $this->id]
 			);
 		}
 
@@ -58,24 +58,24 @@ class Album extends AppModel
 
 	public function getAlbumCount($user = null)
 	{
-		return $this->find('count', array(
+		return $this->find('count', [
 			'user_id' => $user
-		));
+		]);
 	}
 
 	public function getUserList($for_user)
 	{
-		$albums = $this->find('all', array(
+		$albums = $this->find('all', [
 			'fields' => 'Album.id, Album.title, Album.user_id, User.username',
 			'contain' => 'User',
 			'order' => 'User.username ASC, Album.title ASC',
-			'conditions' => array(
-				'OR' => array(
+			'conditions' => [
+				'OR' => [
 					'user_id' => $for_user,
 					'shared' => true
-				)
-			)
-		));
+				]
+			]
+		]);
 		return Hash::combine($albums, '{n}.Album.id', '{n}.Album.title', '{n}.User.username');
 	}
 
@@ -94,7 +94,7 @@ class Album extends AppModel
 			$activity['Activity']['phrase'] .= " with {$activity['Album']['AssetCount'][0][0]['count']} photos.";
 		}
 
-		$cover_asset = array();
+		$cover_asset = [];
 
 		// pull the default album cover first
 		if (!empty($activity['Album']['DefaultCover'][0]['id'])) {
@@ -118,6 +118,6 @@ class Album extends AppModel
 		}
 
 		$activity['Activity']['icon'] = 'photo-album-icon';
-		$activity['Activity']['link'] = array('controller' => 'assets', 'action' => 'users', 'album' => $activity['Album']['id']);
+		$activity['Activity']['link'] = ['controller' => 'assets', 'action' => 'users', 'album' => $activity['Album']['id']];
 	}
 }

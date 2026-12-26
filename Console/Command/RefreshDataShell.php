@@ -3,7 +3,7 @@
 // periodically refresh the API driven content
 class RefreshDataShell extends AppShell
 {
-	public $uses = array('Tumblr', 'Twitter');
+	public $uses = ['Tumblr', 'Twitter'];
 
 	public function main()
 	{

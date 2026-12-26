@@ -38,14 +38,14 @@ if (!defined('DS')) {
  * The full path to the directory which holds "app", WITHOUT a trailing DS.
  */
 if (!defined('ROOT')) {
-    define('ROOT', dirname(__DIR__, 2));
+	define('ROOT', dirname(__DIR__, 2));
 }
 
 /**
  * The actual directory name for the "app".
  */
 if (!defined('APP_DIR')) {
-    define('APP_DIR', basename(dirname(__DIR__)));
+	define('APP_DIR', basename(dirname(__DIR__)));
 }
 
 /**
@@ -53,7 +53,7 @@ if (!defined('APP_DIR')) {
  * Change this if "vendor-dir" is configured in composer.json.
  */
 if (!defined('VENDORS')) {
-    define('VENDORS', dirname(__DIR__) . DS . 'Vendor' . DS);
+	define('VENDORS', dirname(__DIR__) . DS . 'Vendor' . DS);
 }
 
 /**
@@ -61,17 +61,17 @@ if (!defined('VENDORS')) {
  * Change at your own risk.
  */
 if (!defined('WEBROOT_DIR')) {
-    define('WEBROOT_DIR', basename(__DIR__));
+	define('WEBROOT_DIR', basename(__DIR__));
 }
 if (!defined('WWW_ROOT')) {
-    define('WWW_ROOT', __DIR__ . DS);
+	define('WWW_ROOT', __DIR__ . DS);
 }
 
 if (!is_file(VENDORS . 'autoload.php')) {
-    throw new RuntimeException(
-        'Composer autoload file not found at "' . VENDORS . 'autoload.php". ' .
-        'Please run "composer install" in the project root directory to install dependencies.',
-    );
+	throw new RuntimeException(
+		'Composer autoload file not found at "' . VENDORS . 'autoload.php". ' .
+		'Please run "composer install" in the project root directory to install dependencies.',
+	);
 }
 require_once VENDORS . 'autoload.php';
 

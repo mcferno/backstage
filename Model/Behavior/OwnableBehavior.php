@@ -22,9 +22,9 @@ class OwnableBehavior extends ModelBehavior
 
 		$key = ($primary_key === false) ? $Model->id : $primary_key;
 
-		return $Model->hasAny(array(
+		return $Model->hasAny([
 			"{$Model->alias}.{$Model->primaryKey}" => $key,
 			"{$Model->alias}.user_id" => $user_id
-		));
+		]);
 	}
 }

@@ -2,32 +2,32 @@
 
 class TagsController extends AppController
 {
-	public $uses = array('Tag', 'Tagging');
-	public $paginate = array(
-		'Tag' => array(
+	public $uses = ['Tag', 'Tagging'];
+	public $paginate = [
+		'Tag' => [
 			'contain' => 'User',
 			'order' => 'Tag.count DESC',
-			'joins' => array(
-				array(
+			'joins' => [
+				[
 					'alias' => 'Tagging',
 					'type' => 'LEFT',
 					'table' => 'taggings',
-					'conditions' => array(
+					'conditions' => [
 						"Tagging.tag_id = Tag.id",
-					)
-				)
-			),
+					]
+				]
+			],
 			'group' => 'Tag.id'
-		)
-	);
+		]
+	];
 	public $scaffold = 'admin';
 
-	public $restrictedRoutes = array('admin_index');
+	public $restrictedRoutes = ['admin_index'];
 
 	public function beforeScaffold($method)
 	{
 		if (!Access::hasRole('Admin')) {
-			$this->redirect(array('controller' => 'users', 'action' => 'dashboard'));
+			$this->redirect(['controller' => 'users', 'action' => 'dashboard']);
 		}
 		return parent::beforeScaffold($method);
 	}
@@ -63,12 +63,12 @@ class TagsController extends AppController
 	{
 		if ($this->request->is('ajax') && ($this->request->is('post') || $this->request->is('put'))) {
 
-			$data = array(
+			$data = [
 				'foreign_id' => $this->request->data['Tag']['id'],
 				'tags' => $this->request->data['Tag']['tags'],
 				'model' => $this->request->data['Tag']['model'],
 				'user_id' => $this->Auth->user('id')
-			);
+			];
 
 			$this->Tagging->saveTags($data);
 			$this->set('_serialize', true);
@@ -95,10 +95,10 @@ class TagsController extends AppController
 				// string-based Tag to save first.
 				} else {
 
-					$this->Tag->save(array(
+					$this->Tag->save([
 						'user_id' => $user_id,
 						'name' => $tag
-					));
+					]);
 
 					$this->Tagging->addTagToMany($this->Tag->id, $user_id, $model, $this->request->data['tagged']);
 				}
@@ -115,7 +115,7 @@ class TagsController extends AppController
 		if ($this->request->is('ajax')) {
 
 			// pull tags in a Select2 compatible format
-			$tags = $this->Tag->find('all', array('fields' => 'id, name AS text'));
+			$tags = $this->Tag->find('all', ['fields' => 'id, name AS text']);
 			$this->set('tags', Hash::extract($tags, '{n}.Tag'));
 			$this->set('_serialize', 'tags');
 		}

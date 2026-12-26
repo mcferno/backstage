@@ -9,9 +9,9 @@ $this->set('suppressSubnav', true);
 		<?php echo $this->Form->create('User');?>
 		<fieldset>
 			<legend></legend>
-			<?= $this->Form->input('email', array('class' => 'form-control')); ?>
+			<?= $this->Form->input('email', ['class' => 'form-control']); ?>
 		</fieldset>
-		<?php echo $this->Form->end(array('label' => 'Send Password Reset', 'class' => 'btn btn-primary pull-left'));?>
-		<?= $this->Html->link('Back to Login', array('action' => 'login'), array('class' => 'pull-right')); ?>
+		<?php echo $this->Form->end(['label' => 'Send Password Reset', 'class' => 'btn btn-primary pull-left']);?>
+		<?= $this->Html->link('Back to Login', ['action' => 'login'], ['class' => 'pull-right']); ?>
 	</div>
 </div>

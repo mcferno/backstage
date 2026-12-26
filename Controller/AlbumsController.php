@@ -12,7 +12,7 @@ class AlbumsController extends AppController
 	 */
 	public function admin_save($id = null)
 	{
-		$redirect = $this->referer(array('action' => 'index'));
+		$redirect = $this->referer(['action' => 'index']);
 
 		if ($this->request->is('post') || $this->request->is('put')) {
 			if (!empty($this->request->data['Album']['id'])) {
@@ -29,7 +29,7 @@ class AlbumsController extends AppController
 			if ($this->Album->save($this->request->data)) {
 				if ($status == 'created') {
 					// view new album
-					$redirect = array('controller' => 'assets', 'action' => 'index', 'album' => $this->Album->id);
+					$redirect = ['controller' => 'assets', 'action' => 'index', 'album' => $this->Album->id];
 				}
 				$this->Flash->success('The Album has been ' . $status);
 			} else {
@@ -55,7 +55,7 @@ class AlbumsController extends AppController
 			$this->Flash->success('The image has been set as the album cover.');
 		}
 
-		$this->redirect($this->referer(array('controller' => 'assets', 'action' => 'albums', 'user' => $this->Session->read('Auth.User.id'))));
+		$this->redirect($this->referer(['controller' => 'assets', 'action' => 'albums', 'user' => $this->Session->read('Auth.User.id')]));
 	}
 
 	/**
@@ -70,6 +70,6 @@ class AlbumsController extends AppController
 			$this->Album->delete($id);
 			$this->Flash->success('The album has been deleted.');
 		}
-		$this->redirect($this->referer(array('controller' => 'assets', 'action' => 'albums', 'user' => $this->Auth->user('id'))));
+		$this->redirect($this->referer(['controller' => 'assets', 'action' => 'albums', 'user' => $this->Auth->user('id')]));
 	}
 }

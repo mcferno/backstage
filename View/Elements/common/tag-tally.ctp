@@ -1,5 +1,5 @@
 <?php
-if(!empty($tag_tally)) :
+if (!empty($tag_tally)) :
 	$this->append('sidebar-bottom');
 	$action = (isset($action) ? $action : $this->request->params['action']);
 ?>
@@ -7,23 +7,23 @@ if(!empty($tag_tally)) :
 	<li class="nav-header">Filter By Tag</li>
 	<?php
 		$tag_id = false;
-		if(isset($this->request->params['named']['tag'])) {
+		if (isset($this->request->params['named']['tag'])) {
 			$tag_id = $this->request->params['named']['tag'];
 		}
 
 		foreach ($tag_tally as $tag) {
-			$options = array();
-			if($tag['Tag']['id'] == $tag_id) {
+			$options = [];
+			if ($tag['Tag']['id'] == $tag_id) {
 				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag['Tag']['name']} <span class=\"badge badge-custom\">{$tag[0]['count']}</span>";
 			} else {
 				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag['Tag']['name']} <span class=\"badge badge-inverse\">{$tag[0]['count']}</span>";
 			}
 
 
-			if(empty($this->request->params['paging'])) {
-				$link_tag = $this->Html->link($link_name, array('action' => 'index', 'tag' => $tag['Tag']['id']), array('escape' => false));
+			if (empty($this->request->params['paging'])) {
+				$link_tag = $this->Html->link($link_name, ['action' => 'index', 'tag' => $tag['Tag']['id']], ['escape' => false]);
 			} else {
-				$link_tag = $this->Paginator->link($link_name, array('tag' => $tag['Tag']['id'], 'page' => false), array('escape' => false));
+				$link_tag = $this->Paginator->link($link_name, ['tag' => $tag['Tag']['id'], 'page' => false], ['escape' => false]);
 			}
 
 			echo $this->Html->tag('li', $link_tag, $options);

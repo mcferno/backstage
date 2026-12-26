@@ -12,15 +12,15 @@
 
 		<div class="row">
 			<div class="col-md-6">
-				<?= $this->Form->input('username', array('class' => 'form-control', 'disabled' => 'disabled')); ?>
+				<?= $this->Form->input('username', ['class' => 'form-control', 'disabled' => 'disabled']); ?>
 
 			</div>
 			<div class="col-md-6">
-				<?= $this->Form->input('password', array('value' => '', 'label' => 'New Password', 'class' => 'form-control', 'placeholder' => 'Set a new password')); ?>
+				<?= $this->Form->input('password', ['value' => '', 'label' => 'New Password', 'class' => 'form-control', 'placeholder' => 'Set a new password']); ?>
 			</div>
 		</div>
 	</fieldset>
-	<?= $this->Form->button('<i class="glyphicon glyphicon-ok-circle"></i> Save Changes', array('class' => 'btn btn-primary pull-right', 'escape' => false)); ?>
+	<?= $this->Form->button('<i class="glyphicon glyphicon-ok-circle"></i> Save Changes', ['class' => 'btn btn-primary pull-right', 'escape' => false]); ?>
 	<?= $this->Form->end(); ?>
 
 </div>

@@ -4,13 +4,13 @@
 <div class="row">
 	<div class="col-md-2 text-right action-bar">
 
-		<?php if(isset($this->request->params['named']['album'])) : ?>
+		<?php if (isset($this->request->params['named']['album'])) : ?>
 
 		<div class="row">
 			<div class="col-xs-6 col-md-12">
 				<ul class="list-unstyled actions">
-					<li><?= $this->Html->link('<span class="glyphicon glyphicon-upload"></span> Upload Image', array('action' => 'upload'), array('class' => 'btn btn-success btn-block image-upload-btn', 'escape' => false)); ?></li>
-					<li><?= $this->Html->link('<span class="glyphicon glyphicon-camera"></span> ' . (isset($album['Album']['id']) ? 'Edit' : 'Create') . ' Album', array('controller' => 'albums', 'action' => 'save'), array('class' => 'btn btn-default btn-block album-module-btn', 'escape' => false)); ?></li>
+					<li><?= $this->Html->link('<span class="glyphicon glyphicon-upload"></span> Upload Image', ['action' => 'upload'], ['class' => 'btn btn-success btn-block image-upload-btn', 'escape' => false]); ?></li>
+					<li><?= $this->Html->link('<span class="glyphicon glyphicon-camera"></span> ' . (isset($album['Album']['id']) ? 'Edit' : 'Create') . ' Album', ['controller' => 'albums', 'action' => 'save'], ['class' => 'btn btn-default btn-block album-module-btn', 'escape' => false]); ?></li>
 				</ul>
 			</div>
 		</div>
@@ -20,8 +20,8 @@
 		<div class="extra">
 			<h3>Contributing Users</h3>
 			<ul class="list-unstyled">
-				<?php foreach($contributingUsers as $user) : ?>
-				<li><strong><?= $this->Html->link($user['User']['username'], array('action' => 'user', $user['User']['id']), array('escape' => false)); ?></strong> <span class="glyphicon glyphicon-user"></span></li>
+				<?php foreach ($contributingUsers as $user) : ?>
+				<li><strong><?= $this->Html->link($user['User']['username'], ['action' => 'user', $user['User']['id']], ['escape' => false]); ?></strong> <span class="glyphicon glyphicon-user"></span></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -31,7 +31,7 @@
 	</div>
 	<div class="col-md-10">
 
-		<?php if(isset($this->request->params['named']['type']) && $this->request->params['named']['type'] == 'Meme') :
+		<?php if (isset($this->request->params['named']['type']) && $this->request->params['named']['type'] == 'Meme') :
 			$this->set('title', 'All Memes');
 		?>
 
@@ -43,13 +43,13 @@
 		?>
 
 		<h1>Meme Templates <small>(with no text)</small></h1>
-		<p class="tall">We have a total of <span class="badge badge-custom"><?= $this->Paginator->counter('{:count}'); ?></span> images ready for the <?= $this->Html->link('Meme Generator', array('controller' => 'pages', 'action' => 'meme_generator')); ?>.</p>
+		<p class="tall">We have a total of <span class="badge badge-custom"><?= $this->Paginator->counter('{:count}'); ?></span> images ready for the <?= $this->Html->link('Meme Generator', ['controller' => 'pages', 'action' => 'meme_generator']); ?>.</p>
 
-		<?php elseif(isset($this->request->params['named']['album']) && !empty($album['Album']['id'])) :
+		<?php elseif (isset($this->request->params['named']['album']) && !empty($album['Album']['id'])) :
 			$this->set('title', htmlentities($album['Album']['title'] . ' - Album'));
 		?>
 
-		<?= $this->element('../Albums/_album_overview', array('album' => $album)); ?>
+		<?= $this->element('../Albums/_album_overview', ['album' => $album]); ?>
 
 		<?php else :
 			$this->set('title', 'All Images');
@@ -60,10 +60,10 @@
 
 		<?php endif; // various Index diffentiations ?>
 
-		<?php if(!empty($tag['Tag'])) : ?>
+		<?php if (!empty($tag['Tag'])) : ?>
 		<h3 class="cozy">
 			Viewing Images with the Tag: <span class="badge badge-info active-tag"><?= $tag['Tag']['name']; ?></span>
-			<?= $this->Paginator->link('Clear &times;', array('tag' => false), array('class' => 'badge badge-muted', 'escape' => false)); ?>
+			<?= $this->Paginator->link('Clear &times;', ['tag' => false], ['class' => 'badge badge-muted', 'escape' => false]); ?>
 		</h3>
 		<?php endif; //tag ?>
 
@@ -75,7 +75,7 @@
 		?>
 		</div>
 
-		<?= $this->element('admin/pagination', array('show_summary' => true)); ?>
+		<?= $this->element('admin/pagination', ['show_summary' => true]); ?>
 	</div>
 </div>
 
@@ -83,7 +83,7 @@
 
 <?php
 // optional quick-tagging mode
-if(isset($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'tag' && !$this->request->is('mobile')) {
+if (isset($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'tag' && !$this->request->is('mobile')) {
 	$this->append('sidebar-bottom');
 	echo $this->element('common/quick-tagging');
 	$this->end();

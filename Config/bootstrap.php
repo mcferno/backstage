@@ -4,20 +4,20 @@
  * App configurations
  */
 
-Configure::write('Site', array(
+Configure::write('Site', [
 
 	// choose the site title
 	'name' => 'Backstage',
 
-	'Chat' => array(
+	'Chat' => [
 		// expiry of messages in live chat (time in seconds)
 		'messageExpiry' => 14400,
 
 		// maximum message count in live chat history
 		'maxHistoryCount' => 40
-	),
+	],
 
-	'Images' => array(
+	'Images' => [
 		// pagination limits for desktop users
 		'perPage' => 60,
 
@@ -35,61 +35,61 @@ Configure::write('Site', array(
 
 		// maximum image size in pixels
 		'maxDimension' => 1200
-	),
+	],
 
-	'Tracking' => array(
+	'Tracking' => [
 
-		'User' => array(
+		'User' => [
 
 			// suppress long idle users in activity logs
 			'recentUserLimit' => '3 months'
-		),
+		],
 
 		// Auto-login returning users via cookie
-		'RememberMe' => array(
+		'RememberMe' => [
 
 			'enabled' => true,
 
 			// expiry of the remember-me login cookie (strtotime format)
 			'expiry' => '+1 month',
-		),
+		],
 
 		// Google Analytics end-user traffic monitoring
-		'GoogleAnalytics' => array(
+		'GoogleAnalytics' => [
 
 			// set to true to enable the feature
 			'enabled' => false,
 
 			// Tracking Account ID
 			'portalAccountID' => '',
-		)
+		]
 
-	)
-));
+	]
+]);
 
 /**
  * General configurations
  */
 
-CakeLog::config('debug', array(
+CakeLog::config('debug', [
 	'engine' => 'FileLog',
-	'types' => array('notice', 'info', 'debug'),
+	'types' => ['notice', 'info', 'debug'],
 	'file' => 'debug',
-));
-CakeLog::config('error', array(
+]);
+CakeLog::config('error', [
 	'engine' => 'FileLog',
-	'types' => array('warning', 'error', 'critical', 'alert', 'emergency'),
+	'types' => ['warning', 'error', 'critical', 'alert', 'emergency'],
 	'file' => 'error',
-));
+]);
 
-CakePlugin::load(array(
+CakePlugin::load([
 	'Postable',
 	'Migrations'
-));
+]);
 
-Configure::write('Dispatcher.filters', array(
+Configure::write('Dispatcher.filters', [
 	'CacheDispatcher'
-));
+]);
 
 define('MYSQL_DATE_FORMAT', 'Y-m-d H:i:s');
 
@@ -121,7 +121,7 @@ if (file_exists($bootstrap_environment)) {
 }
 
 if (Configure::read("Site.showPublicPages") === true) {
-	CakePlugin::load('Front', array('routes' => true));
+	CakePlugin::load('Front', ['routes' => true]);
 }
 
 /**
@@ -132,36 +132,36 @@ $engine = Configure::read('App.cache_engine');
 $duration = Configure::read('App.cache_duration_default');
 $prefix = Configure::read('App.cache_prefix');
 
-Cache::config('default', array('engine' => $engine));
+Cache::config('default', ['engine' => $engine]);
 
-Cache::config('_cake_core_', array(
+Cache::config('_cake_core_', [
 	'engine' => $engine,
 	'prefix' => $prefix . 'cake_core_',
 	'path' => CACHE . 'persistent' . DS,
 	'serialize' => ($engine === 'File'),
 	'duration' => $duration
-));
+]);
 
-Cache::config('_cake_model_', array(
+Cache::config('_cake_model_', [
 	'engine' => $engine,
 	'prefix' => $prefix . 'cake_model_',
 	'path' => CACHE . 'models' . DS,
 	'serialize' => ($engine === 'File'),
 	'duration' => $duration
-));
+]);
 
-Cache::config('short', array(
+Cache::config('short', [
 	'engine' => $engine,
 	'prefix' => $prefix . 'app_short_',
 	'path' => CACHE . 'persistent' . DS,
 	'serialize' => ($engine === 'File'),
 	'duration' => '5 minutes'
-));
+]);
 
-Cache::config('online_status', array(
+Cache::config('online_status', [
 	'engine' => $engine,
 	'prefix' => $prefix . 'app_online_status_',
 	'path' => CACHE . 'persistent' . DS,
 	'serialize' => ($engine === 'File'),
 	'duration' => '10 seconds'
-));
+]);

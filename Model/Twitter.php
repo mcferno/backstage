@@ -9,28 +9,28 @@ class Twitter extends AppModel
 {
 	public $useTable = 'twitter';
 
-	public $actsAs = array('Postable.Postable' => array(
-		'mapping' => array(
+	public $actsAs = ['Postable.Postable' => [
+		'mapping' => [
 			'body' => 'text',
 			'date' => 'created_at',
 			'permalink' => 'source',
 			'source' => false
-		),
+		],
 		'inclusionCallback' => 'postableInclusion'
-	));
+	]];
 
 	/**
 	 * Pull the latest tweets from all Accounts currently tracked by the system
 	 */
 	public function refresh()
 	{
-		$accounts = ClassRegistry::init('Account')->find('all', array(
-			'fields' => array('id', 'handle', 'user_id'),
-			'conditions' => array(
+		$accounts = ClassRegistry::init('Account')->find('all', [
+			'fields' => ['id', 'handle', 'user_id'],
+			'conditions' => [
 				'type' => 'Twitter',
 				'active' => true
-			)
-		));
+			]
+		]);
 		$cb = $this->getAPIObject();
 
 		foreach ($accounts as $account) {
@@ -39,10 +39,10 @@ class Twitter extends AppModel
 			ClassRegistry::init('Account')->follow($account['Account']['handle']);
 
 			// API tweet search parameters
-			$params = array(
+			$params = [
 				'screen_name' => $account['Account']['handle'],
 				'count' => '100'
-			);
+			];
 
 			// attempt to find the last available tweet.
 			$last_tweet = $this->getLatestTweet($account['Account']['user_id']);
@@ -57,7 +57,7 @@ class Twitter extends AppModel
 					$this->create();
 
 					// base set of fields we are sure will be present
-					$post_data = array(
+					$post_data = [
 						'id' => $record['id_str'],
 						'created_at' => strtotime($record['created_at']),
 						'text' => $record['text'],
@@ -69,7 +69,7 @@ class Twitter extends AppModel
 						'favorited' => $record['favorited'],
 						'user_id' => $record['user']['id_str'],
 						'data' => json_encode($record)
-					);
+					];
 
 					$this->save($post_data);
 				}
@@ -109,12 +109,12 @@ class Twitter extends AppModel
 	 */
 	public function getLatestTweet($user_id)
 	{
-		return $this->find('first', array(
-			'conditions' => array(
+		return $this->find('first', [
+			'conditions' => [
 				'user_id' => $user_id
-			),
+			],
 			'order' => 'created_at DESC'
-		));
+		]);
 	}
 
 	/**

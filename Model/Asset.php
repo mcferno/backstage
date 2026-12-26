@@ -9,55 +9,55 @@ use WideImage\WideImage;
 class Asset extends AppModel
 {
 	public $displayField = 'filename';
-	public $belongsTo = array(
+	public $belongsTo = [
 		// owner of the image, video or etc.
 		'User',
 
 		// optional grouping of media into albums
 		'Album'
-	);
-	public $hasOne = array(
+	];
+	public $hasOne = [
 		// Asset is chosen as the winning entry of a caption Contest.
-		'ContestWin' => array(
+		'ContestWin' => [
 			'className' => 'Contest',
 			'foreignKey' => 'winning_asset_id'
-		)
-	);
-	public $hasMany = array(
+		]
+	];
+	public $hasMany = [
 		// Asset is the subject of one or more caption Contests
 		'Contest'
-	);
-	public $hasAndBelongsToMany = array(
+	];
+	public $hasAndBelongsToMany = [
 		// Asset classification by a set of subject tags
-		'Tag' => array(
+		'Tag' => [
 			'joinTable' => 'taggings',
 			'foreignKey' => 'foreign_id'
-		),
-		'ContestEntry' => array(
+		],
+		'ContestEntry' => [
 			'className' => 'Contest'
-		)
-	);
+		]
+	];
 
-	public $actsAs = array(
-		'Postable.Postable' => array(
+	public $actsAs = [
+		'Postable.Postable' => [
 			'storageModel' => 'Activity',
 			'inclusionCallback' => 'notificationInclusion'
-		),
+		],
 		'Ownable',
 		'Taggable'
-	);
+	];
 
 	// recognized dataURL image types
-	public $headers = array(
+	public $headers = [
 		'jpg' => 'data:image/jpeg;base64,'
-	);
+	];
 
 	// configurable max and min size of images (in px)
 	public $minDimensions = null;
 	public $maxDimensions = null;
 
 	// thumbnail generation size widths (in px)
-	public $imageThumbs = array(75, 200);
+	public $imageThumbs = [75, 200];
 
 	// default quality (out of 100) for image transformations
 	public $jpegQuality = 90;
@@ -197,13 +197,13 @@ class Asset extends AppModel
 				return false;
 			}
 
-			$data = array(
+			$data = [
 				'type' => $type,
 				'filename' => $image_name,
 				'ext' => 'jpg',
 				'checksum' => sha1($image_data),
 				'user_id' => $user_id
-			);
+			];
 
 			$save_status = $this->save($data);
 			if ($write_status === false) {
@@ -228,7 +228,7 @@ class Asset extends AppModel
 	 * @param string $type String classification
 	 * @return boolean
 	 */
-	public function saveImage($file_path, $user_id, $type = 'Image', $options = array())
+	public function saveImage($file_path, $user_id, $type = 'Image', $options = [])
 	{
 		$image = WideImage::load($file_path);
 
@@ -281,13 +281,13 @@ class Asset extends AppModel
 		$cropped->releaseHandle();
 		$image->releaseHandle();
 
-		$data = array(
+		$data = [
 			'type' => $type,
 			'filename' => $image_name,
 			'ext' => 'jpg',
 			'checksum' => -1,
 			'user_id' => $user_id
-		);
+		];
 
 		if (!empty($options['album_id'])) {
 			$data['album_id'] = $options['album_id'];
@@ -351,9 +351,9 @@ class Asset extends AppModel
 	{
 		$asset = $this->findById($asset_id);
 		if (!empty($asset)) {
-			return array(
+			return [
 				'source' => '@' . $this->folderPath . $asset['Asset']['user_id'] . DS . $asset['Asset']['filename']
-			);
+			];
 		}
 		return false;
 	}
@@ -382,7 +382,7 @@ class Asset extends AppModel
 			}
 
 			// remove any contest entries, if applicable
-			ClassRegistry::init('AssetsContest')->deleteAll(array('asset_id' => $this->id));
+			ClassRegistry::init('AssetsContest')->deleteAll(['asset_id' => $this->id]);
 
 			return true;
 		}
@@ -396,11 +396,11 @@ class Asset extends AppModel
 	 */
 	public function getTypes()
 	{
-		$types = $this->find('list', array(
+		$types = $this->find('list', [
 			'fields' => 'type',
 			'group' => "{$this->alias}.type",
 			'order' => "{$this->alias}.type ASC"
-		));
+		]);
 
 		return array_combine($types, $types);
 	}
@@ -449,7 +449,7 @@ class Asset extends AppModel
 				$activity['Activity']['phrase'] = ":user saved a new image.";
 				$activity['Activity']['icon'] = 'image-plus';
 		}
-		$activity['Activity']['link'] = array('controller' => 'assets', 'action' => 'view', $activity['Asset']['id'], '#' => 'image');
+		$activity['Activity']['link'] = ['controller' => 'assets', 'action' => 'view', $activity['Asset']['id'], '#' => 'image'];
 		$activity['Activity']['preview'] = "{$this->folderPathRelative}{$activity['Asset']['user_id']}/200/{$activity['Asset']['filename']}";
 		$activity['Activity']['preview-small'] = "{$this->folderPathRelative}{$activity['Asset']['user_id']}/75/{$activity['Asset']['filename']}";
 	}
@@ -483,11 +483,11 @@ class Asset extends AppModel
 	 */
 	public function getCleanImageConditions()
 	{
-		return array(
-			'Asset.type' => array(
+		return [
+			'Asset.type' => [
 				'Crop', 'Upload', 'URLgrab'
-			)
-		);
+			]
+		];
 	}
 
 	/**
@@ -495,9 +495,9 @@ class Asset extends AppModel
 	 */
 	public function getCleanImageCount()
 	{
-		return $this->find('count', array(
+		return $this->find('count', [
 			'conditions' => $this->getCleanImageConditions()
-		));
+		]);
 	}
 
 	/**
@@ -506,19 +506,19 @@ class Asset extends AppModel
 	 */
 	public function getContributingUsers()
 	{
-		return $this->User->find('all', array(
-			'joins' => array(
-				array(
+		return $this->User->find('all', [
+			'joins' => [
+				[
 					'table' => $this->table,
 					'alias' => $this->alias,
 					'type' => 'inner',
-					'conditions' => array(
+					'conditions' => [
 						"{$this->alias}.user_id = {$this->User->alias}.{$this->User->primaryKey}"
-					)
-				)
-			),
+					]
+				]
+			],
 			'group' => 'User.id',
 			'order' => 'COUNT(*) DESC'
-		));
+		]);
 	}
 }

@@ -13,25 +13,25 @@ use WideImage\WideImage;
 class Video extends AppModel
 {
 	public $displayField = 'title';
-	public $belongsTo = array('User');
-	public $actsAs = array(
+	public $belongsTo = ['User'];
+	public $actsAs = [
 		'Taggable',
 		'Ownable',
-		'Postable.Postable' => array(
+		'Postable.Postable' => [
 			'storageModel' => 'Activity'
-		)
-	);
-	public $hasAndBelongsToMany = array(
-		'Tag' => array(
+		]
+	];
+	public $hasAndBelongsToMany = [
+		'Tag' => [
 			'joinTable' => 'taggings',
 			'foreignKey' => 'foreign_id'
-		)
-	);
+		]
+	];
 
 	public $thumbnailSize = 300;
 	public $thumbnailPath = 'user/videos';
 
-	public function beforeSave($options = array())
+	public function beforeSave($options = [])
 	{
 		// convert HH:MM:SS duration format to seconds integer
 		if (!empty($this->data['Video']['duration']) && strpos($this->data['Video']['duration'], ':') !== false) {
@@ -152,7 +152,7 @@ class Video extends AppModel
 			$video['Activity']['phrase'] .= " called \"{$video['Video']['title']}\".";
 		}
 		$video['Activity']['icon'] = 'film';
-		$video['Activity']['link'] = array('controller' => 'videos', 'action' => 'view', $video['Video']['id']);
+		$video['Activity']['link'] = ['controller' => 'videos', 'action' => 'view', $video['Video']['id']];
 		if (isset($video['Video']['thumbnail'])) {
 			$video['Activity']['preview'] = $video['Activity']['preview-small'] = $video['Video']['thumbnail'];
 		}

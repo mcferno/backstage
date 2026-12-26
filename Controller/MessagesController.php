@@ -5,13 +5,13 @@
  */
 class MessagesController extends AppController
 {
-	public $uses = array('Message');
-	public $paginate = array(
+	public $uses = ['Message'];
+	public $paginate = [
 		'contain' => 'User',
 		'order' => 'Message.created DESC'
-	);
+	];
 
-	public $restrictedRoutes = array('admin_index', 'admin_delete');
+	public $restrictedRoutes = ['admin_index', 'admin_delete'];
 
 	public function adminBeforeRender()
 	{
@@ -24,19 +24,19 @@ class MessagesController extends AppController
 	 */
 	public function admin_add()
 	{
-		$response = array();
+		$response = [];
 
 		if ($this->request->is('post') || $this->request->is('put')) {
 			$data = $this->request->data;
 			$data['Message']['user_id'] = $this->Session->read('Auth.User.id');
 			$this->Message->save($data, false);
 
-			$newMessage = $this->Message->find('first', array(
+			$newMessage = $this->Message->find('first', [
 				'contain' => 'User',
-				'conditions' => array(
+				'conditions' => [
 					'Message.id' => $this->Message->id
-				)
-			));
+				]
+			]);
 			if (!empty($newMessage)) {
 				$newMessage['Message']['timestamp'] = strtotime($newMessage['Message']['created']);
 				$response['messages'][] = $newMessage;
@@ -79,9 +79,9 @@ class MessagesController extends AppController
 
 		if ($this->Message->delete()) {
 			$this->Flash->success('The message has been removed!');
-			$this->redirect($this->referer(array('action' => 'index')));
+			$this->redirect($this->referer(['action' => 'index']));
 		}
 		$this->Flash->error('The message could not be deleted. Please, try again.');
-		$this->redirect($this->referer(array('action' => 'index')));
+		$this->redirect($this->referer(['action' => 'index']));
 	}
 }

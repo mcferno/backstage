@@ -5,12 +5,12 @@ class TaggableBehavior extends ModelBehavior
 	// the name of the Tag join model.
 	public $joinModelName = 'Tagging';
 
-	public function setup(Model $Model, $settings = array())
+	public function setup(Model $Model, $settings = [])
 	{
 		$this->joinModel = ClassRegistry::init($this->joinModelName);
 	}
 
-	public function afterSave(Model $Model, $created, $options = array())
+	public function afterSave(Model $Model, $created, $options = [])
 	{
 
 		// detect string tags and convert to proper relationships
@@ -32,31 +32,31 @@ class TaggableBehavior extends ModelBehavior
 	 * @param array $model_conditions Joins the current Model and applies these optional conditions
 	 * @return array Order Tagging results with count
 	 */
-	public function getTagTally(Model $Model, $model_conditions = array())
+	public function getTagTally(Model $Model, $model_conditions = [])
 	{
-		$options = array(
-			'contain' => array('Tag'),
+		$options = [
+			'contain' => ['Tag'],
 			'fields' => 'COUNT(*) as count, Tagging.tag_id, Tag.*',
 			'group' => 'Tagging.tag_id',
-			'conditions' => array(
+			'conditions' => [
 				'Tagging.model' => $Model->alias
-			),
+			],
 			'order' => 'count DESC'
-		);
+		];
 
 		if (!empty($model_conditions)) {
 
 			$options['fields'] .= ", {$Model->alias}.*";
 			$options['conditions'] = array_merge_recursive($options['conditions'], $model_conditions);
-			$options['joins'][] = array(
+			$options['joins'][] = [
 				'alias' => $Model->alias,
 				'type' => 'INNER',
 				'table' => $Model->table,
-				'conditions' => array(
+				'conditions' => [
 					"Tagging.foreign_id = {$Model->alias}.id",
 					'Tagging.model' => $Model->alias
-				)
-			);
+				]
+			];
 		}
 		return $this->joinModel->find('all', $options);
 	}

@@ -5,11 +5,11 @@
  */
 class SnippetHelper	extends AppHelper
 {
-	public $helpers = array('Html');
+	public $helpers = ['Html'];
 
-	protected $snippets = array(
+	protected $snippets = [
 		'asset' => '<a href="%s" data-id="%s"><img src="%s" alt="" title="%s"></a>'
-	);
+	];
 
 	/**
 	 * Generate a thumbnail and anchor link to view the full size image
@@ -19,7 +19,7 @@ class SnippetHelper	extends AppHelper
 	 */
 	public function assetThumbnail($asset)
 	{
-		$url = $this->url(array('action' => 'view', $asset['Asset']['id'], '#' => 'image'));
+		$url = $this->url(['action' => 'view', $asset['Asset']['id'], '#' => 'image']);
 		$image = $this->webroot(IMAGES_URL . $asset['Asset']['image-thumb']);
 		$title = !empty($asset['User']['id'])
 			? "@{$asset['User']['username']} on "

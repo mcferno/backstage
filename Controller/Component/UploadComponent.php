@@ -133,7 +133,7 @@ class UploadComponent extends Component
 	 */
 	public function getExtension($path)
 	{
-		$matches = array();
+		$matches = [];
 
 		if (preg_match('/\.([a-z0-9]{2,4})$/i', $path, $matches)) {
 			return strtolower($matches[1]);

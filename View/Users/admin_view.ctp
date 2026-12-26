@@ -34,7 +34,7 @@
 <div class="actions">
 	<h3>Actions</h3>
 	<ul class="nav nav-pills">
-		<li><?= $this->Html->link(__('Edit User'), array('action' => 'edit', $user['User']['id'])); ?> </li>
-		<li><?= $this->Form->postLink(__('Delete User'), array('action' => 'delete', $user['User']['id']), null, __('Are you sure you want to delete # %s?', $user['User']['id'])); ?> </li>
+		<li><?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user['User']['id']]); ?> </li>
+		<li><?= $this->Form->postLink(__('Delete User'), ['action' => 'delete', $user['User']['id']], null, __('Are you sure you want to delete # %s?', $user['User']['id'])); ?> </li>
 	</ul>
 </div>

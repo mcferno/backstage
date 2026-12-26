@@ -6,15 +6,15 @@
 class PagesController extends AppController
 {
 	public $name = 'Pages';
-	public $helpers = array('Html');
-	public $uses = array('Page', 'Tumblr', 'Contest', 'Asset');
+	public $helpers = ['Html'];
+	public $uses = ['Page', 'Tumblr', 'Contest', 'Asset'];
 	public $scaffold = 'admin';
 
 	// admin-only scaffolding
 	public function beforeScaffold($method)
 	{
 		if (!Access::hasRole('Admin')) {
-			$this->redirect(array('controller' => 'users', 'action' => 'dashboard'));
+			$this->redirect(['controller' => 'users', 'action' => 'dashboard']);
 		}
 		$this->set('schema', $this->Page->schema());
 		return parent::beforeScaffold($method);
@@ -53,7 +53,7 @@ class PagesController extends AppController
 	 */
 	public function admin_meme_generator()
 	{
-		$images = array();
+		$images = [];
 
 		// meme of a specific user-uploaded image
 		if (!empty($this->request->params['named']['asset'])) {
@@ -69,7 +69,7 @@ class PagesController extends AppController
 
 			if ($contest === false) {
 				$this->Flash->error('Sorry, the contest is either done, or could not be found.');
-				$this->redirect(array('controller' => 'contests', 'action' => 'index'));
+				$this->redirect(['controller' => 'contests', 'action' => 'index']);
 			}
 
 			$images[] = $this->Asset->getPath($contest['Asset']['id']);
@@ -81,17 +81,17 @@ class PagesController extends AppController
 		if (empty($images)) {
 
 			$this->set('image_tags', $this->Asset->Tag->getListForModel('Asset'));
-			$contributingUsers = $this->Asset->find('all', array(
-				'contain' => array(
-					'User' => array(
+			$contributingUsers = $this->Asset->find('all', [
+				'contain' => [
+					'User' => [
 						'fields' => 'id, username'
-					)
-				),
+					]
+				],
 				'conditions' => $this->Asset->getCleanImageConditions(),
 				'fields' => 'id',
 				'group' => 'Asset.user_id',
 				'order' => 'User.username ASC'
-			));
+			]);
 			$this->set('image_owners', Hash::combine($contributingUsers, '{n}.User.id', '{n}.User.username'));
 
 		}
@@ -113,7 +113,7 @@ class PagesController extends AppController
 				$this->Flash->error('View cache could not be cleared!');
 			}
 		}
-		$this->redirect($this->referer(array('controller' => 'users', 'action' => 'dashboard')));
+		$this->redirect($this->referer(['controller' => 'users', 'action' => 'dashboard']));
 	}
 
 	/**
@@ -128,7 +128,7 @@ class PagesController extends AppController
 
 		if (!$page) {
 			$this->Flash->error('Sorry, the requested page could not be located.');
-			$this->redirect(array('controller' => 'users', 'action' => 'dashboard'));
+			$this->redirect(['controller' => 'users', 'action' => 'dashboard']);
 		}
 		$this->set('page', $page);
 	}

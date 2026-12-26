@@ -4,29 +4,29 @@ App::uses('AppModel', 'Model');
 class Tag extends AppModel
 {
 	public $displayField = 'name';
-	public $order = array('Tag.name' => 'ASC');
-	public $belongsTo = array('User');
-	public $hasMany = array(
-		'Tagging' => array(
+	public $order = ['Tag.name' => 'ASC'];
+	public $belongsTo = ['User'];
+	public $hasMany = [
+		'Tagging' => [
 			'dependent' => true,
 			'exclusive' => true
-		)
-	);
+		]
+	];
 
 	public function getListForModel($model)
 	{
-		return $this->find('list', array(
-			'joins' => array(
-				array(
+		return $this->find('list', [
+			'joins' => [
+				[
 					'table' => 'taggings',
 					'alias' => 'Tagging',
 					'type' => 'INNER',
-					'conditions' => array(
+					'conditions' => [
 						'Tag.id = Tagging.tag_id',
 						'Tagging.model' => $model
-					)
-				)
-			)
-		));
+					]
+				]
+			]
+		]);
 	}
 }

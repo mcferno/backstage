@@ -2,14 +2,14 @@
 	<div class="col-md-12">
 		<h2>Change Screenshot Image</h2>
 		<div class="link-exchange link-view">
-			<?= $this->element('../Videos/_video_item', array('video' => $video, 'hideComments' => true)); ?>
+			<?= $this->element('../Videos/_video_item', ['video' => $video, 'hideComments' => true]); ?>
 		</div>
 	</div>
 </div>
 
 <?php
 	$image = "{$thumbnail_path}/full/{$video['Video']['id']}";
-	if(file_exists(IMAGES_URL . "{$image}.jpg")) {
+	if (file_exists(IMAGES_URL . "{$image}.jpg")) {
 		$image .= '.jpg';
 	} elseif (file_exists(IMAGES_URL . "{$image}.png")) {
 		$image .= '.png';
@@ -18,46 +18,46 @@
 	}
 ?>
 
-<?php if(!empty($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'crop') : ?>
+<?php if (!empty($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'crop') : ?>
 <div class="row">
 	<div class="col-md-12">
 		<h3>Crop this image</h3>
 		<p>Please select a segment of this image to generate a thumbnail.</p>
 		<?php
 			// display the image if we found one, otherwise invite the user to provide one
-			if($image) {
+			if ($image) {
 				echo $this->element('common/image-cropper');
-				echo $this->Html->image($image, array('class' => 'cropable', 'data-crop-aspect' => 4/3, 'data-image-id' => $video['Video']['id'], 'cachebust' => true));
-				echo $this->Html->link('<span class="glyphicon glyphicon-chevron-left"></span> Return to Video', array('action' => 'view', $video['Video']['id']), array('class' => 'btn btn-default', 'escape' => false));
+				echo $this->Html->image($image, ['class' => 'cropable', 'data-crop-aspect' => 4/3, 'data-image-id' => $video['Video']['id'], 'cachebust' => true]);
+				echo $this->Html->link('<span class="glyphicon glyphicon-chevron-left"></span> Return to Video', ['action' => 'view', $video['Video']['id']], ['class' => 'btn btn-default', 'escape' => false]);
 			} else {
-				echo $this->Html->link('No Image Found! Please upload an image to continue', array('action' => 'image', $video['Video']['id']));
+				echo $this->Html->link('No Image Found! Please upload an image to continue', ['action' => 'image', $video['Video']['id']]);
 			}
 		?>
 	</div>
 </div>
 
-<?php else: ?>
+<?php else : ?>
 
 <div class="row">
 	<div class="col-md-10 col-md-offset-1">
 		<h3 class="cozy-top">Choose an image to represent this video</h3>
 		<p>If an image already exists, it will be replaced with the one you provide.</p>
 
-		<?php echo $this->Form->create('Video', array('type' => 'file')); ?>
+		<?php echo $this->Form->create('Video', ['type' => 'file']); ?>
 		<fieldset>
 			<div class="inset">
 				<h4><?= $this->Html->image('ui/icons/computer.png'); ?> Upload an image from your device or computer</h4>
-				<?= $this->Form->input('image', array('type' => 'file', 'label' => false)); ?>
+				<?= $this->Form->input('image', ['type' => 'file', 'label' => false]); ?>
 				<h4><?= $this->Html->image('ui/icons/network-cloud.png'); ?> Upload an image from a URL</h4>
-				<?= $this->Form->input('url', array('type' => 'text', 'label' => false, 'class' => 'asset-url form-control', 'placeholder' => 'http://example.com/path/to/image.jpg')); ?>
+				<?= $this->Form->input('url', ['type' => 'text', 'label' => false, 'class' => 'asset-url form-control', 'placeholder' => 'http://example.com/path/to/image.jpg']); ?>
 
 			<?php
-				echo $this->Form->button('<span class="glyphicon glyphicon-upload"></span> Upload', array('class' => 'btn btn-success'));
+				echo $this->Form->button('<span class="glyphicon glyphicon-upload"></span> Upload', ['class' => 'btn btn-success']);
 				echo '&nbsp;';
-				echo $this->Html->link('<span class="glyphicon glyphicon-ban-circle"></span> Cancel', array('action' => 'view', $video['Video']['id']), array('class' => 'btn btn-default', 'escape' => false));
-				if($image) {
+				echo $this->Html->link('<span class="glyphicon glyphicon-ban-circle"></span> Cancel', ['action' => 'view', $video['Video']['id']], ['class' => 'btn btn-default', 'escape' => false]);
+				if ($image) {
 					echo '&nbsp;';
-					echo $this->Html->link('<span class="glyphicon glyphicon-pencil"></span> Re-Crop Existing', array('action' => 'image', $video['Video']['id'], 'mode' => 'crop'), array('class' => 'btn btn-info', 'escape' => false));
+					echo $this->Html->link('<span class="glyphicon glyphicon-pencil"></span> Re-Crop Existing', ['action' => 'image', $video['Video']['id'], 'mode' => 'crop'], ['class' => 'btn btn-info', 'escape' => false]);
 				}
 			?>
 			</div>

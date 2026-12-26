@@ -10,11 +10,11 @@
 		<fieldset>
 			<legend></legend>
 		<?php
-			echo $this->Form->input('username', array('autofocus' => 'autofocus', 'class' => 'form-control'));
-			echo $this->Form->input('password', array('class' => 'form-control'));
+			echo $this->Form->input('username', ['autofocus' => 'autofocus', 'class' => 'form-control']);
+			echo $this->Form->input('password', ['class' => 'form-control']);
 		?>
 		</fieldset>
-	<?php echo $this->Form->end(array('label' => 'Log In', 'class' => 'btn btn-primary pull-left'));?>
-	<?= $this->Html->link('Forgot my password', array('action' => 'forgot'), array('class' => 'pull-right')); ?>
+	<?php echo $this->Form->end(['label' => 'Log In', 'class' => 'btn btn-primary pull-left']);?>
+	<?= $this->Html->link('Forgot my password', ['action' => 'forgot'], ['class' => 'pull-right']); ?>
 	</div>
 </div>

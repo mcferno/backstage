@@ -13,27 +13,27 @@
 			<li><strong><?= $contest['User']['username']; ?></strong> <span class="glyphicon glyphicon-user"></span></li>
 			<li><?= $contest['Contest']['created']; ?> <span class="glyphicon glyphicon-time"></span></li>
 			<li><span class="badge badge-custom"><?= ($landing_page) ? count($assets) : (int)$this->Paginator->counter('{:count}'); ?></span> total entries <span class="glyphicon glyphicon-folder-open"></span></li>
-			<?php if(!$landing_page && !empty($contest['Contest']['message'])) : ?>
+			<?php if (!$landing_page && !empty($contest['Contest']['message'])) : ?>
 			<li class="comment"><span class="glyphicon glyphicon-comment pull-right"></span> <div class="text">&ldquo; <?= nl2br($contest['Contest']['message']); ?> &rdquo;</div></li>
 			<?php endif; ?>
 		</ul>
 
-		<?php if(!empty($contest['Contest']['winning_asset_id'])) : ?>
-		<p><strong>Winner</strong><br><?= $this->Html->image($contest['Winner']['image-thumb'], array('url' => array('action' => 'view', $contest['Contest']['id'], 'page' => 1), 'title' => 'Caption Battle overview')); ?></p>
+		<?php if (!empty($contest['Contest']['winning_asset_id'])) : ?>
+		<p><strong>Winner</strong><br><?= $this->Html->image($contest['Winner']['image-thumb'], ['url' => ['action' => 'view', $contest['Contest']['id'], 'page' => 1], 'title' => 'Caption Battle overview']); ?></p>
 		<?php endif; ?>
 
-		<?php if(!$landing_page) : ?>
+		<?php if (!$landing_page) : ?>
 
-		<p><strong>Original</strong><br><?= $this->Html->image($contest['Asset']['image-thumb'], array('url' => array('action' => 'view', $contest['Contest']['id']), 'title' => 'Caption Battle overview')); ?></p>
+		<p><strong>Original</strong><br><?= $this->Html->image($contest['Asset']['image-thumb'], ['url' => ['action' => 'view', $contest['Contest']['id']], 'title' => 'Caption Battle overview']); ?></p>
 
-		<?php if(empty($contest['Contest']['winning_asset_id']) && !empty($assets) && Access::isOwner($contest['Contest']['user_id'])) : ?>
+		<?php if (empty($contest['Contest']['winning_asset_id']) && !empty($assets) && Access::isOwner($contest['Contest']['user_id'])) : ?>
 
 		<h3>Contest Admin</h3>
 		<?php
 			$winner_confirm = "Do you wish to choose the current caption by {$assets[0]['User']['username']} as the Caption Battle Champion? This will end the contest and halt any further submissions.";
 		?>
 		<ul class="list-unstyled actions">
-			<li><?= $this->Html->link('<span class="glyphicon glyphicon-star"></span> Declare as Winner', array('controller' => 'contests', 'action' => 'set_winner', $contest['Contest']['id'], $assets[0]['Asset']['id']), array('class' => 'btn btn-primary', 'escape' => false), $winner_confirm); ?></li>
+			<li><?= $this->Html->link('<span class="glyphicon glyphicon-star"></span> Declare as Winner', ['controller' => 'contests', 'action' => 'set_winner', $contest['Contest']['id'], $assets[0]['Asset']['id']], ['class' => 'btn btn-primary', 'escape' => false], $winner_confirm); ?></li>
 		</ul>
 
 		<?php endif; // admin tools for open contest ?>
@@ -41,28 +41,28 @@
 
 		<h3 class="cozy-top">Actions</h3>
 		<ul class="list-unstyled actions">
-			<?php if(empty($contest['Contest']['winning_asset_id'])) : ?>
-			<li><?= $this->Html->link('<span class="glyphicon glyphicon-pencil"></span> Add Caption', array('controller' => 'pages', 'action' => 'meme_generator', 'contest' => $contest['Contest']['id']), array('class' => 'btn btn-success', 'escape' => false)); ?></li>
+			<?php if (empty($contest['Contest']['winning_asset_id'])) : ?>
+			<li><?= $this->Html->link('<span class="glyphicon glyphicon-pencil"></span> Add Caption', ['controller' => 'pages', 'action' => 'meme_generator', 'contest' => $contest['Contest']['id']], ['class' => 'btn btn-success', 'escape' => false]); ?></li>
 			<?php endif; ?>
-			<li><?= $this->Html->link('<span class="glyphicon glyphicon-chevron-left"></span> Battles', array('action' => 'index'), array('class' => 'btn btn-default', 'escape' => false)); ?></li>
+			<li><?= $this->Html->link('<span class="glyphicon glyphicon-chevron-left"></span> Battles', ['action' => 'index'], ['class' => 'btn btn-default', 'escape' => false]); ?></li>
 		</ul>
 	</div>
 	<div class="col-md-10">
 
-		<?php if($landing_page) : ?>
+		<?php if ($landing_page) : ?>
 
 		<div class="text-center">
 
-			<?php if(!empty($contest['Contest']['message'])) : ?>
+			<?php if (!empty($contest['Contest']['message'])) : ?>
 			<h2><?= nl2br($contest['Contest']['message']); ?></h2>
 			<?php endif; ?>
 
-			<p><?= $this->Html->image($contest['Asset']['image-full'], array('style' => 'max-height: 500px;')); ?></p>
+			<p><?= $this->Html->image($contest['Asset']['image-full'], ['style' => 'max-height: 500px;']); ?></p>
 		</div>
 
-		<?php if(empty($assets)) : ?>
+		<?php if (empty($assets)) : ?>
 
-		<p class="alert alert-info">This caption battle has no entries yet, <?= $this->Html->link('add your own entry!', array('controller' => 'pages', 'action' => 'meme_generator', 'contest' => $contest['Contest']['id'])); ?></p>
+		<p class="alert alert-info">This caption battle has no entries yet, <?= $this->Html->link('add your own entry!', ['controller' => 'pages', 'action' => 'meme_generator', 'contest' => $contest['Contest']['id']]); ?></p>
 
 		<?php else : // contest has entries ?>
 
@@ -77,9 +77,9 @@
 
 			<li class="col-xs-6 col-sm-4 col-md-3 text-center">
 				<div class="thumbnail">
-					<?= $this->Html->link($this->Html->image($asset['Asset']['image-thumb']), array('action' => 'view', $contest['Contest']['id'], 'page'=> $page), array('escape' => false)); ?>
+					<?= $this->Html->link($this->Html->image($asset['Asset']['image-thumb']), ['action' => 'view', $contest['Contest']['id'], 'page'=> $page], ['escape' => false]); ?>
 					<p>
-						<?php if($winner) { echo $this->Html->image('ui/icons/trophy.png', array('title' => 'Winning Entry!')); } ?>
+						<?php if ($winner) { echo $this->Html->image('ui/icons/trophy.png', ['title' => 'Winning Entry!']); } ?>
 						by <strong><?= $asset['User']['username']; ?></strong>
 					</p>
 					<p class="date"><?= date('Y.m.d H:m:s', strtotime($asset['Asset']['created'])); ?></p>
@@ -92,12 +92,12 @@
 		<?php endif; // contest index with entries ?>
 
 		<h3 class="text-right"><?= $this->Html->image('ui/icons/balloon.png'); ?> Comments</h3>
-		<?= $this->element('common/chat-module', array('model' => 'Contest', 'foreign_key' => $contest['Contest']['id'])); ?>
+		<?= $this->element('common/chat-module', ['model' => 'Contest', 'foreign_key' => $contest['Contest']['id']]); ?>
 
 		<?php else : // single-entry viewing page ?>
 
 		<p class="text-center">
-		<?php if($contest['Contest']['winning_asset_id'] === $assets[0]['Asset']['id']) {
+		<?php if ($contest['Contest']['winning_asset_id'] === $assets[0]['Asset']['id']) {
 			echo $this->Html->image('ui/icons/trophy.png') . " <strong>Winning</strong> ";
 		}
 		?>
@@ -111,10 +111,10 @@
 			</form>
 		</div>
 
-		<?= $this->element('admin/pagination', array('show_summary' => true)); ?>
+		<?= $this->element('admin/pagination', ['show_summary' => true]); ?>
 
 		<h3 class="text-right"><?= $this->Html->image('ui/icons/balloon.png'); ?> Comments</h3>
-		<?= $this->element('common/chat-module', array('model' => 'Asset', 'foreign_key' => $assets[0]['Asset']['id'])); ?>
+		<?= $this->element('common/chat-module', ['model' => 'Asset', 'foreign_key' => $assets[0]['Asset']['id']]); ?>
 
 		<?php endif; ?>
 

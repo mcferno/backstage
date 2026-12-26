@@ -11,9 +11,9 @@ class Token extends AppModel
 	 */
 	public function removeAllByLookup($id, $type = null)
 	{
-		$conditions = array(
+		$conditions = [
 			'foreign_id' => $id
-		);
+		];
 		if (!empty($type)) {
 			$conditions['type'] = $type;
 		}
@@ -40,12 +40,12 @@ class Token extends AppModel
 	 */
 	public function addNewToken($foreign_id, $expiry, $type = null)
 	{
-		return $this->save(array(
+		return $this->save([
 			'foreign_id' => $foreign_id,
 			'token' => static::generateTokenValue(),
 			'expires' => is_null($expiry) ? null : date('Y-m-d H:i:s', strtotime($expiry)),
 			'type' => $type
-		));
+		]);
 	}
 
 	/**
@@ -54,11 +54,11 @@ class Token extends AppModel
 	 */
 	public function getActiveToken($value)
 	{
-		return $this->find('first', array(
-			'conditions' => array(
+		return $this->find('first', [
+			'conditions' => [
 				'expires >= NOW()',
 				'token' => $value
-			)
-		));
+			]
+		]);
 	}
 }

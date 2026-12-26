@@ -4,16 +4,16 @@ App::uses('Helper', 'AppHelper');
 
 class SiteHelper extends AppHelper
 {
-	public $helpers = array('Html', 'Text');
+	public $helpers = ['Html', 'Text'];
 
 	/**
 	 * Collects various visitor details for feature detection and UX
 	 */
 	public function userDetails()
 	{
-		return array(
+		return [
 			'isMobile' => $this->request->is('mobile')
-		);
+		];
 	}
 
 	public function jsBasePath($str)

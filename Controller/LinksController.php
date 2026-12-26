@@ -3,22 +3,22 @@ App::uses('Folder', 'Utility');
 
 class LinksController extends AppController
 {
-	public $uses = array('Link', 'Message');
+	public $uses = ['Link', 'Message'];
 
-	public $components = array(
-		'Upload' => array(
-			'mimeTypes' => array('image/png', 'image/jpeg'),
-			'fileExtensions' => array('png', 'jpg')
-		)
-	);
+	public $components = [
+		'Upload' => [
+			'mimeTypes' => ['image/png', 'image/jpeg'],
+			'fileExtensions' => ['png', 'jpg']
+		]
+	];
 
-	public $paginate = array(
-		'Link' => array(
-			'contain' => array('User', 'Tag'),
+	public $paginate = [
+		'Link' => [
+			'contain' => ['User', 'Tag'],
 			'limit' => 10,
 			'order' => 'Link.created DESC'
-		)
-	);
+		]
+	];
 
 	public function adminBeforeRender()
 	{
@@ -41,7 +41,7 @@ class LinksController extends AppController
 		$this->paginate['Link']['conditions']['Link.user_id'] = $this->Auth->user('id');
 		$this->set('sectionTitle', 'My Links');
 		$this->defaultPagination();
-		$this->set('tag_tally', $this->Link->getTagTally(array('Link.user_id' => $this->Auth->user('id'))));
+		$this->set('tag_tally', $this->Link->getTagTally(['Link.user_id' => $this->Auth->user('id')]));
 		$this->render('admin_index');
 	}
 
@@ -55,15 +55,15 @@ class LinksController extends AppController
 			$tag = $this->Link->Tag->findById($this->request->params['named']['tag']);
 			$this->set('tag', $tag);
 
-			$this->paginate['Link']['joins'][] = array(
+			$this->paginate['Link']['joins'][] = [
 				'alias' => 'Tagging',
 				'type' => 'INNER',
 				'table' => 'taggings',
-				'conditions' => array(
+				'conditions' => [
 					'Link.id = Tagging.foreign_id',
 					'Tagging.model' => 'Link'
-				)
-			);
+				]
+			];
 			$this->paginate['Link']['group'] = 'Link.id';
 			$this->paginate['Link']['conditions']['Tagging.tag_id'] = $tag['Tag']['id'];
 		}
@@ -80,14 +80,14 @@ class LinksController extends AppController
 		$links = $this->paginate();
 
 		// get message counts
-		$tally = $this->Message->getTally(array(
+		$tally = $this->Message->getTally([
 			'foreign_id' => Hash::extract($links, '{n}.Link.id'),
 			'model' => 'Link'
-		));
+		]);
 
 		$this->set('links', $links);
 		$this->set('message_tally', $tally);
-		$this->set('page_limits', array(20, 40, 80));
+		$this->set('page_limits', [20, 40, 80]);
 		$this->set('thumbnail_path', $this->Link->thumbnailPath);
 	}
 
@@ -97,23 +97,23 @@ class LinksController extends AppController
 		if (!$this->Link->exists()) {
 			throw new NotFoundException(__('Invalid link'));
 		}
-		$link = $this->Link->find('first', array(
-			'contain' => array('User', 'Tag'),
-			'conditions' => array(
+		$link = $this->Link->find('first', [
+			'contain' => ['User', 'Tag'],
+			'conditions' => [
 				'Link.id' => $id
-			)
-		));
+			]
+		]);
 		$this->set('link', $link);
 
-		$tally = $this->Message->getTally(array(
+		$tally = $this->Message->getTally([
 			'foreign_id' => $link['Link']['id'],
 			'model' => 'Link'
-		));
+		]);
 		$this->set('message_tally', $tally);
 
 		// owner
 		if (Access::isOwner($link['Link']['user_id'])) {
-			$this->set('tag_tally', $this->Link->getTagTally(array('Link.user_id' => $this->Auth->user('id'))));
+			$this->set('tag_tally', $this->Link->getTagTally(['Link.user_id' => $this->Auth->user('id')]));
 		} else {
 			$this->set('tag_tally', $this->Link->getTagTally());
 		}
@@ -128,7 +128,7 @@ class LinksController extends AppController
 
 			if ($this->Link->save($this->request->data)) {
 				$this->Flash->success('Your new link has been added!');
-				$this->redirect(array('action' => 'index'));
+				$this->redirect(['action' => 'index']);
 			} else {
 				$this->Flash->error('Your new link could not be saved. Please, try again.');
 			}
@@ -146,18 +146,18 @@ class LinksController extends AppController
 		if ($this->request->is('post') || $this->request->is('put')) {
 			if ($this->Link->save($this->request->data)) {
 				$this->Flash->success('The link has been updated!');
-				$this->redirect(array('action' => 'index'));
+				$this->redirect(['action' => 'index']);
 			} else {
 				$this->Flash->error('The link could not be updated. Please, try again.');
 			}
 		} else {
 
-			$this->request->data = $this->Link->find('first', array(
+			$this->request->data = $this->Link->find('first', [
 				'contain' => 'Tag',
-				'conditions' => array(
+				'conditions' => [
 					'Link.id' => $id
-				)
-			));
+				]
+			]);
 
 			// compile existing tags
 			if (!empty($this->request->data['Tag'])) {
@@ -204,7 +204,7 @@ class LinksController extends AppController
 					move_uploaded_file($this->request->data['Link']['image']['tmp_name'], IMAGES . $new_file);
 
 					$this->Flash->success('Image saved! Please crop the image below to complete the process.');
-					$this->redirect(array('action' => 'image', $id, 'mode' => 'crop'));
+					$this->redirect(['action' => 'image', $id, 'mode' => 'crop']);
 				} else {
 					$this->Flash->error($valid);
 				}
@@ -220,7 +220,7 @@ class LinksController extends AppController
 
 					if ($file !== false) {
 						$this->Flash->success('Image saved! Please crop the image below to complete the process.');
-						$this->redirect(array('action' => 'image', $id, 'mode' => 'crop'));
+						$this->redirect(['action' => 'image', $id, 'mode' => 'crop']);
 					} else {
 						$this->Flash->error('The URL could not be downloaded, please try again.');
 					}
@@ -231,21 +231,21 @@ class LinksController extends AppController
 			}
 		}
 
-		$link = $this->Link->find('first', array(
-			'contain' => array('User', 'Tag'),
-			'conditions' => array(
+		$link = $this->Link->find('first', [
+			'contain' => ['User', 'Tag'],
+			'conditions' => [
 				'Link.id' => $id
-			)
-		));
+			]
+		]);
 		$this->set('link', $link);
 		$this->set('thumbnail_path', $this->Link->thumbnailPath);
 	}
 
 	public function admin_crop()
 	{
-		$response = array(
+		$response = [
 			'status' => 'failed'
-		);
+		];
 
 		if (!empty($this->data['image_id'])) {
 
@@ -259,7 +259,7 @@ class LinksController extends AppController
 				if ($status) {
 					$this->Flash->success('The image has been cropped and saved.');
 					$response['status'] = 'success';
-					$response['redirect'] = Router::url(array('controller' => 'links', 'action' => 'view', $this->data['image_id']));
+					$response['redirect'] = Router::url(['controller' => 'links', 'action' => 'view', $this->data['image_id']]);
 				}
 			}
 		}
@@ -280,14 +280,14 @@ class LinksController extends AppController
 
 		if (!Access::hasRole('Admin') && !$this->Link->isOwner($this->Auth->user('id'))) {
 			$this->Flash->error('Sorry, only the owner of this link can delete it!');
-			$this->redirect(array('action' => 'index'));
+			$this->redirect(['action' => 'index']);
 		}
 
 		if ($this->Link->delete()) {
 			$this->Flash->success('Your link has been removed!');
-			$this->redirect(array('action' => 'index'));
+			$this->redirect(['action' => 'index']);
 		}
 		$this->Flash->error('Your link could not be deleted. Please, try again.');
-		$this->redirect(array('action' => 'index'));
+		$this->redirect(['action' => 'index']);
 	}
 }

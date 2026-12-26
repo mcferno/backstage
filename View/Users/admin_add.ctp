@@ -1,10 +1,10 @@
 <div class="users form">
 <?php
-echo $this->Form->create('User', array(
-	'inputDefaults' => array(
+echo $this->Form->create('User', [
+	'inputDefaults' => [
 		'class' => 'form-control'
-	)
-));
+	]
+]);
 $this->set('title', 'Add a New User');
 ?>
 	<fieldset>
@@ -20,11 +20,11 @@ $this->set('title', 'Add a New User');
 			<div class="col-md-6">
 			<?php
 				echo $this->Form->input('password');
-				echo $this->Form->input('role', array('options' => Access::$assignableRoles));
+				echo $this->Form->input('role', ['options' => Access::$assignableRoles]);
 			?>
 			</div>
 		</div>
 	</fieldset>
-	<?= $this->Form->button('Submit', array('class' => 'btn btn-primary')); ?>
+	<?= $this->Form->button('Submit', ['class' => 'btn btn-primary']); ?>
 	<?= $this->Form->end();?>
 </div>

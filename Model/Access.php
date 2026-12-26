@@ -9,23 +9,23 @@ class Access
 	/**
 	 * All recognized user roles, some are inferred by a number of conditions
 	 */
-	public static $roles = array(
+	public static $roles = [
 		'Public'	=> 0,
 		'User'		=> 10,
 		'Manager'	=> 20,
 		'Admin'		=> 30
-	);
+	];
 
 	/**
 	 * Role levels directly assignable to a User record
 	 */
-	public static $assignableRoles = array(
+	public static $assignableRoles = [
 		0 => 'User',
 		1 => 'Admin'
-	);
+	];
 
 	// in-memory cache for repeat requests
-	private static $cache = array();
+	private static $cache = [];
 
 	/**
 	 * Determines the role of the requesting User

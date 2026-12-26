@@ -3,10 +3,10 @@ App::uses('AppController', 'Controller');
 
 class PostsController extends AppController
 {
-	public $paginate = array(
+	public $paginate = [
 		'order' => 'date DESC',
 		'limit' => 10
-	);
+	];
 
 	public function admin_index()
 	{
@@ -14,7 +14,7 @@ class PostsController extends AppController
 		$this->paginate['limit'] = 20;
 		$this->set('posts', $this->paginate());
 
-		$types = $this->Post->find('all', array('fields' => 'model', 'group' => 'model'));
+		$types = $this->Post->find('all', ['fields' => 'model', 'group' => 'model']);
 		$this->set('types', Set::extract('/Post/model', $types));
 	}
 }

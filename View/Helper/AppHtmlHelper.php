@@ -4,7 +4,7 @@ App::uses('HtmlHelper', 'View/Helper');
 
 class AppHtmlHelper extends HtmlHelper
 {
-	public function image($path, $options = array())
+	public function image($path, $options = [])
 	{
 		// add in file mtime to path
 		if (isset($options['cachebust']) && $options['cachebust']

@@ -7,10 +7,10 @@
 		<div class="row">
 			<div class="col-xs-6 col-md-12">
 				<ul class="list-unstyled actions">
-					<li><?= $this->Html->link('<span class="glyphicon glyphicon-upload"></span> Upload Image', array('action' => 'upload'), array('class' => 'btn btn-success btn-block image-upload-btn', 'escape' => false)); ?></li>
-					<li><?= $this->Html->link('<span class="glyphicon glyphicon-camera"></span> ' . (isset($album['Album']['id']) ? 'Edit' : 'Create') . ' Album', array('controller' => 'albums', 'action' => 'save'), array('class' => 'btn btn-default btn-block album-module-btn', 'escape' => false)); ?></li>
-					<?php if(isset($album['Album']['id'])) : ?>
-					<li><?= $this->Form->postLink('<span class="glyphicon glyphicon-remove"></span> Delete Album', array('controller' => 'albums', 'action' => 'delete', $album['Album']['id']), array('class' => 'btn btn-block btn-xs btn-danger delete', 'escape' => false, 'title' => 'Delete this image'), 'Are you sure you wish to delete this album? It will not delete the photos in it.'); ?></li>
+					<li><?= $this->Html->link('<span class="glyphicon glyphicon-upload"></span> Upload Image', ['action' => 'upload'], ['class' => 'btn btn-success btn-block image-upload-btn', 'escape' => false]); ?></li>
+					<li><?= $this->Html->link('<span class="glyphicon glyphicon-camera"></span> ' . (isset($album['Album']['id']) ? 'Edit' : 'Create') . ' Album', ['controller' => 'albums', 'action' => 'save'], ['class' => 'btn btn-default btn-block album-module-btn', 'escape' => false]); ?></li>
+					<?php if (isset($album['Album']['id'])) : ?>
+					<li><?= $this->Form->postLink('<span class="glyphicon glyphicon-remove"></span> Delete Album', ['controller' => 'albums', 'action' => 'delete', $album['Album']['id']], ['class' => 'btn btn-block btn-xs btn-danger delete', 'escape' => false, 'title' => 'Delete this image'], 'Are you sure you wish to delete this album? It will not delete the photos in it.'); ?></li>
 					<?php endif; ?>
 				</ul>
 			</div>
@@ -24,24 +24,24 @@
 	</div>
 	<div class="col-md-10">
 
-	<?php if(isset($album)) :
+	<?php if (isset($album)) :
 		$this->set('title', htmlentities($album['Album']['title'] . ' - Album'));
 	?>
 
-		<?= $this->element('../Albums/_album_overview', array('album' => $album)); ?>
+		<?= $this->element('../Albums/_album_overview', ['album' => $album]); ?>
 
-		<?php if($this->Paginator->param('count') === 0) : ?>
+		<?php if ($this->Paginator->param('count') === 0) : ?>
 		<div class="alert alert-info">This album is currently empty, you can <a class="image-upload-btn" href="#"><strong>upload new images</strong></a> or assign existing images to this album.</div>
 		<?php endif; ?>
 
-	<?php else: ?>
+	<?php else : ?>
 
 		<h1>My Images</h1>
 
-		<?php if(!empty($images)) : ?>
+		<?php if (!empty($images)) : ?>
 		<p class="tall">
 			You have a total of <span class="badge <?= (count($images))?'badge-custom':''; ?>"><?= $this->Paginator->param('count'); ?></span> images
-			<?php if($album_count > 0) : ?>
+			<?php if ($album_count > 0) : ?>
 			and <span class="badge badge-custom"><?= $album_count; ?></span> albums.
 			<?php endif; ?>
 		</p>
@@ -49,29 +49,29 @@
 
 	<?php endif; ?>
 
-	<?php if(!empty($tag['Tag'])) : ?>
+	<?php if (!empty($tag['Tag'])) : ?>
 
 		<h3 class="cozy">
 			Viewing Images with the Tag: <span class="badge badge-info active-tag"><?= $tag['Tag']['name']; ?></span>
-			<?= $this->Paginator->link('Clear &times;', array('tag' => false), array('class' => 'badge badge-muted', 'escape' => false)); ?>
+			<?= $this->Paginator->link('Clear &times;', ['tag' => false], ['class' => 'badge badge-muted', 'escape' => false]); ?>
 		</h3>
 
 	<?php endif; //tag ?>
 
-	<?php if(!empty($albums) && $this->Paginator->param('page') === 1 && empty($this->request->params['named'])) : ?>
+	<?php if (!empty($albums) && $this->Paginator->param('page') === 1 && empty($this->request->params['named'])) : ?>
 
 	<h3 class="cozy-top">Recent <?= (count($albums) === 1) ? 'Album' : 'Albums'; ?></h3>
 
-	<?php if($album_count > count($albums)) : ?>
+	<?php if ($album_count > count($albums)) : ?>
 	<p>
-		<?= $this->Html->link('View All My Albums <span class="glyphicon glyphicon-chevron-right"></span>', array('action' => 'albums', 'user' => $this->Session->read('Auth.User.id')), array('escape' => false)); ?>
+		<?= $this->Html->link('View All My Albums <span class="glyphicon glyphicon-chevron-right"></span>', ['action' => 'albums', 'user' => $this->Session->read('Auth.User.id')], ['escape' => false]); ?>
 	</p>
 	<?php endif; // view all albums ?>
 
 	<ul class="media-list link-exchange">
 
 	<?php foreach ($albums as $recent_album) : ?>
-		<li class="media"><?= $this->element('../Albums/_album_item', array('album' => $recent_album)); ?></li>
+		<li class="media"><?= $this->element('../Albums/_album_item', ['album' => $recent_album]); ?></li>
 	<?php endforeach; ?>
 
 	</ul>
@@ -88,7 +88,7 @@
 		?>
 		</div>
 
-		<?= $this->element('admin/pagination', array('show_summary' => true)); ?>
+		<?= $this->element('admin/pagination', ['show_summary' => true]); ?>
 	</div>
 </div>
 
@@ -96,7 +96,7 @@
 
 <?php
 // optional quick-tagging mode
-if(isset($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'tag' && !$this->request->is('mobile')) {
+if (isset($this->request->params['named']['mode']) && $this->request->params['named']['mode'] == 'tag' && !$this->request->is('mobile')) {
 	$this->append('sidebar-bottom');
 	echo $this->element('common/quick-tagging');
 	$this->end();
@@ -106,7 +106,7 @@ if(isset($this->request->params['named']['mode']) && $this->request->params['nam
 <?php $this->append('sidebar-bottom'); ?>
 <div class="tips">
 
-<?php if(!$this->request->is('mobile')): ?>
+<?php if (!$this->request->is('mobile')) : ?>
 	<p><span class="glyphicon glyphicon-info-sign"></span> You can upload new images by dragging and dropping them onto the browser, on any page.</p>
 <?php endif; ?>
 

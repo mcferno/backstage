@@ -20,7 +20,7 @@ $isTrackingEnabled = Configure::read('Site.Tracking.GoogleAnalytics.enabled') ==
 $isAdminUser = Access::hasRole('Admin');
 
 // track non-admin users, if enabled
-if($isTrackingEnabled && !$isAdminUser) :
+if ($isTrackingEnabled && !$isAdminUser) :
 
 	$trackingId = $this->request->is('backend')
 		? Configure::read('Site.Tracking.GoogleAnalytics.portalAccountID')
@@ -39,7 +39,7 @@ if($isTrackingEnabled && !$isAdminUser) :
     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
   })();
 </script>
-<?php else: // Analytics is disabled ?>
+<?php else : // Analytics is disabled ?>
 <script type="text/javascript">
 	var _gaq = [];
 </script>

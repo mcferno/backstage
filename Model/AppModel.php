@@ -35,7 +35,7 @@ App::uses('Model', 'Model');
 class AppModel extends Model
 {
 	public $recursive = -1;
-	public $actsAs = array('Containable');
+	public $actsAs = ['Containable'];
 
 	/**
 	 * Pulls a JSON feed via URL and returns the decoded format. Simple wrapper
@@ -51,7 +51,7 @@ class AppModel extends Model
 
 		$json = file_get_contents($source);
 		if ($json === false) {
-			return array();
+			return [];
 		}
 		return json_decode($json, true);
 	}

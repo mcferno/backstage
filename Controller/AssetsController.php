@@ -10,29 +10,29 @@ App::uses('Folder', 'Utility');
  */
 class AssetsController extends AppController
 {
-	public $uses = array('Asset', 'Album');
+	public $uses = ['Asset', 'Album'];
 
-	public $components = array(
-		'Upload' => array(
-			'mimeTypes' => array('image/png', 'image/jpeg', 'image/gif'),
-			'fileExtensions' => array('png', 'jpg', 'jpeg', 'gif')
-		)
-	);
+	public $components = [
+		'Upload' => [
+			'mimeTypes' => ['image/png', 'image/jpeg', 'image/gif'],
+			'fileExtensions' => ['png', 'jpg', 'jpeg', 'gif']
+		]
+	];
 
-	public $paginate = array(
-		'Asset' => array(
+	public $paginate = [
+		'Asset' => [
 			'order' => 'Asset.created DESC',
 			'limit' => 40,
 			'maxLimit' => 1000
-		),
-		'Album' => array(
-			'contain' => array(
+		],
+		'Album' => [
+			'contain' => [
 				'Cover', 'DefaultCover', 'AssetCount', 'User'
-			),
+			],
 			'order' => 'Album.created DESC',
 			'limit' => 10
-		)
-	);
+		]
+	];
 
 	public function adminBeforeFilter()
 	{
@@ -55,18 +55,18 @@ class AssetsController extends AppController
 			$model = reset($models);
 		}
 
-		$page_limits = array(
+		$page_limits = [
 			$this->paginate[$model]['limit'],
 			$this->paginate[$model]['limit'] * 2,
 			$this->paginate[$model]['limit'] * 4,
-		);
+		];
 
 		if ($model === 'Asset') {
 			$page_limits[] = $this->paginate[$model]['maxLimit'];
 		}
 
 		if ($this->RequestHandler->isMobile()) {
-			$page_limits = array($this->paginate[$model]['limit'], $this->paginate[$model]['limit'] * 2, $this->paginate[$model]['limit'] * 3);
+			$page_limits = [$this->paginate[$model]['limit'], $this->paginate[$model]['limit'] * 2, $this->paginate[$model]['limit'] * 3];
 		}
 
 		$this->set('page_limits', $page_limits);
@@ -82,34 +82,34 @@ class AssetsController extends AppController
 			// non existent album
 			$this->Asset->Album->id = $this->request->params['named']['album'];
 			if (!$this->Asset->Album->exists()) {
-				$this->redirect(array('action' => $this->action));
+				$this->redirect(['action' => $this->action]);
 			}
 
 			// if not viewing a personal album, send users to the group album view
 			if (!$this->Asset->Album->isOwner($this->Auth->user('id'), $this->request->params['named']['album'])) {
-				$this->redirect(array('action' => 'users', 'album' => $this->request->params['named']['album']));
+				$this->redirect(['action' => 'users', 'album' => $this->request->params['named']['album']]);
 			}
 
 		}
 
 		$this->defaultPagination();
-		$tag_conditions = isset($this->paginate['Asset']['conditions']) ? $this->paginate['Asset']['conditions'] : array();
+		$tag_conditions = isset($this->paginate['Asset']['conditions']) ? $this->paginate['Asset']['conditions'] : [];
 
 		// pull recent albums if we're not currently viewing one
 		if (!isset($this->request->params['named']['album'])) {
-			$albums = $this->Asset->Album->find('all', array(
-				'contain' => array(
+			$albums = $this->Asset->Album->find('all', [
+				'contain' => [
 					'Cover', 'DefaultCover', 'AssetCount',
-					'Asset' => array(
+					'Asset' => [
 						'limit' => Configure::read('Site.Images.albumPreviews')
-					)
-				),
-				'conditions' => array(
+					]
+				],
+				'conditions' => [
 					'Album.user_id' => $this->Auth->user('id')
-				),
+				],
 				'limit' => Configure::read('Site.Images.recentAlbums'),
 				'order' => 'Album.modified DESC'
-			));
+			]);
 			$this->set('albums', $albums);
 
 			$tag_conditions['Asset.user_id'] = $this->Auth->user('id');
@@ -120,14 +120,14 @@ class AssetsController extends AppController
 
 		$this->set('images', $this->paginate('Asset'));
 		$this->set('tag_tally', $this->Asset->getTagTally($tag_conditions));
-		$this->set('album_count', $this->Asset->Album->find('count', array('conditions' => array('user_id' => $this->Auth->user('id')))));
-		$this->set('image_total', $this->Asset->find('count', array('conditions' => array('user_id' => $this->Auth->user('id')))));
+		$this->set('album_count', $this->Asset->Album->find('count', ['conditions' => ['user_id' => $this->Auth->user('id')]]));
+		$this->set('image_total', $this->Asset->find('count', ['conditions' => ['user_id' => $this->Auth->user('id')]]));
 	}
 
 	public function admin_albums()
 	{
 		$this->defaultPagination();
-		$this->paginate['Album']['contain']['Asset'] = array('limit' => Configure::read('Site.Images.albumPreviews'));
+		$this->paginate['Album']['contain']['Asset'] = ['limit' => Configure::read('Site.Images.albumPreviews')];
 		$this->paginate['Album']['contain']['Asset']['order'] = 'created ASC';
 		$this->set('albums', $this->paginate('Album'));
 		$this->set('users', $this->Asset->User->find('list'));
@@ -142,15 +142,15 @@ class AssetsController extends AppController
 			$this->redirect('admin_users');
 		}
 		if (Access::isOwner($user_id)) {
-			$this->redirect(array('action' => 'admin_index'));
+			$this->redirect(['action' => 'admin_index']);
 		}
 		$this->paginate['Asset']['conditions']['Asset.user_id'] = $user_id;
 
 		$this->defaultPagination();
-		$this->set('tag_tally', $this->Asset->getTagTally(array('Asset.user_id' => $user_id)));
+		$this->set('tag_tally', $this->Asset->getTagTally(['Asset.user_id' => $user_id]));
 		$this->set('user', $this->Asset->User->findById($user_id));
 		$this->set('images', $this->paginate('Asset'));
-		$this->set('image_total', $this->Asset->find('count', array('conditions' => array('user_id' => $user_id))));
+		$this->set('image_total', $this->Asset->find('count', ['conditions' => ['user_id' => $user_id]]));
 	}
 
 	/**
@@ -164,11 +164,11 @@ class AssetsController extends AppController
 			// non existent album
 			$this->Asset->Album->id = $this->request->params['named']['album'];
 			if (!$this->Asset->Album->exists()) {
-				$this->redirect(array('action' => 'albums'));
+				$this->redirect(['action' => 'albums']);
 			}
 
 			if ($this->Asset->Album->isOwner($this->Auth->user('id'), $this->request->params['named']['album'])) {
-				$this->redirect(array('action' => 'index', 'album' => $this->request->params['named']['album']));
+				$this->redirect(['action' => 'index', 'album' => $this->request->params['named']['album']]);
 			}
 		}
 
@@ -176,7 +176,7 @@ class AssetsController extends AppController
 		$this->defaultPagination();
 
 		// filter tags by the existing pagination filters, except tags themselves
-		$tag_conditions = isset($this->paginate['Asset']['conditions']) ? $this->paginate['Asset']['conditions'] : array();
+		$tag_conditions = isset($this->paginate['Asset']['conditions']) ? $this->paginate['Asset']['conditions'] : [];
 		unset($tag_conditions['Tagging.tag_id']);
 		$this->set('tag_tally', $this->Asset->getTagTally($tag_conditions));
 
@@ -190,7 +190,7 @@ class AssetsController extends AppController
 	 *
 	 * @param array $options Pagination overrides
 	 */
-	protected function defaultPagination($options = array())
+	protected function defaultPagination($options = [])
 	{
 		// images with a specific tag
 		$tag_filter = isset($options['tag']) ? $options['tag'] : (isset($this->request->params['named']['tag']) ? $this->request->params['named']['tag'] : false);
@@ -198,15 +198,15 @@ class AssetsController extends AppController
 			$tag = $this->Asset->Tag->findById($tag_filter);
 			$this->set('tag', $tag);
 
-			$this->paginate['Asset']['joins'][] = array(
+			$this->paginate['Asset']['joins'][] = [
 				'alias' => 'Tagging',
 				'type' => 'INNER',
 				'table' => 'taggings',
-				'conditions' => array(
+				'conditions' => [
 					'Asset.id = Tagging.foreign_id',
 					'Tagging.model' => 'Asset'
-				)
-			);
+				]
+			];
 			$this->paginate['Asset']['group'] = 'Asset.id';
 			$this->paginate['Asset']['conditions']['Tagging.tag_id'] = $tag['Tag']['id'];
 		}
@@ -223,7 +223,7 @@ class AssetsController extends AppController
 					$this->paginate['Asset']['conditions'] = $this->Asset->getCleanImageConditions();
 				}
 			} elseif ($type_filter == 'Meme') {
-				$this->paginate['Asset']['conditions']['Asset.type'] = array('Meme', 'Contest');
+				$this->paginate['Asset']['conditions']['Asset.type'] = ['Meme', 'Contest'];
 			// standard single type lookup
 			} else {
 				$this->paginate['Asset']['conditions']['Asset.type'] = $type_filter;
@@ -233,16 +233,16 @@ class AssetsController extends AppController
 		// images belonging to an album
 		$album_filter = isset($options['album']) ? $options['album'] : (isset($this->request->params['named']['album']) ? $this->request->params['named']['album'] : false);
 		if ($album_filter) {
-			$album = $this->Asset->Album->find('first', array(
-				'contain' => array('User', 'AssetCount'),
-				'conditions' => array(
+			$album = $this->Asset->Album->find('first', [
+				'contain' => ['User', 'AssetCount'],
+				'conditions' => [
 					'Album.id' => $album_filter,
-					'OR' => array(
+					'OR' => [
 						'Album.user_id' => $this->Session->read('Auth.User.id'),
 						'Album.shared' => true
-					)
-				)
-			));
+					]
+				]
+			]);
 			if (!empty($album)) {
 				$this->set('album', $album);
 				$this->set('upload_album', $album['Album']);
@@ -265,9 +265,9 @@ class AssetsController extends AppController
 	 */
 	public function admin_find()
 	{
-		$response = array();
+		$response = [];
 
-		$this->paginate['Asset']['fields'] = array('id', 'user_id', 'filename');
+		$this->paginate['Asset']['fields'] = ['id', 'user_id', 'filename'];
 		$this->paginate['Asset']['conditions'] = $this->Asset->getCleanImageConditions();
 		$this->defaultPagination();
 
@@ -284,7 +284,7 @@ class AssetsController extends AppController
 	 */
 	public function admin_save()
 	{
-		$response = array('image_saved' => false);
+		$response = ['image_saved' => false];
 
 		// process upload
 		if (!empty($this->request->data['image'])) {
@@ -299,10 +299,10 @@ class AssetsController extends AppController
 
 				// if a Contest entry, set the association
 				if ($type == 'Contest' && !empty($this->request->data['contestId'])) {
-					ClassRegistry::init('AssetsContest')->save(array(
+					ClassRegistry::init('AssetsContest')->save([
 						'asset_id' => $asset_id,
 						'contest_id' => $this->request->data['contestId']
-					));
+					]);
 
 					// post this addition to the original thread
 					if ($this->Session->check('Auth.User.fb_target') && $this->User->hasFacebookAccess()) {
@@ -314,9 +314,9 @@ class AssetsController extends AppController
 							$result = $this->User->facebookApiCall(
 								"/{$contest['Contest']['fb_id']}/comments",
 								'POST',
-								array(
+								[
 									'message' => Router::url('/', true) . IMAGES_URL . $asset_path
-								)
+								]
 							);
 
 							if (!empty($result['id'])) {
@@ -326,9 +326,9 @@ class AssetsController extends AppController
 						}
 					}
 
-					$response['view_url'] = Router::url(array('controller' => 'contests', 'action' => 'view', $this->request->data['contestId'], 'page' => 1), true);
+					$response['view_url'] = Router::url(['controller' => 'contests', 'action' => 'view', $this->request->data['contestId'], 'page' => 1], true);
 				} else {
-					$response['view_url'] = Router::url(array('controller' => 'assets', 'action' => 'view', $this->Asset->id), true);
+					$response['view_url'] = Router::url(['controller' => 'assets', 'action' => 'view', $this->Asset->id], true);
 				}
 			}
 		}
@@ -354,7 +354,7 @@ class AssetsController extends AppController
 				$dir = new Folder($new_file, true, 0755);
 			}
 
-			$options = array();
+			$options = [];
 			if (!empty($this->request->data['Asset']['album_id'])) {
 				$options['album_id'] = $this->request->data['Asset']['album_id'];
 			}
@@ -377,7 +377,7 @@ class AssetsController extends AppController
 						move_uploaded_file($this->request->data['Asset']['image']['tmp_name'], $new_file);
 
 						$message = 'The image has been uploaded successfully!';
-						$redirect = array('action' => 'view', $save);
+						$redirect = ['action' => 'view', $save];
 
 					} else {
 						$message = 'Image processing has failed, please try again.';
@@ -404,7 +404,7 @@ class AssetsController extends AppController
 							rename($file, $new_file);
 
 							$message = 'The image has been downloaded successfully!';
-							$redirect = array('action' => 'view', $asset_id);
+							$redirect = ['action' => 'view', $asset_id];
 						} else {
 							$message = 'Image processing has failed, please try again.';
 							$error = true;
@@ -442,7 +442,7 @@ class AssetsController extends AppController
 		} else {
 			$this->Flash->error($message);
 		}
-		$redirect = ($redirect) ? $redirect : array('action' => 'index');
+		$redirect = ($redirect) ? $redirect : ['action' => 'index'];
 		$this->redirect($redirect);
 	}
 
@@ -453,41 +453,41 @@ class AssetsController extends AppController
 	 */
 	public function admin_view($id = null)
 	{
-		$asset = $this->Asset->find('first', array(
-			'contain' => array(
+		$asset = $this->Asset->find('first', [
+			'contain' => [
 				'User', 'Tag', 'ContestEntry',
-				'Album' => array(
-					'conditions' => array(
-						'OR' => array(
+				'Album' => [
+					'conditions' => [
+						'OR' => [
 							'Album.user_id' => $this->Auth->user('id'),
 							'Album.shared' => true
-						)
-					)
-				),
-				'Contest' => array(
-					'conditions' => array(
+						]
+					]
+				],
+				'Contest' => [
+					'conditions' => [
 						'winning_asset_id IS NULL'
-					)
-				)
-			),
-			'conditions' => array(
+					]
+				]
+			],
+			'conditions' => [
 				'Asset.id' => $id
-			)
-		));
+			]
+		]);
 
 		// photo belongs to an album, fetch related photos
 		if (!empty($asset['Album'])) {
 			$this->paginate['Asset']['limit'] = 3;
 			$this->paginate['Asset']['order'] = 'created ASC';
 
-			$this->defaultPagination(array('album' => $asset['Album']['id']));
+			$this->defaultPagination(['album' => $asset['Album']['id']]);
 
-			$album_offset = $this->Asset->find('count', array(
-				'conditions' => array(
+			$album_offset = $this->Asset->find('count', [
+				'conditions' => [
 					'album_id' => $asset['Album']['id'],
 					'created <' => $asset['Asset']['created']
-				)
-			));
+				]
+			]);
 			$this->paginate['Asset']['offset'] = ($album_offset > 0) ? $album_offset - 1 : $album_offset;
 			$this->set('album_offset', $album_offset);
 			$this->set('album_images', $this->paginate('Asset'));
@@ -513,9 +513,9 @@ class AssetsController extends AppController
 	 */
 	public function admin_crop()
 	{
-		$response = array(
+		$response = [
 			'status' => 'failed'
-		);
+		];
 
 		if (!empty($this->data['image_id'])) {
 
@@ -524,11 +524,11 @@ class AssetsController extends AppController
 				$asset = $this->Asset->read();
 				$image_path = IMAGES . $this->Asset->getPath($this->Asset->id);
 
-				$status = $this->Asset->saveImage($image_path, $this->Auth->user('id'), 'Crop', array('crop' => $this->data['coords']));
+				$status = $this->Asset->saveImage($image_path, $this->Auth->user('id'), 'Crop', ['crop' => $this->data['coords']]);
 				if ($status) {
 					$this->Flash->success('The image has been cropped and saved.');
 					$response['status'] = 'success';
-					$response['redirect'] = Router::url(array('controller' => 'assets', 'action' => 'view', $this->Asset->id));
+					$response['redirect'] = Router::url(['controller' => 'assets', 'action' => 'view', $this->Asset->id]);
 				}
 			}
 		}
@@ -547,14 +547,14 @@ class AssetsController extends AppController
 
 		if (!empty($id) && $this->Asset->exists()) {
 			$url = Router::url('/' . IMAGES_URL . $this->Asset->getPath($id), true);
-			ClassRegistry::init('Message')->save(array(
+			ClassRegistry::init('Message')->save([
 				'model' => 'Chat',
 				'user_id' => $this->Auth->user('id'),
 				'text' => $url
-			));
-			$this->redirect(array('controller' => 'users', 'action' => 'group_chat'));
+			]);
+			$this->redirect(['controller' => 'users', 'action' => 'group_chat']);
 		}
-		$this->redirect($this->referer(array('controller' => 'users', 'action' => 'group_chat')));
+		$this->redirect($this->referer(['controller' => 'users', 'action' => 'group_chat']));
 	}
 
 	/**
@@ -564,14 +564,14 @@ class AssetsController extends AppController
 	 */
 	public function admin_post($id = null)
 	{
-		$asset = $this->Asset->hasAny(array(
+		$asset = $this->Asset->hasAny([
 			'Asset.id' => $id
-		));
+		]);
 
 		// only users who are cleared for fb integration can continue
 		if ($asset !== true || $this->Session->check('Auth.User.fb_target') === false) {
 			$this->Flash->error('Sorry, you can’t post this image at this time.');
-			$this->redirect($this->referer(array('action' => 'index')));
+			$this->redirect($this->referer(['action' => 'index']));
 		}
 
 		$fbSDK = $this->User->getFacebookObject();
@@ -598,7 +598,7 @@ class AssetsController extends AppController
 					$this->Asset->saveField('fb_id', $res['id']);
 
 					$this->Flash->success('This image has been posted to Facebook.');
-					$this->redirect($this->referer(array('action' => 'view', $id)));
+					$this->redirect($this->referer(['action' => 'view', $id]));
 				}
 			} catch (FacebookApiException $e) {
 				$this->log("FB API post image Exception for {$endpoint}");
@@ -607,21 +607,21 @@ class AssetsController extends AppController
 			}
 
 			$this->Flash->error('An error occurred while attempting to post to Facebook.');
-			$this->redirect($this->referer(array('action' => 'view', $id)));
+			$this->redirect($this->referer(['action' => 'view', $id]));
 		}
 
-		$redirectParams = array(
+		$redirectParams = [
 			'action' => 'post', $id
-		);
+		];
 		if (!empty($this->request->query['message'])) {
-			$redirectParams['?'] = array('message' => $this->request->query['message']);
+			$redirectParams['?'] = ['message' => $this->request->query['message']];
 		}
 
 		// send the user away to authenticate
-		$login_params = array(
+		$login_params = [
 			'scope' => $this->User->getFacebookPermissions(),
 			'redirect_uri' => Router::url($redirectParams, true)
-		);
+		];
 
 		$this->redirect($fbSDK->getLoginUrl($login_params));
 	}
@@ -635,7 +635,7 @@ class AssetsController extends AppController
 				$this->Flash->error('An error occured while saving. Please try again.');
 			}
 		}
-		$this->redirect($this->referer(array('action' => 'admin_view', $id)));
+		$this->redirect($this->referer(['action' => 'admin_view', $id]));
 	}
 
 	/**
@@ -652,7 +652,7 @@ class AssetsController extends AppController
 
 		if ($this->Asset->delete($id)) {
 			$this->Flash->success('The image has been deleted.');
-			$this->redirect(array('action' => 'index'));
+			$this->redirect(['action' => 'index']);
 		}
 		$this->Flash->error('Image could not be deleted.');
 		$this->redirect($this->referer('index'));

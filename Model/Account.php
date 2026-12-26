@@ -14,19 +14,19 @@ class Account extends AppModel
 	public function follow($handle)
 	{
 
-		$params = array(
+		$params = [
 			'screen_name' => $handle,
-		);
+		];
 
 		$record = ClassRegistry::init('Twitter')->getAPIObject()->users_show($params, true);
 
 		if (!empty($record['id'])) {
 
-			$existing = $this->find('first', array(
-				'conditions' => array(
+			$existing = $this->find('first', [
+				'conditions' => [
 					'user_id' => $record['id']
-				)
-			));
+				]
+			]);
 
 			$this->create();
 
@@ -35,11 +35,11 @@ class Account extends AppModel
 				$this->id = $existing[$this->alias][$this->primaryKey];
 			}
 
-			$data = array(
+			$data = [
 				'handle' => $record['screen_name'],
 				'user_id' => $record['id'],
 				'data' => json_encode($record)
-			);
+			];
 
 			$data['profile_image'] = $this->saveProfileImage($record['profile_image_url']);
 

@@ -3,9 +3,9 @@
 $link_action = (!empty($album['Album']['user_id']) && Access::isOwner($album['Album']['user_id'])) ? 'index' : 'users';
 ?>
 <div class="link-item clearfix">
-	<a class="pull-left screenshot" href="<?= $this->Html->url(array('action' => $link_action, 'album' => $album['Album']['id'])); ?>">
+	<a class="pull-left screenshot" href="<?= $this->Html->url(['action' => $link_action, 'album' => $album['Album']['id']]); ?>">
 		<?php
-			if(isset($album['Cover']['image-thumb'])) {
+			if (isset($album['Cover']['image-thumb'])) {
 				echo $this->Html->image($album['Cover']['image-thumb']);
 			} elseif (isset($album['DefaultCover'][0]['image-thumb'])) {
 				echo $this->Html->image($album['DefaultCover'][0]['image-thumb']);
@@ -13,23 +13,23 @@ $link_action = (!empty($album['Album']['user_id']) && Access::isOwner($album['Al
 		?>
 	</a>
 	<div class="media-body">
-		<h5 class="media-heading"><?= $this->Html->link($album['Album']['title'], array('action' => $link_action, 'album' => $album['Album']['id']), array('class' => 'main')); ?></h5>
+		<h5 class="media-heading"><?= $this->Html->link($album['Album']['title'], ['action' => $link_action, 'album' => $album['Album']['id']], ['class' => 'main']); ?></h5>
 
-		<?php if(trim($album['Album']['description']) != '') : ?>
+		<?php if (trim($album['Album']['description']) != '') : ?>
 		<p class="description">
 			<?= nl2br(h($album['Album']['description'])); ?>
 		</p>
 		<?php endif; ?>
 
-		<?php if(!empty($album['Album']['location'])) : ?>
+		<?php if (!empty($album['Album']['location'])) : ?>
 		<p class="muted">&mdash; <?= h($album['Album']['location']); ?></p>
 		<?php endif; // description ?>
 
-		<?php if(!empty($album['Asset'])) : ?>
+		<?php if (!empty($album['Asset'])) : ?>
 		<p>
 		<?php
 			foreach ($album['Asset'] as $asset) {
-				echo $this->Html->link($this->Html->image($asset['image-tiny']), array('action' => 'view', $asset['id'], '#' => 'image'), array('escape' => false));
+				echo $this->Html->link($this->Html->image($asset['image-tiny']), ['action' => 'view', $asset['id'], '#' => 'image'], ['escape' => false]);
 				echo ' ';
 			}
 		?>
@@ -40,9 +40,9 @@ $link_action = (!empty($album['Album']['user_id']) && Access::isOwner($album['Al
 			Contains <span class="badge badge-inverse"><strong><?= isset($album['AssetCount'][0][0]['count']) ? $album['AssetCount'][0][0]['count'] : 0 ; ?></strong></span>
 			Images &nbsp;&bull;&nbsp;
 			Created <?= $this->Time->timeAgoInWords($album['Album']['created']); ?>
-			<?php if(!empty($album['User'])) : ?>
+			<?php if (!empty($album['User'])) : ?>
 
-			&nbsp;&bull;&nbsp; by <span class="glyphicon-user glyphicon" title="Online Users"></span> <?= $this->Html->link($album['User']['username'], array('user' => $album['Album']['user_id']), array('escape' => false)); ?>
+			&nbsp;&bull;&nbsp; by <span class="glyphicon-user glyphicon" title="Online Users"></span> <?= $this->Html->link($album['User']['username'], ['user' => $album['Album']['user_id']], ['escape' => false]); ?>
 			<?php endif; ?>
 		</h6>
 	</div>

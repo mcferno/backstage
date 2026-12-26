@@ -1,22 +1,22 @@
 <?php
-	$this->Html->script(array('meme-generator.js?t='.filemtime(JS . 'meme-generator.js')), array('inline' => false));
+	$this->Html->script(['meme-generator.js?t='.filemtime(JS . 'meme-generator.js')], ['inline' => false]);
 
 	foreach ($base_images as &$image) {
 		$image = $this->Html->webroot(IMAGES_URL . $image);
 	}
 
 	$title = 'Meme Generator';
-	if(!empty($contest)) {
+	if (!empty($contest)) {
 		$title = 'Caption Battle';
 	}
 	$this->set('title', $title);
 
 	// javascript app configurations
-	$config = array(
+	$config = [
 		'baseImages' => $base_images,
 		'type' => 'Meme'
-	);
-	if(!empty($contest['Contest']['id'])) {
+	];
+	if (!empty($contest['Contest']['id'])) {
 		$config['type'] = 'Contest';
 		$config['contestEntryId'] = $contest['Contest']['id'];
 	}
@@ -28,10 +28,10 @@
 			<h1><?= $title; ?></h1>
 
 			<?php
-				if(!empty($contest['User'])) {
+				if (!empty($contest['User'])) {
 					echo $this->Html->tag('p', "Started by <span class=\"glyphicon glyphicon-user\"></span> {$contest['User']['username']}");
 				}
-				if(!empty($contest['Contest']['message'])) {
+				if (!empty($contest['Contest']['message'])) {
 					echo $this->Html->tag('p', nl2br($contest['Contest']['message']));
 				}
 			?>
@@ -64,8 +64,8 @@
 			<button class="btn btn-huge btn-default choose-background" data-loading-text='<span class="glyphicon glyphicon-refresh"></span><span class="extra"> Change Image</span>'><span class="glyphicon glyphicon-picture"></span><span class="extra"> Change Image</span></button>
 
 			<?php
-				if(!empty($contest['Contest']['id'])) {
-					echo $this->Html->link('<span class="glyphicon glyphicon-search"></span> View Battle', array('controller' => 'contests', 'action' => 'view', $contest['Contest']['id']), array('class' => 'btn btn-default', 'escape' => false));
+				if (!empty($contest['Contest']['id'])) {
+					echo $this->Html->link('<span class="glyphicon glyphicon-search"></span> View Battle', ['controller' => 'contests', 'action' => 'view', $contest['Contest']['id']], ['class' => 'btn btn-default', 'escape' => false]);
 				}
 			?>
 		</div>
@@ -77,7 +77,7 @@
 		</div>
 	</div>
 
-	<?php if(empty($base_images)) : ?>
+	<?php if (empty($base_images)) : ?>
 	<div class="row" id="backgrounds" style="display:none;">
 		<div class="col-md-12">
 			<h2 class="cozy-top">Choose an image</h2>
@@ -86,10 +86,10 @@
 				<div class="col-md-8 col-md-offset-2">
 					<div class="row">
 						<div class="col-md-6">
-							<?= $this->Form->input('image_tags', array('type' => 'select', 'options' => $image_tags, 'empty' => 'All Images', 'label' => false, 'div' => false, 'class' => 'form-control')); ?>
+							<?= $this->Form->input('image_tags', ['type' => 'select', 'options' => $image_tags, 'empty' => 'All Images', 'label' => false, 'div' => false, 'class' => 'form-control']); ?>
 						</div>
 						<div class="col-md-6">
-							<?= $this->Form->input('image_owners', array('type' => 'select', 'options' => $image_owners, 'empty' => 'All Users', 'label' => false, 'div' => false, 'class' => 'form-control')); ?>
+							<?= $this->Form->input('image_owners', ['type' => 'select', 'options' => $image_owners, 'empty' => 'All Users', 'label' => false, 'div' => false, 'class' => 'form-control']); ?>
 						</div>
 					</div>
 				</div>
@@ -145,7 +145,7 @@
 	<div class="row workspace visible-xs" style="display:none;">
 		<div class="col-md-12">
 			<div class="btn-group">
-				<?php if(!empty($contest['Contest']['id'])) : ?>
+				<?php if (!empty($contest['Contest']['id'])) : ?>
 				<button class="btn btn-huge btn-success save" data-loading-text='<span class="glyphicon glyphicon-download-alt"></span> Saving ...' title="Save this entry, and stay in the Meme Generator"><span class="glyphicon glyphicon-download"></span> Save Entry<span class="extra"> &amp; Continue</span></button>
 				<?php else : ?>
 				<button class="btn btn-huge btn-success save" data-loading-text='<span class="glyphicon glyphicon-download-alt"></span> Saving ...' title="Save this image, and stay in the Meme Generator"><span class="glyphicon glyphicon-download"></span> Save<span class="extra"> &amp; Continue</span></button>

@@ -5,12 +5,12 @@ if (!class_exists('EmailConfig')) {
 
 	class EmailConfig
 	{
-		public $default = array(
+		public $default = [
 			'transport' => 'Mail',
 			'from' => 'you@localhost',
 			//'charset' => 'utf-8',
 			//'headerCharset' => 'utf-8',
-		);
+		];
 	}
 
 }
