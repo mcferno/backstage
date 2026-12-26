@@ -284,7 +284,7 @@ class VideosController extends AppController
 
 			// compile existing tags
 			if(!empty($this->request->data['Tag'])) {
-				$this->request->data['Tagging']['tags'] = implode(Hash::extract($this->request->data['Tag'], '{n}.name'), ',');
+				$this->request->data['Tagging']['tags'] = implode(',', Hash::extract($this->request->data['Tag'], '{n}.name'));
 			}
 		}
 

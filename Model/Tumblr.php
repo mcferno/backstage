@@ -118,7 +118,7 @@ class Tumblr extends AppModel
 					$post_data['source'] = $post['caption'];
 					break;
 				default:
-					continue; // don't save this record
+					continue 2; // don't save this record
 			}
 
 			$this->save($post_data);

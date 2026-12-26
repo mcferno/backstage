@@ -81,7 +81,7 @@ class Video extends AppModel
 		$count = count($parts);
 		$total = 0;
 		foreach($parts as $key => $value) {
-			$total += $value * pow(60, $count - $key - 1);
+			$total += (int)$value * pow(60, $count - $key - 1);
 		}
 		return $total;
 	}

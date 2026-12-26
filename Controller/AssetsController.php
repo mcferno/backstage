@@ -504,7 +504,7 @@ class AssetsController extends AppController
 		$this->set('types', $this->Asset->getTypes());
 		$this->set('tags', array_values($this->Asset->Tag->getListForModel('Asset')));
 		$this->set('albums', $this->Asset->Album->getUserList($this->Session->read('Auth.User.id')));
-		$this->request->data['Tagging']['tags'] = implode(Hash::extract($this->request->data['Tag'], '{n}.name'), ',');
+		$this->request->data['Tagging']['tags'] = implode(',', Hash::extract($this->request->data['Tag'], '{n}.name'));
 	}
 
 	/**

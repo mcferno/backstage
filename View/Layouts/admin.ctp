@@ -19,7 +19,7 @@
 		'appBaseURL' => $this->Site->jsBasePath($this->Html->url('/', true)),
 		'backendURL' => $this->Site->jsBasePath($this->Html->url($backend, true)),
 		'User' => $this->Site->userDetails(),
-		'Config' => new Object()
+		'Config' => new stdClass()
 	)); ?>;</script>
 	<?php
 		echo $this->Html->meta('icon', 'img/emblem.png');

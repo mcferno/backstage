@@ -56,7 +56,7 @@
 		?>
 
 		<h1>Images From All Users</h1>
-		<p class="tall">We have a total of <span class="badge <?= (count($contributingUsers))?'badge-custom':''; ?>"><?= count($contributingUsers); ?></span> users contributing <span class="badge <?= (count($image_total))?'badge-custom':''; ?>"><?= $image_total; ?></span> images.</p>
+		<p class="tall">We have a total of <span class="badge <?= (count($contributingUsers))?'badge-custom':''; ?>"><?= count($contributingUsers); ?></span> users contributing <span class="badge <?= ($image_total)?'badge-custom':''; ?>"><?= $image_total; ?></span> images.</p>
 
 		<?php endif; // various Index diffentiations ?>
 
