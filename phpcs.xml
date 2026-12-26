@@ -1,21 +1,23 @@
 <?xml version="1.0"?>
 <ruleset name="Backstage">
-	<description>PSR-2, adjusted for tabs, long array syntax and CakePHP 2 conventions.</description>
+	<description>PSR-2, adjusted for tabs and CakePHP 2 conventions.</description>
 
 	<file>Config</file>
 	<file>Console</file>
 	<file>Controller</file>
 	<file>Model</file>
-	<file>View/Helper</file>
+	<file>View</file>
+	<file>index.php</file>
+	<file>webroot/index.php</file>
+	<file>webroot/test.php</file>
 
-	<arg name="extensions" value="php"/>
+	<arg name="extensions" value="php,ctp"/>
 	<arg name="tab-width" value="4"/>
 	<arg name="colors"/>
 	<arg value="sp"/>
 
-	<!-- third-party code, views, and files supplied by CakePHP -->
+	<!-- third-party code, and files supplied by CakePHP -->
 	<exclude-pattern>*/Vendor/*</exclude-pattern>
-	<exclude-pattern>*\.ctp$</exclude-pattern>
 	<exclude-pattern>*/Console/cake\.php$</exclude-pattern>
 
 	<rule ref="PSR2">
@@ -46,6 +48,34 @@
 		</properties>
 	</rule>
 
-	<!-- array() instead of [] -->
-	<rule ref="Generic.Arrays.DisallowShortArraySyntax"/>
+	<!-- [] instead of array() -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+
+	<!-- views: indentation follows the HTML, and blocks may share a line with their tags -->
+	<rule ref="Generic.WhiteSpace.ScopeIndent">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="PSR2.Methods.FunctionCallSignature">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="PSR2.ControlStructures.SwitchDeclaration">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.WhiteSpace.ScopeClosingBrace">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Formatting.DisallowMultipleStatements">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
+
+	<!-- views: <%= %> is Underscore.js template syntax, not PHP -->
+	<rule ref="Generic.PHP.DisallowAlternativePHPTags">
+		<exclude-pattern>*\.ctp$</exclude-pattern>
+	</rule>
 </ruleset>
