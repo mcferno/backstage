@@ -200,7 +200,17 @@ class UsersController extends AppController
 				unset($this->request->data['User']['password']);
 				unset($this->User->validate['password']);
 			}
-			if ($this->User->save($this->request->data)) {
+
+			// only admins can change a user's role
+			$fields = ['username', 'email', 'password', 'fb_target'];
+			if (Access::hasRole('Admin')) {
+				$fields[] = 'role';
+			}
+
+			// ensure the user impacted matches the request URI, not the payload
+			$this->request->data['User']['id'] = $id;
+
+			if ($this->User->save($this->request->data, ['fieldList' => $fields])) {
 				if (Access::isOwner($id)) {
 					$msg = 'Your account has been updated.';
 					$self = $this->User->findById($id);
@@ -333,7 +343,10 @@ class UsersController extends AppController
 		$this->User->setValidationForPasswordReset();
 
 		if ($this->request->is('post') || $this->request->is('put')) {
-			if ($this->User->save($this->request->data)) {
+			// ensure the posted User ID matches the token
+			$this->request->data['User']['id'] = $user['User']['id'];
+
+			if ($this->User->save($this->request->data, ['fieldList' => ['password']])) {
 				$this->User->clearResetToken($this->User->id);
 				$this->Auth->login($user['User']);
 				$this->postLogin();
