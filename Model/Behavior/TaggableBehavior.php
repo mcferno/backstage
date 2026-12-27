@@ -45,8 +45,6 @@ class TaggableBehavior extends ModelBehavior
 		];
 
 		if (!empty($model_conditions)) {
-
-			$options['fields'] .= ", {$Model->alias}.*";
 			$options['conditions'] = array_merge_recursive($options['conditions'], $model_conditions);
 			$options['joins'][] = [
 				'alias' => $Model->alias,

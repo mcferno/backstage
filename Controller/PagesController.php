@@ -88,7 +88,7 @@ class PagesController extends AppController
 					]
 				],
 				'conditions' => $this->Asset->getCleanImageConditions(),
-				'fields' => 'id',
+				'fields' => 'user_id',
 				'group' => 'Asset.user_id',
 				'order' => 'User.username ASC'
 			]);

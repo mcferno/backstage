@@ -396,13 +396,12 @@ class Asset extends AppModel
 	 */
 	public function getTypes()
 	{
-		$types = $this->find('list', [
-			'fields' => 'type',
+		// select only the grouped column, as required by MySQL's ONLY_FULL_GROUP_BY
+		return $this->find('list', [
+			'fields' => ["{$this->alias}.type", "{$this->alias}.type"],
 			'group' => "{$this->alias}.type",
 			'order' => "{$this->alias}.type ASC"
 		]);
-
-		return array_combine($types, $types);
 	}
 
 	/**
