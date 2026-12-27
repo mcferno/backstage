@@ -25,8 +25,38 @@ class Link extends AppModel
 		]
 	];
 
+	public $validate = [
+		'url' => [
+			'rule' => 'validateWebUrl',
+			'message' => 'Please enter a full address, starting with http:// or https://'
+		]
+	];
+
 	public $thumbnailSize = 150;
 	public $thumbnailPath = 'user/links';
+
+	/**
+	 * Determines whether an address is safe to link to. Rejects schemes which can
+	 * run scripts, such as javascript: and data:
+	 *
+	 * @param string $url Address to inspect
+	 * @return boolean Whether or not the address is a full http(s) URL
+	 */
+	public static function isWebUrl($url)
+	{
+		return is_string($url) && preg_match('#^https?://[^\s/]#i', $url) === 1;
+	}
+
+	/**
+	 * Validation rule for link addresses
+	 *
+	 * @param array $check Field name and value to validate
+	 * @return boolean Whether or not the value is a full http(s) URL
+	 */
+	public function validateWebUrl($check)
+	{
+		return self::isWebUrl(current($check));
+	}
 
 	public function afterFind($results, $primary = false)
 	{

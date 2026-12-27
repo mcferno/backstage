@@ -32,7 +32,7 @@
 					echo $this->Html->tag('p', "Started by <span class=\"glyphicon glyphicon-user\"></span> {$contest['User']['username']}");
 				}
 				if (!empty($contest['Contest']['message'])) {
-					echo $this->Html->tag('p', nl2br($contest['Contest']['message']));
+					echo $this->Html->tag('p', nl2br(h($contest['Contest']['message'])));
 				}
 			?>
 		</div>
@@ -49,8 +49,8 @@
 
 	<div class="row workspace" style="display:none;">
 		<div class="col-md-8 col-md-offset-2">
-			<input type="text" name="first-line" id="first-line" class="form-control input-lg" value="<?= $first_line; ?>" placeholder="First line of text" spellcheck="true" autofocus="true">
-			<input type="text" name="last-line" id="last-line" class="form-control input-lg" value="<?= $last_line; ?>" placeholder="Last line of text" spellcheck="true">
+			<input type="text" name="first-line" id="first-line" class="form-control input-lg" value="<?= h($first_line); ?>" placeholder="First line of text" spellcheck="true" autofocus="true">
+			<input type="text" name="last-line" id="last-line" class="form-control input-lg" value="<?= h($last_line); ?>" placeholder="Last line of text" spellcheck="true">
 		</div>
 	</div>
 

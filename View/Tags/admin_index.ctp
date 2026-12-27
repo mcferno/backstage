@@ -30,7 +30,7 @@ $filters = array_intersect_key($this->request->params['named'], array_flip($filt
 			<td class="time"><?php echo h(date('Y.m.d H:i:s', strtotime((string)$tag['Tag']['created']))); ?>&nbsp;</td>
 			<td><?= $this->Paginator->link($tag['User']['username'], ['user' => $tag['Tag']['user_id']]); ?>&nbsp;</td>
 			<td>
-				<?= $tag['Tag']['name']; ?>
+				<?= h($tag['Tag']['name']); ?>
 			</td>
 			<td>
 				<?= $tag['Tag']['count']; ?>

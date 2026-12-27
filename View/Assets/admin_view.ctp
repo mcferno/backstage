@@ -184,7 +184,7 @@
 
 		<p class="image-tags text-right">
 		<?php foreach ($asset['Tag'] as $idx => $tag) : ?>
-		<a href="<?= $this->Html->url(['controller' => 'assets', 'action' => 'users', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= $tag['name']; ?></span></a>
+		<a href="<?= $this->Html->url(['controller' => 'assets', 'action' => 'users', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= h($tag['name']); ?></span></a>
 		<?php endforeach; ?>
 		</p>
 

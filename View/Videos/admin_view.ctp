@@ -23,8 +23,8 @@
 	</div>
 	<div class="col-md-10">
 		<div class="link-exchange link-view video-embed text-center">
-			<h2><?= $video['Video']['title']; ?></h2>
-			<p><?= $video['Video']['description']; ?><br><br></p>
+			<h2><?= h($video['Video']['title']); ?></h2>
+			<p><?= h($video['Video']['description']); ?><br><br></p>
 			<?php if ($video['Video']['mp4'] && file_exists(IMAGES . "{$video_path}.mp4")) :
 
 				$video_tag = [
@@ -85,7 +85,7 @@
 			<?php endif; ?>
 			&middot; <span class="glyphicon glyphicon-film"></span> <?= ($video['Video']['hd'])? 'HD' : 'SD'; ?>
 			<?php if (!empty($video['Video']['url'])) : $video_url = parse_url($video['Video']['url']); ?>
-			&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host'] ?? ''); ?>
+			&middot; <span class="glyphicon glyphicon-globe"></span> <?= h(str_replace('www.', '', $video_url['host'] ?? '')); ?>
 			<?php endif; ?>
 		</p>
 		<p class="text-center muted">Uploaded by <strong><?= $this->Html->link($video['User']['username'], ['controller' => 'videos', 'action' => 'index', 'user' => $video['User']['id']]); ?></strong> <?= $this->Time->timeAgoInWords($video['Video']['created']); ?>

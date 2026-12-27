@@ -1,20 +1,22 @@
 <?php
 	$screenshot = (isset($link['Link']['thumbnail'])) ? $link['Link']['thumbnail'] : false;
 	$url_parts = parse_url($link['Link']['url']);
+	// intentially avoid invalid URLs (ex: `javascript:`)
+	$href = Link::isWebUrl($link['Link']['url']) ? h($link['Link']['url']) : '#';
 	$target = (stripos($url_parts['host'] ?? '', $_SERVER['HTTP_HOST']) === false) ? '_blank' : '_top';
 ?>
 <div class="link-item <?php if (!$screenshot) { echo 'no-screenshot'; } ?> clearfix">
 
 <?php if ($screenshot) : ?>
 <div class="screenshot">
-	<a href="<?= $link['Link']['url']; ?>" target="<?= $target; ?>" class="pull-left"><?= $this->Html->image($screenshot, ['cachebust' => true, 'class' => "media-object"]); ?></a>
+	<a href="<?= $href; ?>" target="<?= $target; ?>" class="pull-left"><?= $this->Html->image($screenshot, ['cachebust' => true, 'class' => "media-object"]); ?></a>
 </div>
 <?php endif; // has screenshot ?>
 
 <div class="media-body">
 
 <div class="title">
-	<a href="<?= $link['Link']['url']; ?>" target="<?= $target; ?>" class="main"><?= $link['Link']['title']; ?></a> <span class="muted long-link"><span class="extra">« </span><a href="<?= $link['Link']['url']; ?>" target="<?= $target; ?>"><?= $link['Link']['url']; ?></a><span class="extra"> »</span></span>
+	<a href="<?= $href; ?>" target="<?= $target; ?>" class="main"><?= h($link['Link']['title']); ?></a> <span class="muted long-link"><span class="extra">« </span><a href="<?= $href; ?>" target="<?= $target; ?>"><?= h($link['Link']['url']); ?></a><span class="extra"> »</span></span>
 </div>
 
 <div class="description">
@@ -22,7 +24,7 @@
 	if (empty($link['Link']['description'])) {
 		echo $this->Html->tag('span', 'no description', ['class' => 'muted']);
 	} else {
-		echo $link['Link']['description'];
+		echo h($link['Link']['description']);
 	}
 ?>
 </div>
@@ -45,7 +47,7 @@
 		}
 	?>
 	<?php foreach ($link['Tag'] as $idx => $tag) : ?>
-	<a href="<?= $this->Html->url(['controller' => 'links', 'action' => 'index', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= $tag['name']; ?></span></a>
+	<a href="<?= $this->Html->url(['controller' => 'links', 'action' => 'index', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= h($tag['name']); ?></span></a>
 	<?php endforeach; ?>
 
 	<?php if (!$this->request->is('mobile') && (Access::isOwner($link['Link']['user_id']) || Access::hasRole('Admin'))) : ?>

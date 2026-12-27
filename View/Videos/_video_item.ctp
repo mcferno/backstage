@@ -29,7 +29,7 @@
 	if (empty($video['Video']['description'])) {
 		echo $this->Html->tag('span', 'no description', ['class' => 'muted']);
 	} else {
-		echo $video['Video']['description'];
+		echo h($video['Video']['description']);
 	}
 ?>
 </div>
@@ -45,7 +45,7 @@
 	<?php endif; ?>
 	&middot; <span class="glyphicon glyphicon-film"></span> <?= ($video['Video']['hd'])? 'HD' : 'SD'; ?>
 	<?php if (!empty($video['Video']['url'])) : $video_url = parse_url($video['Video']['url']); ?>
-	&middot; <span class="glyphicon glyphicon-globe"></span> <?= str_replace('www.', '', $video_url['host'] ?? ''); ?>
+	&middot; <span class="glyphicon glyphicon-globe"></span> <?= h(str_replace('www.', '', $video_url['host'] ?? '')); ?>
 	<?php endif; ?>
 </div>
 
@@ -62,7 +62,7 @@
 		}
 	?>
 	<?php foreach ($video['Tag'] as $idx => $tag) : ?>
-	<a href="<?= $this->Html->url(['controller' => 'videos', 'action' => 'index', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= $tag['name']; ?></span></a>
+	<a href="<?= $this->Html->url(['controller' => 'videos', 'action' => 'index', 'tag' => $tag['id']]); ?>"><span class="badge badge-<?= ($idx % 2 == 0) ? 'info' : 'pale'; ?>"><?= h($tag['name']); ?></span></a>
 	<?php endforeach; ?>
 
 	<?php if (!$this->request->is('mobile') && (Access::isOwner($video['Video']['user_id']) || Access::hasRole('Admin'))) : ?>

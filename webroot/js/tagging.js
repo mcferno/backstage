@@ -9,6 +9,28 @@ Backstage['Tagging'] = (function($, env, config) {
 		taggableContainer,
 		tagSave;
 
+	// Select2 3.2 only escapes "&" by default, so tag names would be treated as HTML
+	var safeMarkup = {
+		escapeMarkup : function(text) {
+			return $('<div>').text(text).html();
+		},
+		// returning nothing keeps the text nodes added here, rather than an HTML string
+		formatResult : function(tag, container, query) {
+			var start = tag.text.toUpperCase().indexOf(query.term.toUpperCase()),
+				end = start + query.term.length;
+
+			if(start < 0) {
+				container.text(tag.text);
+				return;
+			}
+			container.append(
+				document.createTextNode(tag.text.substring(0, start)),
+				$('<span class="select2-match">').text(tag.text.substring(start, end)),
+				document.createTextNode(tag.text.substring(end))
+			);
+		}
+	};
+
 	// attach behavior to the DOM elements
 	var init = function(optionOverrides) {
 
@@ -53,12 +75,12 @@ Backstage['Tagging'] = (function($, env, config) {
 			placeholder_str = 'Example: ' + sampleTags.join(', ');
 		}
 
-		inputField.select2({
+		inputField.select2($.extend({}, safeMarkup, {
 			tags : config.selectTags,
 			tokenSeparators : [",", "  "],
 			width : '100%',
 			placeholder: placeholder_str
-		});
+		}));
 
 		if(config['taggingMode'] == 'live') {
 			inputField.on('change', save);
@@ -95,9 +117,9 @@ Backstage['Tagging'] = (function($, env, config) {
 		tagSave = $(options.quickTagSaveBtn);
 
 		req.done(function(tags) {
-			tagSelection.select2({
+			tagSelection.select2($.extend({}, safeMarkup, {
 				tags : tags
-			});
+			}));
 
 			// toggle selected objects as 'tagged'
 			taggableContainer.on('click', '[data-id]', function(e) {

@@ -12,11 +12,12 @@ if (!empty($tag_tally)) :
 		}
 
 		foreach ($tag_tally as $tag) {
+			$tag_name = h($tag['Tag']['name']);
 			$options = [];
 			if ($tag['Tag']['id'] == $tag_id) {
-				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag['Tag']['name']} <span class=\"badge badge-custom\">{$tag[0]['count']}</span>";
+				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag_name} <span class=\"badge badge-custom\">{$tag[0]['count']}</span>";
 			} else {
-				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag['Tag']['name']} <span class=\"badge badge-inverse\">{$tag[0]['count']}</span>";
+				$link_name = "<i class=\"glyphicon glyphicon-tag\"></i> {$tag_name} <span class=\"badge badge-inverse\">{$tag[0]['count']}</span>";
 			}
 
 

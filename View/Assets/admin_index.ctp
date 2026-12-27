@@ -52,7 +52,7 @@
 	<?php if (!empty($tag['Tag'])) : ?>
 
 		<h3 class="cozy">
-			Viewing Images with the Tag: <span class="badge badge-info active-tag"><?= $tag['Tag']['name']; ?></span>
+			Viewing Images with the Tag: <span class="badge badge-info active-tag"><?= h($tag['Tag']['name']); ?></span>
 			<?= $this->Paginator->link('Clear &times;', ['tag' => false], ['class' => 'badge badge-muted', 'escape' => false]); ?>
 		</h3>
 

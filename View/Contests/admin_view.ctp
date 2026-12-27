@@ -14,7 +14,7 @@
 			<li><?= $contest['Contest']['created']; ?> <span class="glyphicon glyphicon-time"></span></li>
 			<li><span class="badge badge-custom"><?= ($landing_page) ? count($assets) : (int)$this->Paginator->counter('{:count}'); ?></span> total entries <span class="glyphicon glyphicon-folder-open"></span></li>
 			<?php if (!$landing_page && !empty($contest['Contest']['message'])) : ?>
-			<li class="comment"><span class="glyphicon glyphicon-comment pull-right"></span> <div class="text">&ldquo; <?= nl2br((string)$contest['Contest']['message']); ?> &rdquo;</div></li>
+			<li class="comment"><span class="glyphicon glyphicon-comment pull-right"></span> <div class="text">&ldquo; <?= nl2br(h((string)$contest['Contest']['message'])); ?> &rdquo;</div></li>
 			<?php endif; ?>
 		</ul>
 
@@ -54,7 +54,7 @@
 		<div class="text-center">
 
 			<?php if (!empty($contest['Contest']['message'])) : ?>
-			<h2><?= nl2br((string)$contest['Contest']['message']); ?></h2>
+			<h2><?= nl2br(h((string)$contest['Contest']['message'])); ?></h2>
 			<?php endif; ?>
 
 			<p><?= $this->Html->image($contest['Asset']['image-full'], ['style' => 'max-height: 500px;']); ?></p>

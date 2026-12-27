@@ -23,7 +23,7 @@
 						<dl>
 							<dt>Started by</dt><dd><span class="glyphicon-user glyphicon"></span> <?= $contest['User']['username']; ?> on <?= date('l, F jS', strtotime((string)$contest['Contest']['created'])); ?></dd>
 						<?php if (!empty($contest['Contest']['message'])) : ?>
-							<dt>Description</dt><dd><?= $contest['Contest']['message']; ?></dd>
+							<dt>Description</dt><dd><?= h($contest['Contest']['message']); ?></dd>
 						<?php endif; ?>
 						</dl>
 						<?= $this->Html->link('<span class="glyphicon glyphicon-pencil"></span> Add Caption', ['controller' => 'pages', 'action' => 'meme_generator', 'contest' => $contest['Contest']['id']], ['class' => 'btn btn-block btn-success', 'escape' => false]); ?>

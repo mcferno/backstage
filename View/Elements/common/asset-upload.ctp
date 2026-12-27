@@ -16,7 +16,7 @@
 	?>
 	<div class="modal-body">
 		<?php if (isset($upload_album['id'])) : ?>
-		<div class="alert alert-info">Will be added to the album: <strong><?= $upload_album['title']; ?></strong></div>
+		<div class="alert alert-info">Will be added to the album: <strong><?= h($upload_album['title']); ?></strong></div>
 		<?php endif; ?>
 		<div class="assets form">
 			<h4><?= $this->Html->image('ui/icons/computer.png'); ?> Upload an image from your device or computer</h4>
