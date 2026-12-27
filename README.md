@@ -100,7 +100,7 @@ class DATABASE_CONFIG
 		"login" => "USERNAME",
 		"password" => "PASSWORD",
 		"database" => "DATABASE_NAME",
-		"encoding" => "utf8"
+		"encoding" => "utf8mb4"
 	);
 }
 ```

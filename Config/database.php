@@ -12,7 +12,7 @@ if (!class_exists('DATABASE_CONFIG')) {
 		'login' => 'username',
 		'password' => 'password',
 		'database' => 'database',
-		'encoding' => 'utf8'
+		'encoding' => 'utf8mb4'
 		];
 
 		public $test = [
@@ -22,7 +22,7 @@ if (!class_exists('DATABASE_CONFIG')) {
 		'login' => 'root',
 		'password' => 'mysql',
 		'database' => 'testbed_test',
-		'encoding' => 'utf8'
+		'encoding' => 'utf8mb4'
 		];
 	}
 
