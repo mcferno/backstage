@@ -3,17 +3,17 @@
  */
 /*global _gaq */
 application = {};
-(function($) {
+(function ($) {
 	"use strict";
 
-	$(document).ready(function() {
+	$(document).ready(function () {
 		// mouseover icon-color inversion
-		$('.dropdown-menu i.icon').each(function(){
+		$('.dropdown-menu i.icon').each(function () {
 			$(this).closest('li')
-				.mouseover(function() {
+				.mouseover(function () {
 					$(this).find('.icon').addClass('icon-white').removeClass('icon');
 				})
-				.mouseout(function() {
+				.mouseout(function () {
 					$(this).find('.icon-white').addClass('icon').removeClass('icon-white');
 				});
 		});
