@@ -73,9 +73,16 @@ This structure has a number of advantages:
 
 1. Ensure that all the server software requirements are installed (above).
 2. Download and extract the latest Backstage application package.
-3. Ensure that the following application directories and subdirectories are writable by Apache
-	* `webroot/img/user/`
-	* `tmp/`
+3. Create the following directories if they are missing, and make them and their subdirectories writable by Apache:
+	* `webroot/img/user/` : uploaded images and videos. **It is not included in the application package, so you must create it.** Uploads fail without it.
+	* `tmp/` : cache, logs and sessions, in the subdirectories `cache/models/`, `cache/persistent/`, `cache/views/`, `logs/` and `sessions/`
+
+	For example, from the root directory of the Backstage project, replacing `www-data` with the group Apache runs as on your server (often `apache` on Red Hat-based systems, `_www` on macOS):
+```bash
+mkdir -p webroot/img/user tmp/cache/models tmp/cache/persistent tmp/cache/views tmp/logs tmp/sessions
+sudo chgrp -R www-data webroot/img/user tmp
+sudo find webroot/img/user tmp -type d -exec chmod 2775 {} +
+```
 4. Create an empty file `Config/bootstrap.env.php`, this will hold all your app configurations. Add the following settings:
 ```php
 <?php
@@ -129,7 +136,7 @@ Note:  To send through the server's own mail program (PHP's `mail()`) instead, o
 
 If everything is set up correctly, _you're done_!
 
-If you encounter errors, verify your Apache logs and the application's internal logs via `tmp/log/debug.log` and `tmp/log/error.log`
+If you encounter errors, verify your Apache logs and the application's internal logs via `tmp/logs/debug.log` and `tmp/logs/error.log`
 
 ## App Configuration
 
