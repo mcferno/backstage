@@ -5,12 +5,9 @@ if (!class_exists('EmailConfig')) {
 
 	class EmailConfig
 	{
-		public $default = [
-			'transport' => 'Mail',
-			'from' => 'you@localhost',
-			//'charset' => 'utf-8',
-			//'headerCharset' => 'utf-8',
-		];
+		// left empty on purpose: without a 'from' address, features which send
+		// email are disabled. See the README for the available settings.
+		public $default = [];
 	}
 
 }

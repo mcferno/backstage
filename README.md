@@ -35,9 +35,9 @@ Modern mobile web browsers are also supported.
 
 You should already know how to configure and maintain a basic PHP-based website
 
-* Apache webserver v2.0+ (2.2+ is recommended) with mod_rewrite enabled
+* Apache webserver v2.4+ with mod_rewrite enabled
 * PHP v8.0+ with the `intl`, `gd`, `curl` and `openssl` extensions, and the PDO driver of your database
-* SQL database with read & write-access
+* SQL database with read & write-access (MySQL, MariaDB, etc)
 * GD image module
 * Shell access
 * [Composer][ComposerInstallation]
@@ -78,6 +78,8 @@ This structure has a number of advantages:
 	* `tmp/`
 4. Create an empty file `Config/bootstrap.env.php`, this will hold all your app configurations. Add the following settings:
 ```php
+<?php
+
 date_default_timezone_set('America/New_York'); // choose the most appropriate value for your installation
 
 Configure::write("debug", 0); // disable debug mode
@@ -104,8 +106,26 @@ class DATABASE_CONFIG
 	);
 }
 ```
-7. Run `composer install --no-dev` from the root directory of the Backstage project to install application dependencies.
-8. Run `./Console/cake Migrations.migration run up` to install the database and create your first administrator account.
+7. (Optional) Append your email settings to the `bootstrap.env.php` file, to let users reset a forgotten password by email. Example for an SMTP server:
+```php
+class EmailConfig
+{
+	public $default = array(
+		"transport" => "Smtp",
+		"from" => array("backstage@example.com" => "Backstage"),
+		"host" => "smtp.example.com",
+		"port" => 587,
+		"username" => "USERNAME",
+		"password" => "PASSWORD",
+		"tls" => true
+	);
+}
+```
+
+Note:  To send through the server's own mail program (PHP's `mail()`) instead, only `"transport" => "Mail"` and `from` are needed.
+
+8. Run `composer install --no-dev` from the root directory of the Backstage project to install application dependencies.
+9. Run `./Console/cake Migrations.migration run up` to install the database and create your first administrator account.
 
 If everything is set up correctly, _you're done_!
 
@@ -178,8 +198,8 @@ I have no concrete plans to continue developing Backstage, which is why I've ope
 
 The current set of features are generally stable so you shouldn't have troubles running your own sites.
 
-[CakePHPBookInstallation]: http://book.cakephp.org/2.0/en/installation.html
-[CakePHPDataSources]: http://book.cakephp.org/2.0/en/models/datasources.html
+[CakePHPBookInstallation]: https://pieceofcake2.github.io/docs/installation.html
+[CakePHPDataSources]: https://pieceofcake2.github.io/docs/models/datasources.html
 [RandomStrings]: https://api.wordpress.org/secret-key/1.1/salt/
 [ComposerInstallation]: https://getcomposer.org/doc/00-intro.md
 [PHPTimezones]: https://www.php.net/manual/en/timezones.php

@@ -47,6 +47,8 @@ class UsersController extends AppController
 				$this->Flash->error('Invalid username or password, try again');
 			}
 		}
+
+		$this->set('can_reset_password', $this->isEmailConfigured());
 	}
 
 	/**
@@ -282,6 +284,11 @@ class UsersController extends AppController
 	 */
 	public function admin_forgot()
 	{
+		if (!$this->isEmailConfigured()) {
+			$this->Flash->error('Password resets by email are not available on this site.');
+			return $this->redirect(['action' => 'login']);
+		}
+
 		if ($this->request->is('post')) {
 			$this->User->set($this->request->data);
 			$this->User->setValidationForResetToken();
@@ -291,8 +298,13 @@ class UsersController extends AppController
 
 				if (!empty($user)) {
 					$token = $this->User->generatePasswordResetToken($user['User']['id']);
-					$this->sendResetEmail($user, $token['Token']['token']);
-					$this->Flash->success('A password reset email has been sent!');
+					if ($this->sendResetEmail($user, $token['Token']['token'])) {
+						$this->Flash->success('A password reset email has been sent!');
+					} else {
+						// the token never reached the user, don't leave it active
+						$this->User->clearResetToken($user['User']['id']);
+						$this->Flash->error('The password reset email could not be sent. Please try again later.');
+					}
 				} else {
 					$this->Flash->error('User not found');
 				}
@@ -301,28 +313,49 @@ class UsersController extends AppController
 	}
 
 	/**
+	 * Determines if the site has been set up to deliver email
+	 *
+	 * @return bool
+	 */
+	protected function isEmailConfigured()
+	{
+		// loads the empty fallback, unless bootstrap.env.php defined the class
+		config('email');
+		$email_config = new EmailConfig();
+
+		return !empty($email_config->default['from']);
+	}
+
+	/**
 	 * Sends a password reset email
 	 *
 	 * @param array $user
 	 * @param string $token
+	 * @return bool Whether the email was handed off for delivery
 	 */
 	protected function sendResetEmail($user, $token)
 	{
-		$email = new CakeEmail('default');
-
 		$site_name = Configure::read('Site.name');
 
-		$email->template('password_reset', 'default');
-		$email->emailFormat('html');
-		$email->to($user['User']['email']);
-		$email->subject('Password reset for ' . $site_name);
-		$email->viewVars([
-			'title_for_layout' => $email->subject(),
-			'site_name' => $site_name,
-			'reset_url' => Router::url(['controller' => 'users', 'action' => 'reset', 'token' => $token], true)
-		]);
+		try {
+			$email = new CakeEmail('default');
+			$email->template('password_reset', 'default');
+			$email->emailFormat('html');
+			$email->to($user['User']['email']);
+			$email->subject('Password reset for ' . $site_name);
+			$email->viewVars([
+				'title_for_layout' => $email->subject(),
+				'site_name' => $site_name,
+				'reset_url' => Router::url(['controller' => 'users', 'action' => 'reset', 'token' => $token], true)
+			]);
 
-		$email->send();
+			$email->send();
+		} catch (Exception $e) {
+			CakeLog::error('Password reset email failed: ' . $e->getMessage());
+			return false;
+		}
+
+		return true;
 	}
 
 	/**
